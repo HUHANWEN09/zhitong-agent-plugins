@@ -1,0 +1,26 @@
+{
+  "name": "content-distributor",
+  "displayName": "Content Distributor",
+  "version": "1.0.0",
+  "description": "Publish, schedule, and track posts on your own connected social accounts (TikTok, Instagram, Facebook, Threads, X, LinkedIn, Pinterest, Bluesky, Mastodon, Tumblr, Telegram) through each platform's official API. Includes account groups, media upload, analytics, and comment/DM replies.",
+  "author": {
+    "name": "Hanwen Hu",
+    "email": "huhuwen09@gmail.com",
+    "url": "https://app.xingyuzhitong.com"
+  },
+  "homepage": "https://app.xingyuzhitong.com",
+  "documentationUrl": "https://app.xingyuzhitong.com/support",
+  "privacyPolicyUrl": "https://app.xingyuzhitong.com/privacy",
+  "termsOfServiceUrl": "https://app.xingyuzhitong.com/terms",
+  "keywords": [
+    "social-media",
+    "publishing",
+    "scheduling",
+    "tiktok",
+    "instagram",
+    "linkedin",
+    "x",
+    "threads",
+    "analytics"
+  ]
+}

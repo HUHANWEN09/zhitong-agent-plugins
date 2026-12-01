@@ -1,0 +1,23 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "zhitong",
+  "description": "ZHITONG plugins for AI agents.",
+  "owner": {
+    "name": "Hanwen Hu",
+    "email": "huhuwen09@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "content-distributor",
+      "description": "Draft, schedule, and publish posts to your own connected social accounts through each platform's official API, with your confirmation before anything goes public.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Hanwen Hu",
+        "email": "huhuwen09@gmail.com"
+      },
+      "source": "./plugins/content-distributor",
+      "category": "productivity",
+      "homepage": "https://app.xingyuzhitong.com"
+    }
+  ]
+}

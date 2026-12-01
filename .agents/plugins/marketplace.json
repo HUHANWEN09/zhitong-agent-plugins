@@ -1,0 +1,20 @@
+{
+  "name": "zhitong",
+  "interface": {
+    "displayName": "ZHITONG"
+  },
+  "plugins": [
+    {
+      "name": "content-distributor",
+      "source": {
+        "source": "local",
+        "path": "./plugins/content-distributor"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
