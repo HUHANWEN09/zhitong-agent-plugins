@@ -1,0 +1,18 @@
+{
+  "name": "zhitong",
+  "owner": {
+    "name": "Hanwen Hu",
+    "email": "huhuwen09@gmail.com"
+  },
+  "metadata": {
+    "description": "ZHITONG plugins that connect AI agents to ZHITONG services."
+  },
+  "plugins": [
+    {
+      "name": "content-distributor",
+      "source": "plugins/content-distributor",
+      "description": "Draft, schedule, and publish posts to your own connected social accounts, with your confirmation.",
+      "category": "productivity"
+    }
+  ]
+}

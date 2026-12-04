@@ -1,0 +1,15 @@
+{
+  "name": "content-distributor",
+  "version": "1.0.0",
+  "description": "Draft, schedule, and publish posts to your own connected social accounts (TikTok, Instagram, Facebook, Threads, X, LinkedIn, Pinterest, Bluesky, Mastodon, Tumblr, Telegram) through each platform's official API, with your confirmation before anything is posted.",
+  "author": {
+    "name": "Hanwen Hu",
+    "email": "huhuwen09@gmail.com"
+  },
+  "homepage": "https://app.xingyuzhitong.com",
+  "repository": "https://github.com/HUHANWEN09/zhitong-agent-plugins",
+  "keywords": ["social-media", "publishing", "scheduling", "tiktok", "instagram", "linkedin", "x", "threads", "analytics"],
+  "logo": "assets/icon.png",
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json"
+}
