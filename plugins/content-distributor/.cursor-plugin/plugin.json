@@ -7,8 +7,19 @@
     "email": "huhuwen09@gmail.com"
   },
   "homepage": "https://app.xingyuzhitong.com",
+  "license": "MIT",
   "repository": "https://github.com/HUHANWEN09/zhitong-agent-plugins",
-  "keywords": ["social-media", "publishing", "scheduling", "tiktok", "instagram", "linkedin", "x", "threads", "analytics"],
+  "keywords": [
+    "social-media",
+    "publishing",
+    "scheduling",
+    "tiktok",
+    "instagram",
+    "linkedin",
+    "x",
+    "threads",
+    "analytics"
+  ],
   "logo": "assets/icon.png",
   "skills": "./skills/",
   "mcpServers": "./mcp.json"

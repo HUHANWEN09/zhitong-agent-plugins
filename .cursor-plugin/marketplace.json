@@ -12,7 +12,8 @@
       "name": "content-distributor",
       "source": "plugins/content-distributor",
       "description": "Draft, schedule, and publish posts to your own connected social accounts, with your confirmation.",
-      "category": "productivity"
+      "category": "productivity",
+      "license": "MIT"
     }
   ]
 }
