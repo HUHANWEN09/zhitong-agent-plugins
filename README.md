@@ -38,3 +38,7 @@ Add the remote MCP server `https://app.xingyuzhitong.com/api/agent/mcp` (Streama
 https://app.xingyuzhitong.com/support · Privacy: https://app.xingyuzhitong.com/privacy · Terms: https://app.xingyuzhitong.com/terms
 
 Operated by Hanwen Hu, an individual developer, under the ZHITONG brand.
+
+## License
+
+The plugin package (manifests, skill text, and icon) is MIT licensed. The hosted Content Distributor service is not part of this repository; its use is governed by its [Terms of Service](https://app.xingyuzhitong.com/terms).
