@@ -1,6 +1,6 @@
-# Content Distributor plugin
+# ZHITONG Content Distributor
 
-Connect your AI agent to **Content Distributor by ZHITONG** (https://app.xingyuzhitong.com) so it can draft, publish, and schedule posts to your own social accounts: TikTok, Instagram, Facebook, Threads, X, LinkedIn, Pinterest, Bluesky, Mastodon, Tumblr, and Telegram. Everything goes through each platform's official API.
+Connect Claude to **ZHITONG Content Distributor** (https://app.xingyuzhitong.com) to draft, publish, and schedule posts to your connected accounts on YouTube, TikTok, Instagram, Facebook, Threads, X, LinkedIn, LinkedIn Pages, Pinterest, Bluesky, Mastodon, Tumblr, Telegram, Telegraph, and Vimeo. TikTok and YouTube require you to confirm and publish on the ZHITONG web review page.
 
 ## What you get
 
@@ -9,13 +9,12 @@ Connect your AI agent to **Content Distributor by ZHITONG** (https://app.xingyuz
 
 ## Setup
 
-Claude Code:
+In Claude Code, add the marketplace and install the plugin:
 
 ```
-/plugin install content-distributor --marketplace HUHANWEN09/zhitong-agent-plugins
+/plugin marketplace add HUHANWEN09/zhitong-agent-plugins
+/plugin install content-distributor@zhitong
 ```
-
-Codex: `codex plugin marketplace add HUHANWEN09/zhitong-agent-plugins`, then install Content Distributor from the Plugins directory.
 
 1. Install the plugin. The first time a tool is used, your client opens a browser window to sign in with your ZHITONG account and approve the permissions you want to grant (publishing and comment/DM replies are optional).
 2. Connect your social accounts in Content Distributor, or ask the agent for a connection link.

@@ -1,9 +1,9 @@
 ---
 name: social-publishing
-description: Publish, schedule, and manage posts on the user's own connected social accounts (TikTok, Instagram, Facebook, Threads, X, LinkedIn, Pinterest, Bluesky, Mastodon, Tumblr, Telegram) through Content Distributor. Use when the user wants to post or cross-post content, schedule posts, check whether a post went out, see analytics, or reply to comments and direct messages.
+description: Publish, schedule, and manage posts on the user's own connected social accounts (YouTube, TikTok, Instagram, Facebook, Threads, X, LinkedIn, LinkedIn Pages, Pinterest, Bluesky, Mastodon, Tumblr, Telegram, Telegraph, and Vimeo) through Content Distributor. Use when the user wants to post or cross-post content, schedule posts, check whether a post went out, see analytics, or reply to comments and direct messages.
 ---
 
-# Social publishing with Content Distributor
+# Social publishing with ZHITONG Content Distributor
 
 Content Distributor publishes to accounts the user has connected themselves, through each platform's official API. Use the `content-distributor` MCP tools.
 
@@ -28,10 +28,8 @@ If `publish_post` returns `AGENT_PUBLISH_NEEDS_USER_CONFIRMATION` or `AGENT_PUBL
 
 ## Platform notes
 
-- **TikTok** always needs the user's own confirmation: visibility, music, and commercial-content settings cannot be preset by the agent. Create the draft and hand the user the `reviewUrl`.
-- **YouTube** is not open for connection yet.
+- **TikTok and YouTube** require the user to confirm and publish on the ZHITONG web review page. Create the draft and give the user the `reviewUrl`. For TikTok, the user chooses visibility, music, and commercial-content settings on the review page.
 - **X** is available on paid plans and uses points.
-- **Instagram** comments and DMs for newly connected accounts are still waiting on Meta's review and may return a permission error.
 
 ## Connecting accounts
 

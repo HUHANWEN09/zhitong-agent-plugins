@@ -15,7 +15,7 @@
         "name": "Hanwen Hu",
         "email": "huhuwen09@gmail.com"
       },
-      "source": "./plugins/content-distributor-claude",
+      "source": "./plugins/content-distributor",
       "category": "productivity",
       "homepage": "https://app.xingyuzhitong.com"
     }
