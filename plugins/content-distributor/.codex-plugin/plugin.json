@@ -1,6 +1,5 @@
 {
   "name": "content-distributor",
-  "version": "1.0.0",
   "description": "Publish, schedule, and track posts on your own connected social accounts (TikTok, Instagram, Facebook, Threads, X, LinkedIn, Pinterest, Bluesky, Mastodon, Tumblr, Telegram) through each platform's official API. Includes account groups, media upload, analytics, and comment/DM replies.",
   "author": {
     "name": "Hanwen Hu",
@@ -40,5 +39,6 @@
     ],
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png"
-  }
+  },
+  "version": "1.2.0"
 }
