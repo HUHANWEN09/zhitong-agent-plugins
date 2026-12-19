@@ -1,11 +1,11 @@
 # ZHITONG Content Distributor
 
-Connect Claude to **ZHITONG Content Distributor** (https://app.xingyuzhitong.com) to draft, publish, and schedule posts to your connected accounts on YouTube, TikTok, Instagram, Facebook, Threads, X, LinkedIn, LinkedIn Pages, Pinterest, Bluesky, Mastodon, Tumblr, Telegram, Telegraph, and Vimeo. TikTok and YouTube require you to confirm and publish on the ZHITONG web review page.
+Connect Claude to **ZHITONG Content Distributor** (https://app.xingyuzhitong.com) to draft, publish, and schedule posts to your connected accounts on YouTube, TikTok, Instagram, Facebook, Threads, X, LinkedIn, LinkedIn Pages, Pinterest, Bluesky, Mastodon, Tumblr, Telegram, Telegraph, Vimeo, and Discord.
 
 ## What you get
 
 - A remote MCP server (`https://app.xingyuzhitong.com/api/agent/mcp`) with tools for accounts, account groups, media upload, drafts, publishing and scheduling, publish status and alerts, analytics, and comment and DM replies.
-- A `social-publishing` skill that teaches the agent the safe workflow: draft first, show you exactly what will be posted, and publish only after you confirm.
+- A self-contained `social-publishing` skill that enforces a safe workflow: draft first, show you the exact content, target accounts, and platform settings, and publish only after you explicitly confirm (or via the ZHITONG web review page when required).
 
 ## Setup
 
