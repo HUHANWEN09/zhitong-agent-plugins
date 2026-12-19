@@ -1,12 +1,5 @@
 # ZHITONG Content Distributor
 
-Connect Claude to [ZHITONG Content Distributor](https://app.xingyuzhitong.com) to draft, schedule, and publish to your own connected accounts.
+Connect Claude to ZHITONG Content Distributor to draft, schedule, and publish posts to your connected social accounts with explicit confirmation before anything goes public.
 
-In Claude Code, add the marketplace and install the plugin:
-
-```
-/plugin marketplace add HUHANWEN09/zhitong-agent-plugins
-/plugin install content-distributor@zhitong
-```
-
-See the [plugin README](plugins/content-distributor/README.md) for supported platforms, setup, and publishing confirmations.
+See the overview inside the content-distributor folder for supported platforms, workflow details, and privacy information.
