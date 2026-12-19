@@ -17,7 +17,7 @@
       "source": "./plugins/content-distributor-claude",
       "category": "productivity",
       "homepage": "https://app.xingyuzhitong.com",
-      "version": "1.2.2"
+      "version": "1.2.3"
     }
   ]
 }

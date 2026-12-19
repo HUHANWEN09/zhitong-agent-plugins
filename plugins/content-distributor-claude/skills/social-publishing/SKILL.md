@@ -5,7 +5,7 @@ description: "Publish, schedule, and manage posts on the user's own connected so
 
 # Social publishing with ZHITONG Content Distributor
 
-Content Distributor publishes to social accounts the user has connected themselves through each platform's official API using the `content-distributor` MCP server (https://app.xingyuzhitong.com/api/agent/mcp).
+Content Distributor publishes to social accounts the user has connected themselves through each platform's official API using the `content-distributor` MCP server.
 
 ## Ground rules
 
