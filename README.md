@@ -1,41 +1,110 @@
-# ZHITONG agent plugins
+# Content Distributor by ZHITONG — Hosted MCP Server & AI Agent Plugins
 
-Plugins that connect AI agents to ZHITONG services.
+Connect **Claude Code**, **Codex**, **Claude (web/desktop/mobile)**, **Cursor**, and any Streamable HTTP MCP client to **[Content Distributor by ZHITONG](https://app.xingyuzhitong.com)** — a hosted multi-platform social media publishing workbench using each platform's official API.
 
-| Plugin | What it does |
+Draft, adapt per platform, schedule, and publish posts and videos across your own connected social accounts without managing raw OAuth apps or local posting scripts. **Nothing is published without your confirmation.**
+
+| Plugin / Endpoint | What it does |
 |---|---|
-| [content-distributor](plugins/content-distributor) | Draft, schedule, and publish posts to your own connected social accounts (Instagram, Facebook, Threads, X, LinkedIn, Pinterest, Bluesky, Mastodon, Tumblr, Telegram, Telegraph, and TikTok drafts) through each platform's official API. Nothing is published without your confirmation. |
+| [content-distributor](plugins/content-distributor) | Draft, schedule, and publish posts to your connected social accounts via official APIs, read account & post metrics, and manage comments/messages where supported. |
+| Remote MCP (Streamable HTTP) | `https://app.xingyuzhitong.com/api/agent/mcp` (OAuth 2.1, no local server required) |
+| REST API & Single-File CLI | [API Quick Start](https://app.xingyuzhitong.com/developers) · [OpenAPI (EN)](https://app.xingyuzhitong.com/api/agent/v1/openapi.json?lang=en) · [zhitong.mjs CLI](https://app.xingyuzhitong.com/agent/zhitong.mjs) |
 
-## Claude Code
+---
 
-```
+## Supported Social Platforms (Official APIs)
+
+| Platform | Capabilities |
+|---|---|
+| **YouTube** | Video upload, scheduling, title/tags/category/visibility, Made for Kids settings |
+| **TikTok** | Draft upload with visibility, comment/Duet/Stitch, commercial & music disclosures |
+| **Instagram** | Feed posts, Reels, carousels, captions & scheduling |
+| **Facebook** | Page posts, photos, videos & scheduling |
+| **Threads** | Text & media publishing |
+| **X (Twitter)** | Posts, media & scheduling |
+| **LinkedIn** | Profile & page publishing |
+| **Pinterest** | Pins & board targeting |
+| **Bluesky / Mastodon / Tumblr** | Cross-posting & scheduling |
+| **Telegram / Telegraph** | Channel posts & instant articles |
+
+See [Product & Availability](https://app.xingyuzhitong.com/product) and [Pricing](https://app.xingyuzhitong.com/pricing) for current plan limits and supported account types.
+
+---
+
+## Quick Start
+
+### 1. Claude Code (Plugin Marketplace — Recommended)
+
+```bash
 /plugin install content-distributor --marketplace HUHANWEN09/zhitong-agent-plugins
 ```
 
-Or, on older versions:
+Or on older versions of Claude Code:
 
-```
+```bash
 /plugin marketplace add HUHANWEN09/zhitong-agent-plugins
 /plugin install content-distributor@zhitong
 ```
 
-Claude (web, desktop, and mobile) users can also add **Content Distributor** from the Claude connectors directory.
+Or add the hosted remote MCP server directly via CLI:
 
-## Codex
-
+```bash
+claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
 ```
+
+### 2. Claude (Web, Desktop & Mobile)
+
+Add **Content Distributor** directly from the Claude connectors directory, or connect the remote MCP URL `https://app.xingyuzhitong.com/api/agent/mcp`.
+
+### 3. Codex
+
+```bash
 codex plugin marketplace add HUHANWEN09/zhitong-agent-plugins
 ```
 
-Then restart the app, open the Plugins directory, choose the **ZHITONG** marketplace, and install Content Distributor.
+Restart the app, open the Plugins directory, choose the **ZHITONG** marketplace, and install **Content Distributor**.
 
-## Other MCP clients
+### 4. Cursor & Other Streamable HTTP MCP Clients
 
-Add the remote MCP server `https://app.xingyuzhitong.com/api/agent/mcp` (Streamable HTTP, OAuth). The first time it is used, you sign in with a ZHITONG account and choose which permissions to grant.
+Add the remote MCP server URL:
 
-## Support
+```
+https://app.xingyuzhitong.com/api/agent/mcp
+```
 
-https://app.xingyuzhitong.com/support · Privacy: https://app.xingyuzhitong.com/privacy · Terms: https://app.xingyuzhitong.com/terms
+Transport: **Streamable HTTP** with **OAuth**. On first use, sign in with your [ZHITONG](https://app.xingyuzhitong.com) account and select the exact workspace permissions to grant.
+
+---
+
+## Safe Agentic Publishing Workflow
+
+Unlike raw posting scripts, Content Distributor is designed for human-in-the-loop AI workflows:
+
+1. **Workspace & Account Check** — Agents inspect connected accounts (`list_accounts`) and workspace readiness (`get_setup_status`) before drafting.
+2. **Single Upload, Per-Platform Adaptation** — Upload media once, target multiple accounts in one post, and override titles, tags, covers, or disclosures per account (`accountOverrides`).
+3. **Pre-Flight `dryRun` Checklist** — Agents validate required and recommended platform fields (e.g., TikTok disclosures, YouTube Made for Kids) before publishing.
+4. **Explicit Confirmation & Scheduling** — Supports immediate publishing, exact time-zone scheduling, or smart queue slots (`queue: true`).
+
+---
+
+## FAQ
+
+- **Do I need to create my own YouTube, TikTok, or Meta developer apps?**  
+  No. Connect your accounts via OAuth inside [app.xingyuzhitong.com](https://app.xingyuzhitong.com); the hosted workbench handles official API handshakes, token refresh, and media upload workflows.
+- **Can AI agents publish without asking?**  
+  Publishing requires explicit user intent or confirmation, and agents run `dryRun` checks first so missing platform settings are caught before anything goes live.
+- **Is there a non-MCP API for scripts and CI pipelines?**  
+  Yes. See [Open API Documentation](https://app.xingyuzhitong.com/developers) and the single-file CLI (`https://app.xingyuzhitong.com/agent/zhitong.mjs`).
+
+---
+
+## Links & Support
+
+- Website: https://app.xingyuzhitong.com
+- Product: https://app.xingyuzhitong.com/product
+- Pricing: https://app.xingyuzhitong.com/pricing
+- Developers & Open API: https://app.xingyuzhitong.com/developers
+- Support: https://app.xingyuzhitong.com/support · [Privacy](https://app.xingyuzhitong.com/privacy) · [Terms](https://app.xingyuzhitong.com/terms)
 
 Operated by Hanwen Hu, an individual developer, under the ZHITONG brand.
 
