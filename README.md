@@ -123,6 +123,7 @@ Unlike raw posting scripts, Content Distributor is designed for human-in-the-loo
 - [Single-File CLI & REST API for Multi-Platform Social Media Scheduling (`zhitong.mjs` + Hosted MCP)](docs/single-file-cli-rest-api-social-scheduling.md)
 - [Official API Workflow: Uploading TikTok Drafts, YouTube Videos, and Instagram Reels Together](docs/official-api-youtube-tiktok-drafts-instagram-reels.md)
 - [Looking for a Buffer or Hootsuite Alternative with Official API and Hosted MCP for AI Agents?](docs/buffer-hootsuite-alternative-mcp-api.md)
+- [Claude Desktop MCP Server vs. Zapier and Make for Social Media Publishing](docs/claude-desktop-mcp-vs-zapier-make-social-publishing.md)
 - [中文指南：如何用 Claude Code 和 MCP 一键分发内容到 YouTube、TikTok、Instagram 等 15 个海外平台](docs/zh-claude-code-mcp-overseas-publishing.md)
 - [中文指南：Buffer 和 Hootsuite 的 AI Agent / MCP / 官方 API 替代方案对比](docs/zh-buffer-hootsuite-alternative-mcp-api.md)
 
