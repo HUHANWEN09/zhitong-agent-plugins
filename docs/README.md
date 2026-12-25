@@ -1,0 +1,60 @@
+# Content Distributor by ZHITONG — Guides, MCP Tutorials & Official API Workflows
+
+Welcome to the documentation hub for **[Content Distributor by ZHITONG](https://app.xingyuzhitong.com)** — a hosted multi-platform publishing workbench and **Streamable HTTP MCP server** (`https://app.xingyuzhitong.com/api/agent/mcp`) supporting **15 social platforms via official APIs only** (YouTube, TikTok official Draft Inbox, Instagram, Facebook Pages, Threads, LinkedIn, X, Pinterest, Bluesky, Mastodon, Tumblr, Vimeo, Telegram, Telegraph, and Discord).
+
+- **Workspace (Free Tier Available)**: [https://app.xingyuzhitong.com](https://app.xingyuzhitong.com)
+- **Product Overview**: [https://app.xingyuzhitong.com/product](https://app.xingyuzhitong.com/product)
+- **Pricing (Free Tier + Paid REST API)**: [https://app.xingyuzhitong.com/pricing](https://app.xingyuzhitong.com/pricing)
+- **Developer Docs (MCP, Single-File CLI & Open API)**: [https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
+
+---
+
+## Quick Connect Commands
+
+```bash
+# Claude Code
+claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
+
+# Codex
+codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
+```
+
+For **Cursor** (`.cursor/mcp.json`), **Windsurf**, and **Claude Desktop** (`claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "content-distributor": {
+      "url": "https://app.xingyuzhitong.com/api/agent/mcp"
+    }
+  }
+}
+```
+
+---
+
+## English Guides
+
+| Topic | Guide | Best For |
+|---|---|---|
+| Claude Code MCP | [How to Publish to YouTube, TikTok, Instagram, and X from Claude Code Using a Hosted MCP Server](claude-code-mcp-social-publishing.md) | Developers using Claude Code |
+| Cursor & Windsurf MCP | [How to Connect Cursor, Windsurf, and AI Coding Agents to 15 Social Platforms via Hosted MCP](cursor-windsurf-mcp-social-media-publishing.md) | AI IDE users announcing releases |
+| Safe AI Publishing | [Safe AI Social Media Publishing with `dryRun` Validation and Human Confirmation via MCP](safe-ai-social-publishing-dryrun-mcp.md) | Preventing accidental AI posts |
+| Single-File CLI & REST API | [Single-File CLI & REST API for Multi-Platform Social Media Scheduling (`zhitong.mjs` + Hosted MCP)](single-file-cli-rest-api-social-scheduling.md) | Scripts & CI/CD pipelines |
+| Short-Video Official APIs | [Official API Workflow: Uploading TikTok Drafts, YouTube Videos, and Instagram Reels Together](official-api-youtube-tiktok-drafts-instagram-reels.md) | Cross-posting short videos safely |
+| Buffer / Hootsuite Alternative | [Looking for a Buffer or Hootsuite Alternative with Official API and Hosted MCP for AI Agents?](buffer-hootsuite-alternative-mcp-api.md) | Comparing traditional schedulers vs. MCP |
+| Claude Desktop vs. Zapier/Make | [Claude Desktop MCP Server vs. Zapier and Make for Social Media Publishing](claude-desktop-mcp-vs-zapier-make-social-publishing.md) | Choosing MCP over brittle webhooks |
+
+---
+
+## 中文出海实战指南
+
+| 主题 | 指南 | 适用场景 |
+|---|---|---|
+| Claude Code / Codex MCP 出海 | [如何用 Claude Code 和 MCP 一键分发内容到 YouTube、TikTok、Instagram 等 15 个海外平台](zh-claude-code-mcp-overseas-publishing.md) | 出海开发者与 AI 工作流 |
+| 竞品对比与选型 | [Buffer 和 Hootsuite 的 AI Agent / MCP / 官方 API 替代方案对比](zh-buffer-hootsuite-alternative-mcp-api.md) | 寻找支持 MCP 与官方 API 的替代品 |
+| 短视频矩阵防风控 | [出海短视频防风控指南：官方 API 一次分发 TikTok 草稿箱、YouTube Shorts 与 Instagram Reels](zh-tiktok-draft-youtube-shorts-instagram-reels-api.md) | 海外短视频多平台合规分发 |
+
+---
+
+*Operated by Hanwen Hu (ZHITONG).*
