@@ -54,9 +54,27 @@ claude mcp add --transport http content-distributor https://app.xingyuzhitong.co
 
 ### 2. Claude (Web, Desktop & Mobile)
 
-Add **Content Distributor** directly from the Claude connectors directory, or connect the remote MCP URL `https://app.xingyuzhitong.com/api/agent/mcp`.
+Add **Content Distributor** directly from the Claude connectors directory, or add the remote MCP server in `claude_desktop_config.json`:
 
-### 3. Codex
+```json
+{
+  "mcpServers": {
+    "content-distributor": {
+      "url": "https://app.xingyuzhitong.com/api/agent/mcp"
+    }
+  }
+}
+```
+
+### 3. Codex (CLI & IDE Extension)
+
+Connect directly via `codex mcp`:
+
+```bash
+codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
+```
+
+Or install from the plugin marketplace:
 
 ```bash
 codex plugin marketplace add HUHANWEN09/zhitong-agent-plugins
