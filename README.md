@@ -119,6 +119,7 @@ Unlike raw posting scripts, Content Distributor is designed for human-in-the-loo
 ## Guides & Tutorials
 
 - [How to Publish to YouTube, TikTok, Instagram, and X from Claude Code Using a Hosted MCP Server](docs/claude-code-mcp-social-publishing.md)
+- [How to Connect Cursor, Windsurf, and AI Coding Agents to 15 Social Platforms via Hosted MCP](docs/cursor-windsurf-mcp-social-media-publishing.md)
 - [Safe AI Social Media Publishing with `dryRun` Validation and Human Confirmation via MCP](docs/safe-ai-social-publishing-dryrun-mcp.md)
 - [Single-File CLI & REST API for Multi-Platform Social Media Scheduling (`zhitong.mjs` + Hosted MCP)](docs/single-file-cli-rest-api-social-scheduling.md)
 - [Official API Workflow: Uploading TikTok Drafts, YouTube Videos, and Instagram Reels Together](docs/official-api-youtube-tiktok-drafts-instagram-reels.md)
