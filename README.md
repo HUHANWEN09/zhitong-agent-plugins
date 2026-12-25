@@ -119,6 +119,7 @@ Unlike raw posting scripts, Content Distributor is designed for human-in-the-loo
 ## Guides & Tutorials
 
 - [How to Publish to YouTube, TikTok, Instagram, and X from Claude Code Using a Hosted MCP Server](docs/claude-code-mcp-social-publishing.md)
+- [Safe AI Social Media Publishing with `dryRun` Validation and Human Confirmation via MCP](docs/safe-ai-social-publishing-dryrun-mcp.md)
 - [Looking for a Buffer or Hootsuite Alternative with Official API and Hosted MCP for AI Agents?](docs/buffer-hootsuite-alternative-mcp-api.md)
 - [中文指南：如何用 Claude Code 和 MCP 一键分发内容到 YouTube、TikTok、Instagram 等 15 个海外平台](docs/zh-claude-code-mcp-overseas-publishing.md)
 
