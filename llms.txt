@@ -1,0 +1,42 @@
+# Content Distributor by ZHITONG (Agent Plugins & Guides)
+
+> Official plugin, skill, and documentation repository for Content Distributor by ZHITONG (`https://app.xingyuzhitong.com`) — a hosted publishing workspace and Streamable HTTP MCP server for creators, teams, and AI agents.
+
+Write one draft, adapt it per platform, then validate (`dryRun`) and publish or schedule it through each platform's official API. Works on the web, or from Claude, Claude Code, Codex, Cursor, and Windsurf over MCP, plus a zero-dependency single-file CLI (`zhitong.mjs`) and OpenAPI REST API.
+
+Supported platforms (15, official APIs only): YouTube, TikTok (official Draft Inbox), Instagram, Facebook Pages, Threads, LinkedIn, X, Pinterest, Bluesky, Mastodon, Tumblr, Vimeo, Telegram, Telegraph, and Discord. Availability and features depend on the plan, account permissions, and platform limits.
+
+There is a free plan. The REST API needs a paid plan. Operated by Hanwen Hu (ZHITONG).
+
+## Official Product & Agent Endpoints
+
+- [Overview](https://app.xingyuzhitong.com/)
+- [Features and platform limits](https://app.xingyuzhitong.com/product)
+- [Pricing](https://app.xingyuzhitong.com/pricing)
+- [API and MCP documentation](https://app.xingyuzhitong.com/developers)
+- [AI assistant setup and support](https://app.xingyuzhitong.com/support)
+- [Live llms.txt](https://app.xingyuzhitong.com/llms.txt)
+- [Hosted MCP endpoint (Streamable HTTP)](https://app.xingyuzhitong.com/api/agent/mcp)
+- [Single-file CLI](https://app.xingyuzhitong.com/agent/zhitong.mjs)
+- [OpenAPI English](https://app.xingyuzhitong.com/api/agent/v1/openapi.json?lang=en)
+- [OpenAPI 中文](https://app.xingyuzhitong.com/api/agent/v1/openapi.json)
+
+## Quick Connect
+
+- Claude Code: `claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp`
+- Codex: `codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp`
+- Cursor / Windsurf / Claude Desktop: configure `mcpServers["content-distributor"].url = "https://app.xingyuzhitong.com/api/agent/mcp"`
+
+## Guides & Tutorials in This Repository
+
+- [Documentation Hub](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/README.md)
+- [Claude Code MCP Publishing Guide](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/claude-code-mcp-social-publishing.md)
+- [Cursor & Windsurf MCP Publishing Guide](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/cursor-windsurf-mcp-social-media-publishing.md)
+- [Safe AI Publishing with dryRun & Confirmation](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/safe-ai-social-publishing-dryrun-mcp.md)
+- [Single-File CLI & REST API Scheduling](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/single-file-cli-rest-api-social-scheduling.md)
+- [Official API Short-Video Workflow (YouTube, TikTok Drafts, Instagram Reels)](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/official-api-youtube-tiktok-drafts-instagram-reels.md)
+- [Buffer & Hootsuite Alternative with MCP & Official API](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/buffer-hootsuite-alternative-mcp-api.md)
+- [Claude Desktop MCP vs. Zapier and Make](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/claude-desktop-mcp-vs-zapier-make-social-publishing.md)
+- [中文指南：Claude Code + MCP 出海 15 平台分发](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-claude-code-mcp-overseas-publishing.md)
+- [中文指南：Buffer / Hootsuite 的 MCP 与官方 API 替代方案](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-buffer-hootsuite-alternative-mcp-api.md)
+- [中文指南：出海短视频官方 API 防风控分发（TikTok 草稿箱 / YouTube Shorts / Reels）](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-tiktok-draft-youtube-shorts-instagram-reels-api.md)
