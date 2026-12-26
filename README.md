@@ -122,6 +122,7 @@ Unlike raw posting scripts, Content Distributor is designed for human-in-the-loo
 - [How to Connect Cursor, Windsurf, and AI Coding Agents to 15 Social Platforms via Hosted MCP](docs/cursor-windsurf-mcp-social-media-publishing.md)
 - [Safe AI Social Media Publishing with `dryRun` Validation and Human Confirmation via MCP](docs/safe-ai-social-publishing-dryrun-mcp.md)
 - [Single-File CLI & REST API for Multi-Platform Social Media Scheduling (`zhitong.mjs` + Hosted MCP)](docs/single-file-cli-rest-api-social-scheduling.md)
+- [How to Auto-Announce GitHub Releases to X, LinkedIn, Bluesky, and Discord via Official APIs](docs/github-actions-release-announcement-social-api.md)
 - [Official API Workflow: Uploading TikTok Drafts, YouTube Videos, and Instagram Reels Together](docs/official-api-youtube-tiktok-drafts-instagram-reels.md)
 - [Looking for a Buffer or Hootsuite Alternative with Official API and Hosted MCP for AI Agents?](docs/buffer-hootsuite-alternative-mcp-api.md)
 - [Claude Desktop MCP Server vs. Zapier and Make for Social Media Publishing](docs/claude-desktop-mcp-vs-zapier-make-social-publishing.md)

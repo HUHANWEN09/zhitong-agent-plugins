@@ -34,6 +34,7 @@ There is a free plan. The REST API needs a paid plan. Operated by Hanwen Hu (ZHI
 - [Cursor & Windsurf MCP Publishing Guide](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/cursor-windsurf-mcp-social-media-publishing.md)
 - [Safe AI Publishing with dryRun & Confirmation](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/safe-ai-social-publishing-dryrun-mcp.md)
 - [Single-File CLI & REST API Scheduling](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/single-file-cli-rest-api-social-scheduling.md)
+- [Auto-Announce GitHub Releases to Social Platforms via Official APIs](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/github-actions-release-announcement-social-api.md)
 - [Official API Short-Video Workflow (YouTube, TikTok Drafts, Instagram Reels)](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/official-api-youtube-tiktok-drafts-instagram-reels.md)
 - [Buffer & Hootsuite Alternative with MCP & Official API](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/buffer-hootsuite-alternative-mcp-api.md)
 - [Claude Desktop MCP vs. Zapier and Make](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/claude-desktop-mcp-vs-zapier-make-social-publishing.md)

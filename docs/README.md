@@ -41,6 +41,7 @@ For **Cursor** (`.cursor/mcp.json`), **Windsurf**, and **Claude Desktop** (`clau
 | Cursor & Windsurf MCP | [How to Connect Cursor, Windsurf, and AI Coding Agents to 15 Social Platforms via Hosted MCP](cursor-windsurf-mcp-social-media-publishing.md) | AI IDE users announcing releases |
 | Safe AI Publishing | [Safe AI Social Media Publishing with `dryRun` Validation and Human Confirmation via MCP](safe-ai-social-publishing-dryrun-mcp.md) | Preventing accidental AI posts |
 | Single-File CLI & REST API | [Single-File CLI & REST API for Multi-Platform Social Media Scheduling (`zhitong.mjs` + Hosted MCP)](single-file-cli-rest-api-social-scheduling.md) | Scripts & CI/CD pipelines |
+| GitHub Release Automation | [How to Auto-Announce GitHub Releases to X, LinkedIn, Bluesky, and Discord via Official APIs](github-actions-release-announcement-social-api.md) | Open-source maintainers & indie devs |
 | Short-Video Official APIs | [Official API Workflow: Uploading TikTok Drafts, YouTube Videos, and Instagram Reels Together](official-api-youtube-tiktok-drafts-instagram-reels.md) | Cross-posting short videos safely |
 | Buffer / Hootsuite Alternative | [Looking for a Buffer or Hootsuite Alternative with Official API and Hosted MCP for AI Agents?](buffer-hootsuite-alternative-mcp-api.md) | Comparing traditional schedulers vs. MCP |
 | Claude Desktop vs. Zapier/Make | [Claude Desktop MCP Server vs. Zapier and Make for Social Media Publishing](claude-desktop-mcp-vs-zapier-make-social-publishing.md) | Choosing MCP over brittle webhooks |
