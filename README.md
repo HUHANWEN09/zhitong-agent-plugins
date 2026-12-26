@@ -140,6 +140,7 @@ Unlike raw posting scripts, Content Distributor is designed for human-in-the-loo
 - [中文指南：Buffer 和 Hootsuite 的 AI Agent / MCP / 官方 API 替代方案对比](docs/zh-buffer-hootsuite-alternative-mcp-api.md)
 - [中文指南：出海短视频防风控——官方 API 一次分发 TikTok 草稿箱、YouTube Shorts 与 Instagram Reels](docs/zh-tiktok-draft-youtube-shorts-instagram-reels-api.md)
 - [中文指南：独立开发者出海发版——用官方 API 与单文件 CLI 自动同步 X、LinkedIn、Bluesky 与 Discord](docs/zh-github-release-overseas-social-api.md)
+- [中文指南：用官方 API 和托管 MCP 一稿四发 Bluesky、Threads、Mastodon 与 X（含 dryRun 安全预检）](docs/zh-cross-post-bluesky-threads-mastodon-x-mcp-api.md)
 
 ---
 

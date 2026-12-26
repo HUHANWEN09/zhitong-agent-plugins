@@ -62,6 +62,7 @@ For **Cursor** (`.cursor/mcp.json`), **Windsurf**, and **Claude Desktop** (`clau
 | 竞品对比与选型 | [Buffer 和 Hootsuite 的 AI Agent / MCP / 官方 API 替代方案对比](zh-buffer-hootsuite-alternative-mcp-api.md) | 寻找支持 MCP 与官方 API 的替代品 |
 | 短视频矩阵防风控 | [出海短视频防风控指南：官方 API 一次分发 TikTok 草稿箱、YouTube Shorts 与 Instagram Reels](zh-tiktok-draft-youtube-shorts-instagram-reels-api.md) | 海外短视频多平台合规分发 |
 | 独立开发者发版同步 | [独立开发者出海：用官方 API 和单文件 CLI 自动同步发版动态到 X、LinkedIn、Bluesky 与 Discord](zh-github-release-overseas-social-api.md) | 开源项目与出海产品版本发布 |
+| 短文矩阵一稿四发 | [用官方 API 和托管 MCP 一稿四发 Bluesky、Threads、Mastodon 与 X（含 dryRun 安全预检）](zh-cross-post-bluesky-threads-mastodon-x-mcp-api.md) | 海外短文与去中心化社媒同步 |
 
 ---
 
