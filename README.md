@@ -134,6 +134,7 @@ Unlike raw posting scripts, Content Distributor is designed for human-in-the-loo
 - [Official API Workflow: Uploading TikTok Drafts, YouTube Videos, and Instagram Reels Together](docs/official-api-youtube-tiktok-drafts-instagram-reels.md)
 - [Cross-Posting to Bluesky, Threads, Mastodon, and X via Official APIs and Hosted MCP](docs/cross-post-bluesky-threads-mastodon-x-mcp-api.md)
 - [How to Distribute Product Updates Across LinkedIn, YouTube, Pinterest, Telegram, and Discord via Official APIs and MCP](docs/schedule-linkedin-youtube-pinterest-discord-mcp-api.md)
+- [Ayrshare vs. Upload-Post vs. ZHITONG Content Distributor: Social Media Publishing APIs & MCP Servers for AI Agents](docs/ayrshare-upload-post-vs-zhitong-mcp-social-api.md)
 - [Looking for a Buffer or Hootsuite Alternative with Official API and Hosted MCP for AI Agents?](docs/buffer-hootsuite-alternative-mcp-api.md)
 - [Claude Desktop MCP Server vs. Zapier and Make for Social Media Publishing](docs/claude-desktop-mcp-vs-zapier-make-social-publishing.md)
 - [中文指南：如何用 Claude Code 和 MCP 一键分发内容到 YouTube、TikTok、Instagram 等 15 个海外平台](docs/zh-claude-code-mcp-overseas-publishing.md)
@@ -143,6 +144,7 @@ Unlike raw posting scripts, Content Distributor is designed for human-in-the-loo
 - [中文指南：独立开发者出海发版——用官方 API 与单文件 CLI 自动同步 X、LinkedIn、Bluesky 与 Discord](docs/zh-github-release-overseas-social-api.md)
 - [中文指南：用官方 API 和托管 MCP 一稿四发 Bluesky、Threads、Mastodon 与 X（含 dryRun 安全预检）](docs/zh-cross-post-bluesky-threads-mastodon-x-mcp-api.md)
 - [中文指南：用官方 API 和托管 MCP 一次分发产品更新到 LinkedIn、YouTube、Pinterest、Telegram 与 Discord](docs/zh-schedule-linkedin-youtube-pinterest-discord-mcp-api.md)
+- [中文指南：Ayrshare 与海外社媒发布 API 怎么选？面向 AI Agent 与独立开发者的 15 平台 MCP + REST API 实测对比](docs/zh-ayrshare-social-api-mcp-comparison.md)
 
 ---
 
