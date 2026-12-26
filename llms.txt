@@ -25,6 +25,7 @@ There is a free plan. The REST API needs a paid plan. Operated by Hanwen Hu (ZHI
 
 - Claude Code: `claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp`
 - Codex: `codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp`
+- Agent Skills CLI (`skills.sh`): `npx skills add HUHANWEN09/zhitong-agent-plugins`
 - Cursor / Windsurf / Claude Desktop: configure `mcpServers["content-distributor"].url = "https://app.xingyuzhitong.com/api/agent/mcp"`
 
 ## Guides & Tutorials in This Repository

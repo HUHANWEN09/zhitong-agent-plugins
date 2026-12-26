@@ -17,6 +17,9 @@ claude mcp add --transport http content-distributor https://app.xingyuzhitong.co
 
 # Codex
 codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
+
+# Agent Skills CLI (skills.sh compatible)
+npx skills add HUHANWEN09/zhitong-agent-plugins
 ```
 
 For **Cursor** (`.cursor/mcp.json`), **Windsurf**, and **Claude Desktop** (`claude_desktop_config.json`):

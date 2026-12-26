@@ -26,6 +26,7 @@ Draft, adapt per platform, schedule, and publish posts and videos across your ow
 | **Pinterest** | Pins & board targeting |
 | **Bluesky / Mastodon / Tumblr** | Cross-posting & scheduling |
 | **Telegram / Telegraph** | Channel posts & instant articles |
+| **Vimeo / Discord** | Video uploads & community channel updates |
 
 See [Product & Availability](https://app.xingyuzhitong.com/product) and [Pricing](https://app.xingyuzhitong.com/pricing) for current plan limits and supported account types.
 
@@ -50,6 +51,12 @@ Or add the hosted remote MCP server directly via CLI:
 
 ```bash
 claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
+```
+
+Or install the `social-publishing` Agent Skill (`skills.sh` / Vercel `skills` CLI):
+
+```bash
+npx skills add HUHANWEN09/zhitong-agent-plugins
 ```
 
 ### 2. Claude (Web, Desktop & Mobile)
