@@ -32,6 +32,7 @@ There is a free plan. The REST API needs a paid plan. Operated by Hanwen Hu (ZHI
 
 - [Documentation Hub](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/README.md)
 - [Claude Code MCP Publishing Guide](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/claude-code-mcp-social-publishing.md)
+- [OpenAI Codex CLI MCP Publishing Guide](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/openai-codex-cli-mcp-social-publishing.md)
 - [Cursor & Windsurf MCP Publishing Guide](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/cursor-windsurf-mcp-social-media-publishing.md)
 - [Safe AI Publishing with dryRun & Confirmation](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/safe-ai-social-publishing-dryrun-mcp.md)
 - [Single-File CLI & REST API Scheduling](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/single-file-cli-rest-api-social-scheduling.md)

@@ -41,6 +41,7 @@ For **Cursor** (`.cursor/mcp.json`), **Windsurf**, and **Claude Desktop** (`clau
 | Topic | Guide | Best For |
 |---|---|---|
 | Claude Code MCP | [How to Publish to YouTube, TikTok, Instagram, and X from Claude Code Using a Hosted MCP Server](claude-code-mcp-social-publishing.md) | Developers using Claude Code |
+| OpenAI Codex CLI MCP | [How to Publish to 15 Social Platforms from OpenAI Codex CLI Using Official APIs and MCP](openai-codex-cli-mcp-social-publishing.md) | Developers using OpenAI Codex CLI |
 | Cursor & Windsurf MCP | [How to Connect Cursor, Windsurf, and AI Coding Agents to 15 Social Platforms via Hosted MCP](cursor-windsurf-mcp-social-media-publishing.md) | AI IDE users announcing releases |
 | Safe AI Publishing | [Safe AI Social Media Publishing with `dryRun` Validation and Human Confirmation via MCP](safe-ai-social-publishing-dryrun-mcp.md) | Preventing accidental AI posts |
 | Single-File CLI & REST API | [Single-File CLI & REST API for Multi-Platform Social Media Scheduling (`zhitong.mjs` + Hosted MCP)](single-file-cli-rest-api-social-scheduling.md) | Scripts & CI/CD pipelines |
