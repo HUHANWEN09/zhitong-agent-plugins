@@ -47,6 +47,7 @@ For **Cursor** (`.cursor/mcp.json`), **Windsurf**, and **Claude Desktop** (`clau
 | Single-File CLI & REST API | [Single-File CLI & REST API for Multi-Platform Social Media Scheduling (`zhitong.mjs` + Hosted MCP)](single-file-cli-rest-api-social-scheduling.md) | Scripts & CI/CD pipelines |
 | GitHub Release Automation | [How to Auto-Announce GitHub Releases to X, LinkedIn, Bluesky, and Discord via Official APIs](github-actions-release-announcement-social-api.md) | Open-source maintainers & indie devs |
 | Short-Video Official APIs | [Official API Workflow: Uploading TikTok Drafts, YouTube Videos, and Instagram Reels Together](official-api-youtube-tiktok-drafts-instagram-reels.md) | Cross-posting short videos safely |
+| Bluesky / Threads / Mastodon / X | [Cross-Posting to Bluesky, Threads, Mastodon, and X via Official APIs and Hosted MCP](cross-post-bluesky-threads-mastodon-x-mcp-api.md) | Short-post cross-posting via official APIs |
 | Buffer / Hootsuite Alternative | [Looking for a Buffer or Hootsuite Alternative with Official API and Hosted MCP for AI Agents?](buffer-hootsuite-alternative-mcp-api.md) | Comparing traditional schedulers vs. MCP |
 | Claude Desktop vs. Zapier/Make | [Claude Desktop MCP Server vs. Zapier and Make for Social Media Publishing](claude-desktop-mcp-vs-zapier-make-social-publishing.md) | Choosing MCP over brittle webhooks |
 
