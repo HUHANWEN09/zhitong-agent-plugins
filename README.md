@@ -135,6 +135,7 @@ Unlike raw posting scripts, Content Distributor is designed for human-in-the-loo
 - [Looking for a Buffer or Hootsuite Alternative with Official API and Hosted MCP for AI Agents?](docs/buffer-hootsuite-alternative-mcp-api.md)
 - [Claude Desktop MCP Server vs. Zapier and Make for Social Media Publishing](docs/claude-desktop-mcp-vs-zapier-make-social-publishing.md)
 - [中文指南：如何用 Claude Code 和 MCP 一键分发内容到 YouTube、TikTok、Instagram 等 15 个海外平台](docs/zh-claude-code-mcp-overseas-publishing.md)
+- [中文指南：用 OpenAI Codex CLI 和官方 MCP 一键分发内容到 15 个海外平台（含 dryRun 安全预检）](docs/zh-openai-codex-cli-mcp-overseas-publishing.md)
 - [中文指南：Buffer 和 Hootsuite 的 AI Agent / MCP / 官方 API 替代方案对比](docs/zh-buffer-hootsuite-alternative-mcp-api.md)
 - [中文指南：出海短视频防风控——官方 API 一次分发 TikTok 草稿箱、YouTube Shorts 与 Instagram Reels](docs/zh-tiktok-draft-youtube-shorts-instagram-reels-api.md)
 - [中文指南：独立开发者出海发版——用官方 API 与单文件 CLI 自动同步 X、LinkedIn、Bluesky 与 Discord](docs/zh-github-release-overseas-social-api.md)

@@ -57,6 +57,7 @@ For **Cursor** (`.cursor/mcp.json`), **Windsurf**, and **Claude Desktop** (`clau
 | 主题 | 指南 | 适用场景 |
 |---|---|---|
 | Claude Code / Codex MCP 出海 | [如何用 Claude Code 和 MCP 一键分发内容到 YouTube、TikTok、Instagram 等 15 个海外平台](zh-claude-code-mcp-overseas-publishing.md) | 出海开发者与 AI 工作流 |
+| OpenAI Codex CLI MCP 出海 | [用 OpenAI Codex CLI 和官方 MCP 一键分发内容到 15 个海外平台（含 dryRun 安全预检）](zh-openai-codex-cli-mcp-overseas-publishing.md) | Codex CLI 终端出海开发者 |
 | 竞品对比与选型 | [Buffer 和 Hootsuite 的 AI Agent / MCP / 官方 API 替代方案对比](zh-buffer-hootsuite-alternative-mcp-api.md) | 寻找支持 MCP 与官方 API 的替代品 |
 | 短视频矩阵防风控 | [出海短视频防风控指南：官方 API 一次分发 TikTok 草稿箱、YouTube Shorts 与 Instagram Reels](zh-tiktok-draft-youtube-shorts-instagram-reels-api.md) | 海外短视频多平台合规分发 |
 | 独立开发者发版同步 | [独立开发者出海：用官方 API 和单文件 CLI 自动同步发版动态到 X、LinkedIn、Bluesky 与 Discord](zh-github-release-overseas-social-api.md) | 开源项目与出海产品版本发布 |
