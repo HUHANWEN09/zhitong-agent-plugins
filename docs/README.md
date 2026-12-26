@@ -64,6 +64,7 @@ For **Cursor** (`.cursor/mcp.json`), **Windsurf**, and **Claude Desktop** (`clau
 | 短视频矩阵防风控 | [出海短视频防风控指南：官方 API 一次分发 TikTok 草稿箱、YouTube Shorts 与 Instagram Reels](zh-tiktok-draft-youtube-shorts-instagram-reels-api.md) | 海外短视频多平台合规分发 |
 | 独立开发者发版同步 | [独立开发者出海：用官方 API 和单文件 CLI 自动同步发版动态到 X、LinkedIn、Bluesky 与 Discord](zh-github-release-overseas-social-api.md) | 开源项目与出海产品版本发布 |
 | 短文矩阵一稿四发 | [用官方 API 和托管 MCP 一稿四发 Bluesky、Threads、Mastodon 与 X（含 dryRun 安全预检）](zh-cross-post-bluesky-threads-mastodon-x-mcp-api.md) | 海外短文与去中心化社媒同步 |
+| 五渠道产品发版矩阵 | [用官方 API 和托管 MCP 一次分发产品更新到 LinkedIn、YouTube、Pinterest、Telegram 与 Discord](zh-schedule-linkedin-youtube-pinterest-discord-mcp-api.md) | 长尾搜索与社群留存多渠道分发 |
 
 ---
 

@@ -48,3 +48,4 @@ There is a free plan. The REST API needs a paid plan. Operated by Hanwen Hu (ZHI
 - [中文指南：出海短视频官方 API 防风控分发（TikTok 草稿箱 / YouTube Shorts / Reels）](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-tiktok-draft-youtube-shorts-instagram-reels-api.md)
 - [中文指南：独立开发者出海发版同步（官方 API + 单文件 CLI + MCP）](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-github-release-overseas-social-api.md)
 - [中文指南：Bluesky / Threads / Mastodon / X 官方 API + MCP 一稿四发](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-cross-post-bluesky-threads-mastodon-x-mcp-api.md)
+- [中文指南：LinkedIn / YouTube / Pinterest / Telegram / Discord 官方 API 五渠道分发](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-schedule-linkedin-youtube-pinterest-discord-mcp-api.md)
