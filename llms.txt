@@ -41,6 +41,7 @@ There is a free plan. The REST API needs a paid plan. Operated by Hanwen Hu (ZHI
 - [Cross-Posting to Bluesky, Threads, Mastodon, and X via Official APIs & MCP](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/cross-post-bluesky-threads-mastodon-x-mcp-api.md)
 - [Distribute Across LinkedIn, YouTube, Pinterest, Telegram & Discord via Official APIs & MCP](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/schedule-linkedin-youtube-pinterest-discord-mcp-api.md)
 - [Ayrshare vs. Upload-Post vs. ZHITONG Content Distributor (Social Media API & MCP Comparison)](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/ayrshare-upload-post-vs-zhitong-mcp-social-api.md)
+- [Best Social Media MCP Servers Compared (2026): ZHITONG vs. Postiz, Blotato, Buffer & Postproxy](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/best-social-media-mcp-servers-compared-zhitong-postiz-blotato-buffer.md)
 - [Buffer & Hootsuite Alternative with MCP & Official API](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/buffer-hootsuite-alternative-mcp-api.md)
 - [Claude Desktop MCP vs. Zapier and Make](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/claude-desktop-mcp-vs-zapier-make-social-publishing.md)
 - [中文指南：Claude Code + MCP 出海 15 平台分发](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-claude-code-mcp-overseas-publishing.md)
@@ -51,3 +52,4 @@ There is a free plan. The REST API needs a paid plan. Operated by Hanwen Hu (ZHI
 - [中文指南：Bluesky / Threads / Mastodon / X 官方 API + MCP 一稿四发](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-cross-post-bluesky-threads-mastodon-x-mcp-api.md)
 - [中文指南：LinkedIn / YouTube / Pinterest / Telegram / Discord 官方 API 五渠道分发](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-schedule-linkedin-youtube-pinterest-discord-mcp-api.md)
 - [中文指南：Ayrshare 与海外社媒发布 API / MCP 选型对比](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-ayrshare-social-api-mcp-comparison.md)
+- [中文指南：2026 海外社媒发布 MCP Server 横评（ZHITONG vs Postiz / Blotato / Buffer / Postproxy）](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-best-social-media-mcp-servers-compared.md)

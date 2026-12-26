@@ -135,6 +135,7 @@ Unlike raw posting scripts, Content Distributor is designed for human-in-the-loo
 - [Cross-Posting to Bluesky, Threads, Mastodon, and X via Official APIs and Hosted MCP](docs/cross-post-bluesky-threads-mastodon-x-mcp-api.md)
 - [How to Distribute Product Updates Across LinkedIn, YouTube, Pinterest, Telegram, and Discord via Official APIs and MCP](docs/schedule-linkedin-youtube-pinterest-discord-mcp-api.md)
 - [Ayrshare vs. Upload-Post vs. ZHITONG Content Distributor: Social Media Publishing APIs & MCP Servers for AI Agents](docs/ayrshare-upload-post-vs-zhitong-mcp-social-api.md)
+- [Best Social Media MCP Servers Compared (2026): Content Distributor by ZHITONG vs. Postiz, Blotato, Buffer & Postproxy](docs/best-social-media-mcp-servers-compared-zhitong-postiz-blotato-buffer.md)
 - [Looking for a Buffer or Hootsuite Alternative with Official API and Hosted MCP for AI Agents?](docs/buffer-hootsuite-alternative-mcp-api.md)
 - [Claude Desktop MCP Server vs. Zapier and Make for Social Media Publishing](docs/claude-desktop-mcp-vs-zapier-make-social-publishing.md)
 - [中文指南：如何用 Claude Code 和 MCP 一键分发内容到 YouTube、TikTok、Instagram 等 15 个海外平台](docs/zh-claude-code-mcp-overseas-publishing.md)
@@ -145,6 +146,7 @@ Unlike raw posting scripts, Content Distributor is designed for human-in-the-loo
 - [中文指南：用官方 API 和托管 MCP 一稿四发 Bluesky、Threads、Mastodon 与 X（含 dryRun 安全预检）](docs/zh-cross-post-bluesky-threads-mastodon-x-mcp-api.md)
 - [中文指南：用官方 API 和托管 MCP 一次分发产品更新到 LinkedIn、YouTube、Pinterest、Telegram 与 Discord](docs/zh-schedule-linkedin-youtube-pinterest-discord-mcp-api.md)
 - [中文指南：Ayrshare 与海外社媒发布 API 怎么选？面向 AI Agent 与独立开发者的 15 平台 MCP + REST API 实测对比](docs/zh-ayrshare-social-api-mcp-comparison.md)
+- [中文指南：2026 海外社媒发布 MCP Server 横评：Content Distributor by ZHITONG 对比 Postiz、Blotato、Buffer 与 Postproxy](docs/zh-best-social-media-mcp-servers-compared.md)
 
 ---
 
