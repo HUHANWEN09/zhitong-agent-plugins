@@ -48,6 +48,7 @@ For **Cursor** (`.cursor/mcp.json`), **Windsurf**, and **Claude Desktop** (`clau
 | GitHub Release Automation | [How to Auto-Announce GitHub Releases to X, LinkedIn, Bluesky, and Discord via Official APIs](github-actions-release-announcement-social-api.md) | Open-source maintainers & indie devs |
 | Short-Video Official APIs | [Official API Workflow: Uploading TikTok Drafts, YouTube Videos, and Instagram Reels Together](official-api-youtube-tiktok-drafts-instagram-reels.md) | Cross-posting short videos safely |
 | Bluesky / Threads / Mastodon / X | [Cross-Posting to Bluesky, Threads, Mastodon, and X via Official APIs and Hosted MCP](cross-post-bluesky-threads-mastodon-x-mcp-api.md) | Short-post cross-posting via official APIs |
+| LinkedIn / YouTube / Pinterest / Discord | [How to Distribute Product Updates Across LinkedIn, YouTube, Pinterest, Telegram, and Discord via Official APIs and MCP](schedule-linkedin-youtube-pinterest-discord-mcp-api.md) | Evergreen & community multi-channel distribution |
 | Buffer / Hootsuite Alternative | [Looking for a Buffer or Hootsuite Alternative with Official API and Hosted MCP for AI Agents?](buffer-hootsuite-alternative-mcp-api.md) | Comparing traditional schedulers vs. MCP |
 | Claude Desktop vs. Zapier/Make | [Claude Desktop MCP Server vs. Zapier and Make for Social Media Publishing](claude-desktop-mcp-vs-zapier-make-social-publishing.md) | Choosing MCP over brittle webhooks |
 

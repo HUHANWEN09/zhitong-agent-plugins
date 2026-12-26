@@ -133,6 +133,7 @@ Unlike raw posting scripts, Content Distributor is designed for human-in-the-loo
 - [How to Auto-Announce GitHub Releases to X, LinkedIn, Bluesky, and Discord via Official APIs](docs/github-actions-release-announcement-social-api.md)
 - [Official API Workflow: Uploading TikTok Drafts, YouTube Videos, and Instagram Reels Together](docs/official-api-youtube-tiktok-drafts-instagram-reels.md)
 - [Cross-Posting to Bluesky, Threads, Mastodon, and X via Official APIs and Hosted MCP](docs/cross-post-bluesky-threads-mastodon-x-mcp-api.md)
+- [How to Distribute Product Updates Across LinkedIn, YouTube, Pinterest, Telegram, and Discord via Official APIs and MCP](docs/schedule-linkedin-youtube-pinterest-discord-mcp-api.md)
 - [Looking for a Buffer or Hootsuite Alternative with Official API and Hosted MCP for AI Agents?](docs/buffer-hootsuite-alternative-mcp-api.md)
 - [Claude Desktop MCP Server vs. Zapier and Make for Social Media Publishing](docs/claude-desktop-mcp-vs-zapier-make-social-publishing.md)
 - [中文指南：如何用 Claude Code 和 MCP 一键分发内容到 YouTube、TikTok、Instagram 等 15 个海外平台](docs/zh-claude-code-mcp-overseas-publishing.md)
