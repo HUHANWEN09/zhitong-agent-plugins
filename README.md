@@ -131,6 +131,7 @@ Unlike raw posting scripts, Content Distributor is designed for human-in-the-loo
 - [Safe AI Social Media Publishing with `dryRun` Validation and Human Confirmation via MCP](docs/safe-ai-social-publishing-dryrun-mcp.md)
 - [Single-File CLI & REST API for Multi-Platform Social Media Scheduling (`zhitong.mjs` + Hosted MCP)](docs/single-file-cli-rest-api-social-scheduling.md)
 - [How to Auto-Announce GitHub Releases to X, LinkedIn, Bluesky, and Discord via Official APIs](docs/github-actions-release-announcement-social-api.md)
+- [How to Publish Social Posts from n8n Using the HTTP Request Node and ZHITONG Content Distributor REST API](docs/n8n-http-request-rest-api-social-publishing.md)
 - [Official API Workflow: Uploading TikTok Drafts, YouTube Videos, and Instagram Reels Together](docs/official-api-youtube-tiktok-drafts-instagram-reels.md)
 - [Cross-Posting to Bluesky, Threads, Mastodon, and X via Official APIs and Hosted MCP](docs/cross-post-bluesky-threads-mastodon-x-mcp-api.md)
 - [How to Distribute Product Updates Across LinkedIn, YouTube, Pinterest, Telegram, and Discord via Official APIs and MCP](docs/schedule-linkedin-youtube-pinterest-discord-mcp-api.md)

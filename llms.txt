@@ -37,6 +37,7 @@ There is a free plan. The REST API needs a paid plan. Operated by Hanwen Hu (ZHI
 - [Safe AI Publishing with dryRun & Confirmation](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/safe-ai-social-publishing-dryrun-mcp.md)
 - [Single-File CLI & REST API Scheduling](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/single-file-cli-rest-api-social-scheduling.md)
 - [Auto-Announce GitHub Releases to Social Platforms via Official APIs](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/github-actions-release-announcement-social-api.md)
+- [Publish Social Posts from n8n with the HTTP Request Node (REST API)](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/n8n-http-request-rest-api-social-publishing.md)
 - [Official API Short-Video Workflow (YouTube, TikTok Drafts, Instagram Reels)](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/official-api-youtube-tiktok-drafts-instagram-reels.md)
 - [Cross-Posting to Bluesky, Threads, Mastodon, and X via Official APIs & MCP](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/cross-post-bluesky-threads-mastodon-x-mcp-api.md)
 - [Distribute Across LinkedIn, YouTube, Pinterest, Telegram & Discord via Official APIs & MCP](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/schedule-linkedin-youtube-pinterest-discord-mcp-api.md)
