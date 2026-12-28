@@ -4,7 +4,7 @@
 
 Write one draft, adapt it per platform, then validate (`dryRun`) and publish or schedule it through each platform's official API. Works on the web, or from Claude, Claude Code, Codex, Cursor, and Devin Desktop (formerly Windsurf) over MCP, plus a zero-dependency single-file CLI (`zhitong.mjs`) and OpenAPI REST API.
 
-Supported platforms (15, official APIs only): YouTube, TikTok (official Draft Inbox), Instagram, Facebook Pages, Threads, LinkedIn, X, Pinterest, Bluesky, Mastodon, Tumblr, Vimeo, Telegram, Telegraph, and Discord. Availability and features depend on the plan, account permissions, and platform limits.
+Supported platforms (15, official APIs only): YouTube, TikTok (direct post or inbox), Instagram, Facebook Pages, Threads, LinkedIn, X, Pinterest, Bluesky, Mastodon, Tumblr, Vimeo, Telegram, Telegraph, and Discord. Availability and features depend on the plan, account permissions, and platform limits.
 
 There is a free plan. The REST API needs a paid plan. Operated by Hanwen Hu (ZHITONG).
 

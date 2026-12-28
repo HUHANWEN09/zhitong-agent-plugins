@@ -1,64 +1,83 @@
-# Publer & Metricool Alternative for AI Workflows: Official API Publishing Across 15 Platforms via Hosted MCP
+# Publer and Metricool Alternative: MCP, API and Free Plans Compared
 
-Creators and marketing teams often start with **Publer** or **Metricool** because both offer clean visual calendars and broad platform coverage. However, as soon as you try to connect **Claude Code**, **OpenAI Codex CLI**, **Cursor**, **Devin Desktop** (formerly Windsurf), **Claude Desktop**, or an automated CI release pipeline to your social accounts, browser-first schedulers run into friction:
+Publer and Metricool both have official MCP servers, so all three tools on this page can work with Claude, ChatGPT or Cursor. What differs is which plan you need for that, which platforms you can publish to, and how much analytics comes with it.
 
-- No native **hosted Streamable HTTP MCP server** with server-side `dryRun` preflight validation;
-- Limited scriptability for developer release workflows (single-file CLI / clean OpenAPI REST API);
-- Extra clicks needed to adapt one video or changelog across both mainstream video feeds and developer/community networks like **Bluesky**, **Mastodon**, **Telegram**, **Telegraph**, and **Discord**.
-
-**[Content Distributor by ZHITONG](https://app.xingyuzhitong.com)** is built specifically for creators and developers who want both a clean web workbench **and** native AI-agent/API automation—backed exclusively by **official platform APIs across 15 social networks**.
+We build [Content Distributor by ZHITONG](https://app.xingyuzhitong.com), one of the three. Facts about Publer and Metricool come from their own pages, checked on 28 December 2026. Confirm on the linked pages before you decide.
 
 ---
 
-## Side-by-Side Comparison
+## At a glance
 
-| Dimension | Content Distributor by ZHITONG | Publer / Metricool |
-|---|---|---|
-| Core Design | Hybrid web workbench + AI-native hosted MCP + CLI + OpenAPI | Visual browser calendar & analytics suites |
-| Hosted Streamable HTTP MCP | **Yes** (`https://app.xingyuzhitong.com/api/agent/mcp`, OAuth 2.1, `dryRun` built in) | Publer is browser-first; Metricool focuses on analytics connectors |
-| Official API Coverage | **15 platforms**: YouTube, TikTok (direct post or official Draft Inbox), Instagram, Facebook Pages, Threads, LinkedIn, X, Pinterest, Bluesky, Mastodon, Tumblr, Vimeo, Telegram, Telegraph, Discord | Strong mainstream social coverage; community/developer channels vary |
-| Server-Side `dryRun` Preflight | **Built-in** before any live publish or schedule | Manual dashboard preview |
-| Zero-Dependency CLI & REST API | Single-file `zhitong.mjs` + OpenAPI REST API (paid plans) | Limited or higher-tier API access |
-| Free Tier | **Free tier available** (web workbench & MCP evaluation) | Free tier with channel/post limits |
+| | Content Distributor by ZHITONG | Publer | Metricool |
+|---|---|---|---|
+| **Official MCP server** | Every plan, including Free | [Business and Enterprise plans](https://publer.com/help/en/article/how-to-set-up-and-use-publers-mcp-server-14orlq0/) | [Every plan, including Free](https://metricool.com/metricool-mcp-claude/) |
+| **REST API** | Paid plans, from $7/month | Business and Enterprise plans | Advanced plan and above |
+| **Free plan** | 10 deliveries a month, 2 a day, 2 platforms with 1 account each | 3 accounts (not X), 10 scheduled posts per account | 1 brand, 20 scheduled posts a month, no LinkedIn or X |
+| **Paid plans** | Flat price: Pro is $7/month for up to 10 accounts | Depends on the number of accounts and members | By number of brands: Starter from $20/month billed yearly, or $25 monthly |
+| **Best known for** | Publishing to many platforms, from the web or an agent | Bulk scheduling, recycling posts, workspaces | Analytics, competitor tracking, ad campaigns |
+
+A "delivery" is one post to one account. Sending the same video to three accounts uses three deliveries.
 
 ---
 
-## Quick MCP Setup for AI Agents
+## Platforms
 
-Connect Claude Code, Codex, Cursor, Devin Desktop, or Claude Desktop in seconds with no local Docker container:
+- **All three** publish to Facebook, Instagram, TikTok, YouTube, Threads, LinkedIn, X, Pinterest and Bluesky, though some need a paid plan.
+- **Publer** also lists Google Business Profile, WordPress, Mastodon and Telegram.
+- **Metricool** also lists Google Business Profile and Twitch.
+- **Content Distributor** also covers Mastodon, Telegram, Discord, Tumblr, Vimeo and Telegraph. It does not support Google Business Profile, WordPress or Twitch.
+
+---
+
+## When Publer is the better choice
+
+- You load many posts at once. Publer takes up to 500 from a CSV file.
+- You want to recycle your best posts, or run separate workspaces for several brands or clients.
+- You publish to WordPress or Google Business Profile.
+
+## When Metricool is the better choice
+
+- Reporting matters most. It covers competitors and ad campaigns, and its MCP server can read analytics too.
+- You want MCP on a free plan and need more scheduled posts than our free plan allows.
+- You need white label or a post approval system, which are on its higher plans.
+
+## When Content Distributor is the better choice
+
+- You want an agent and a REST API at a low fixed price. Pro is $7/month and includes both.
+- You post to community channels such as Discord and Telegram next to YouTube and TikTok.
+- You want your agent to run a preflight check first. `publish_post` with `dryRun: true` reports, per account, whether the post is ready, still needs settings, or is blocked. Nothing is published.
+- You publish from scripts. There is a [command-line tool](https://app.xingyuzhitong.com/developers) in a single file, on paid plans.
+
+---
+
+## Try it with your own agent
+
+**Claude Code**
 
 ```bash
-# Claude Code
 claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
+```
 
-# OpenAI Codex CLI
+**OpenAI Codex CLI**
+
+```bash
 codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
 ```
 
-### Safe Publishing Prompt Template
+In Claude Desktop, add the same address as a custom connector instead. Sign in when the browser opens, then ask:
 
 ```text
-1. Call list_accounts on content-distributor to inspect my connected YouTube, TikTok, Instagram, LinkedIn, and X accounts.
-2. Prepare tailored posts for ./product-demo.mp4 with per-account overrides (including TikTok direct post or official Draft Inbox delivery and YouTube visibility/madeForKids flags).
-3. Run dryRun=true first and display all validation checks and target schedule times.
-4. Wait for my explicit "Approved" reply before publishing or scheduling.
+List my connected accounts in Content Distributor.
+Draft a post for LinkedIn and Bluesky from the text below, with a shorter version for Bluesky.
+Run a dry run and show me the result for each account. Don't publish yet.
 ```
 
 ---
 
-## When to Keep Publer/Metricool vs. Switch to Content Distributor
+## Before you switch
 
-- **Stay with Publer or Metricool** if your primary need is deep social ad analytics, client agency approval portals, or manual calendar-only team workflows.
-- **Choose Content Distributor by ZHITONG** if you want one official-API publishing hub that works seamlessly from **the web, a single-file CLI, an OpenAPI REST API, and AI coding/writing agents via MCP** across 15 platforms—starting on a free plan.
+- Scheduled posts don't move between tools. Let the old queue finish, or recreate it, so nothing goes out twice.
+- X posts use a monthly points allowance here, because X charges for API access.
+- Our analytics are simpler than Metricool's. If you need competitor or ad reports, keep Metricool for that.
 
----
-
-## Resources
-
-- **Web Workbench (Free Tier Available)**: [https://app.xingyuzhitong.com](https://app.xingyuzhitong.com)
-- **All 15 Official API Platforms**: [https://app.xingyuzhitong.com/product](https://app.xingyuzhitong.com/product)
-- **Pricing**: [https://app.xingyuzhitong.com/pricing](https://app.xingyuzhitong.com/pricing)
-- **Developers (MCP, CLI & Open API)**: [https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
-- **Agent Plugins & Bilingual Guides Repo**: [https://github.com/HUHANWEN09/zhitong-agent-plugins](https://github.com/HUHANWEN09/zhitong-agent-plugins)
-
-*Operated by Hanwen Hu (ZHITONG).*
+**Links:** [Pricing](https://app.xingyuzhitong.com/pricing) · [Developer docs](https://app.xingyuzhitong.com/developers) · [Publer plans](https://publer.com/plans) · [Metricool pricing](https://metricool.com/pricing/)
