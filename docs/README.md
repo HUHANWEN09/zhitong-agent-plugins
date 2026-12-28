@@ -52,6 +52,7 @@ For **Cursor** (`.cursor/mcp.json`), **Windsurf**, and **Claude Desktop** (`clau
 | LinkedIn / YouTube / Pinterest / Discord | [How to Distribute Product Updates Across LinkedIn, YouTube, Pinterest, Telegram, and Discord via Official APIs and MCP](schedule-linkedin-youtube-pinterest-discord-mcp-api.md) | Evergreen & community multi-channel distribution |
 | Ayrshare / Upload-Post vs. ZHITONG | [Ayrshare vs. Upload-Post vs. ZHITONG Content Distributor: Social Media Publishing APIs & MCP Servers for AI Agents](ayrshare-upload-post-vs-zhitong-mcp-social-api.md) | Developer & AI agent API / MCP comparison |
 | Social Media MCP Servers (2026) | [Best Social Media MCP Servers Compared (2026): Content Distributor by ZHITONG vs. Postiz, Blotato, Buffer & Postproxy](best-social-media-mcp-servers-compared-zhitong-postiz-blotato-buffer.md) | Head-to-head MCP server comparison |
+| Creator Multi-Platform Video Guide | [How to Publish One Video to YouTube, TikTok, Instagram, and 12 Other Platforms Without Losing Reach](publish-one-video-to-youtube-tiktok-instagram-15-platforms.md) | Official API creator workflow across 15 platforms |
 | Buffer / Hootsuite Alternative | [Looking for a Buffer or Hootsuite Alternative with Official API and Hosted MCP for AI Agents?](buffer-hootsuite-alternative-mcp-api.md) | Comparing traditional schedulers vs. MCP |
 | Claude Desktop vs. Zapier/Make | [Claude Desktop MCP Server vs. Zapier and Make for Social Media Publishing](claude-desktop-mcp-vs-zapier-make-social-publishing.md) | Choosing MCP over brittle webhooks |
 
@@ -70,6 +71,7 @@ For **Cursor** (`.cursor/mcp.json`), **Windsurf**, and **Claude Desktop** (`clau
 | 五渠道产品发版矩阵 | [用官方 API 和托管 MCP 一次分发产品更新到 LinkedIn、YouTube、Pinterest、Telegram 与 Discord](zh-schedule-linkedin-youtube-pinterest-discord-mcp-api.md) | 长尾搜索与社群留存多渠道分发 |
 | 社媒 API 与 MCP 选型 | [Ayrshare 与海外社媒发布 API 怎么选？面向 AI Agent 与独立开发者的 15 平台 MCP + REST API 实测对比](zh-ayrshare-social-api-mcp-comparison.md) | AI Agent 与独立开发者 API / MCP 对比选型 |
 | 海外社媒 MCP 横评 | [2026 海外社媒发布 MCP Server 横评：Content Distributor by ZHITONG 对比 Postiz、Blotato、Buffer 与 Postproxy](zh-best-social-media-mcp-servers-compared.md) | 2026 主流社媒 MCP Server 横向对比 |
+| 创作者 15 平台一稿多发 | [一个视频怎么同时发到 YouTube、TikTok、Instagram 等 15 个海外平台？创作者合规防风控实操指南](zh-publish-one-video-to-15-overseas-platforms.md) | 创作者官方 API 合规防风控指南 |
 
 ---
 
