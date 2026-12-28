@@ -158,6 +158,8 @@ Unlike raw posting scripts, Content Distributor is designed for human-in-the-loo
 - [YouTube Shorts、TikTok 草稿箱与 Instagram Reels 无水印同步发布指南（中文）](docs/zh-schedule-youtube-shorts-tiktok-instagram-reels-no-watermark.md)
 - [How Solo Founders Automate Product Distribution Across LinkedIn, X, Threads, and Bluesky](docs/build-indie-founder-distribution-linkedin-x-threads-bluesky.md)
 - [出海独立开发者怎么同时运营 LinkedIn、X、Threads 和 Bluesky？官方 API + MCP 定时分发实战（中文）](docs/zh-indie-founder-distribution-linkedin-x-threads-bluesky.md)
+- [How to Schedule Instagram, Facebook Pages, Threads, and Pinterest Together via Official APIs](docs/schedule-instagram-facebook-threads-pinterest-official-api.md)
+- [Instagram、Facebook 主页、Threads 与 Pinterest 官方 API + MCP 一站式定时发布指南（中文）](docs/zh-schedule-instagram-facebook-threads-pinterest-official-api.md)
 
 ---
 

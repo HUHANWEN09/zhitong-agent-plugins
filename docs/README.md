@@ -80,6 +80,8 @@ For **Cursor** (`.cursor/mcp.json`), **Windsurf**, and **Claude Desktop** (`clau
 | 短视频无水印一稿三发 | [YouTube Shorts、TikTok 草稿箱与 Instagram Reels 无水印同步发布指南（官方 API 防风控实操）](zh-schedule-youtube-shorts-tiktok-instagram-reels-no-watermark.md) | 9:16 竖屏母片无水印合规同步分发 |
 | Solo Founder Distribution (EN) | [How Solo Founders Automate Product Distribution Across LinkedIn, X, Threads, and Bluesky](build-indie-founder-distribution-linkedin-x-threads-bluesky.md) | Weekly founder changelog & multi-network text adaptation |
 | 独立开发者四渠道分发 | [出海独立开发者怎么同时运营 LinkedIn、X、Threads 和 Bluesky？官方 API + MCP 定时分发实战](zh-indie-founder-distribution-linkedin-x-threads-bluesky.md) | LinkedIn / X / Threads / Bluesky 官方 API 定时分发 |
+| Visual Channels Scheduling (EN) | [How to Schedule Instagram, Facebook Pages, Threads, and Pinterest Together via Official APIs](schedule-instagram-facebook-threads-pinterest-official-api.md) | Official API scheduling for Meta channels & Pinterest |
+| 视觉四平台定时分发 | [Instagram、Facebook 主页、Threads 与 Pinterest 怎么一站式定时发布？官方 API + MCP 指南](zh-schedule-instagram-facebook-threads-pinterest-official-api.md) | Instagram / Facebook / Threads / Pinterest 官方 API 排期 |
 
 ---
 
