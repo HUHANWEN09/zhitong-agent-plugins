@@ -56,3 +56,7 @@ There is a free plan. The REST API needs a paid plan. Operated by Hanwen Hu (ZHI
 - [中文指南：Ayrshare 与海外社媒发布 API / MCP 选型对比](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-ayrshare-social-api-mcp-comparison.md)
 - [中文指南：2026 海外社媒发布 MCP Server 横评（ZHITONG vs Postiz / Blotato / Buffer / Postproxy）](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-best-social-media-mcp-servers-compared.md)
 - [中文指南：一个视频同时分发到 YouTube、TikTok、Instagram 等 15 个海外平台实操指南](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-publish-one-video-to-15-overseas-platforms.md)
+- [中文指南：AI Agent 自动发社媒如何避免误发（MCP dryRun 预检与人工确认）](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-safe-ai-social-publishing-dryrun-mcp.md)
+- [中文指南：单文件零依赖 CLI（zhitong.mjs）+ REST API 多平台社媒定时发布](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-single-file-cli-rest-api-social-scheduling.md)
+- [中文指南：Claude Desktop 接 MCP 发社媒 vs Zapier / Make 自动化工作流对比](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-claude-desktop-mcp-vs-zapier-make-social-publishing.md)
+- [中文指南：Cursor / Windsurf 接入托管 MCP 直连 15 个海外社媒平台](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-cursor-windsurf-mcp-social-media-publishing.md)

@@ -150,6 +150,10 @@ Unlike raw posting scripts, Content Distributor is designed for human-in-the-loo
 - [中文指南：Ayrshare 与海外社媒发布 API 怎么选？面向 AI Agent 与独立开发者的 15 平台 MCP + REST API 实测对比](docs/zh-ayrshare-social-api-mcp-comparison.md)
 - [中文指南：2026 海外社媒发布 MCP Server 横评：Content Distributor by ZHITONG 对比 Postiz、Blotato、Buffer 与 Postproxy](docs/zh-best-social-media-mcp-servers-compared.md)
 - [中文指南：一个视频怎么同时发到 YouTube、TikTok、Instagram 等 15 个海外平台？创作者合规防风控实操指南](docs/zh-publish-one-video-to-15-overseas-platforms.md)
+- [AI Agent 自动发社媒如何避免误发？基于 MCP 的 dryRun 预检与人工确认实战指南（中文）](docs/zh-safe-ai-social-publishing-dryrun-mcp.md)
+- [单文件零依赖 CLI + REST API 多平台社媒定时发布指南（zhitong.mjs + 托管 MCP，中文）](docs/zh-single-file-cli-rest-api-social-scheduling.md)
+- [Claude Desktop 接 MCP 发社媒 vs Zapier / Make 自动化工作流（中文）](docs/zh-claude-desktop-mcp-vs-zapier-make-social-publishing.md)
+- [Cursor / Windsurf 接入托管 MCP：让 AI 编程工具直连 15 个海外社媒平台（中文）](docs/zh-cursor-windsurf-mcp-social-media-publishing.md)
 
 ---
 

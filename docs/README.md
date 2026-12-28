@@ -72,6 +72,10 @@ For **Cursor** (`.cursor/mcp.json`), **Windsurf**, and **Claude Desktop** (`clau
 | 社媒 API 与 MCP 选型 | [Ayrshare 与海外社媒发布 API 怎么选？面向 AI Agent 与独立开发者的 15 平台 MCP + REST API 实测对比](zh-ayrshare-social-api-mcp-comparison.md) | AI Agent 与独立开发者 API / MCP 对比选型 |
 | 海外社媒 MCP 横评 | [2026 海外社媒发布 MCP Server 横评：Content Distributor by ZHITONG 对比 Postiz、Blotato、Buffer 与 Postproxy](zh-best-social-media-mcp-servers-compared.md) | 2026 主流社媒 MCP Server 横向对比 |
 | 创作者 15 平台一稿多发 | [一个视频怎么同时发到 YouTube、TikTok、Instagram 等 15 个海外平台？创作者合规防风控实操指南](zh-publish-one-video-to-15-overseas-platforms.md) | 创作者官方 API 合规防风控指南 |
+| MCP 防误发预检实战 | [AI Agent 自动发社媒如何避免误发？基于 MCP 的 dryRun 预检与人工确认实战指南](zh-safe-ai-social-publishing-dryrun-mcp.md) | Claude Code / Codex / Claude Desktop 安全发布闭环 |
+| 单文件 CLI + REST API | [单文件零依赖 CLI + REST API 多平台社媒定时发布指南（zhitong.mjs + 托管 MCP）](zh-single-file-cli-rest-api-social-scheduling.md) | 独立开发者与 CI/CD 轻量定时分发 |
+| MCP vs Zapier / Make | [Claude Desktop 接 MCP 发社媒 vs Zapier / Make 自动化工作流：出海创作者怎么选？](zh-claude-desktop-mcp-vs-zapier-make-social-publishing.md) | Claude Desktop 托管 MCP 与传统自动化选型对比 |
+| Cursor / Windsurf 接入 | [Cursor / Windsurf 接入托管 MCP：让 AI 编程工具直连 15 个海外社媒平台](zh-cursor-windsurf-mcp-social-media-publishing.md) | IDE 内一键基于 CHANGELOG 安全发版宣传 |
 
 ---
 
