@@ -66,3 +66,5 @@ There is a free plan. The REST API needs a paid plan. Operated by Hanwen Hu (ZHI
 - [中文指南：出海独立开发者 LinkedIn / X / Threads / Bluesky 官方 API + MCP 定时分发](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-indie-founder-distribution-linkedin-x-threads-bluesky.md)
 - [Schedule Instagram, Facebook Pages, Threads & Pinterest via Official APIs (EN)](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/schedule-instagram-facebook-threads-pinterest-official-api.md)
 - [中文指南：Instagram / Facebook 主页 / Threads / Pinterest 官方 API + MCP 定时发布](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-schedule-instagram-facebook-threads-pinterest-official-api.md)
+- [Automate Community Updates to Telegram, Discord & Telegraph via MCP (EN)](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/automate-telegram-discord-telegraph-community-updates-mcp.md)
+- [中文指南：Telegram / Discord / Telegraph 官方 API + MCP 社群自动广播](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-automate-telegram-discord-telegraph-community-updates-mcp.md)
