@@ -1,3 +1,5 @@
+> Read the live web editions at [app.xingyuzhitong.com/guides](https://app.xingyuzhitong.com/guides) (English) and [app.xingyuzhitong.com/guides/zh](https://app.xingyuzhitong.com/guides/zh) (中文).
+
 # Content Distributor by ZHITONG — Guides, MCP Tutorials & Official API Workflows
 
 Welcome to the documentation hub for **[Content Distributor by ZHITONG](https://app.xingyuzhitong.com)** — a hosted multi-platform publishing workbench and **Streamable HTTP MCP server** (`https://app.xingyuzhitong.com/api/agent/mcp`) supporting **15 social platforms via official APIs only** (YouTube, TikTok official Draft Inbox, Instagram, Facebook Pages, Threads, LinkedIn, X, Pinterest, Bluesky, Mastodon, Tumblr, Vimeo, Telegram, Telegraph, and Discord).

@@ -17,7 +17,7 @@ Draft, adapt per platform, schedule, and publish posts and videos across your ow
 | Platform | Capabilities |
 |---|---|
 | **YouTube** | Video upload, scheduling, title/tags/category/visibility, Made for Kids settings |
-| **TikTok** | Draft upload with visibility, comment/Duet/Stitch, commercial & music disclosures |
+| **TikTok** | Direct post or inbox delivery with visibility, comment/Duet/Stitch, commercial & music disclosures |
 | **Instagram** | Feed posts, Reels, carousels, captions & scheduling |
 | **Facebook** | Page posts, photos, videos & scheduling |
 | **Threads** | Text & media publishing |
@@ -169,6 +169,8 @@ Unlike raw posting scripts, Content Distributor is designed for human-in-the-loo
 - Product: https://app.xingyuzhitong.com/product
 - Pricing: https://app.xingyuzhitong.com/pricing
 - Developers & Open API: https://app.xingyuzhitong.com/developers
+- Guides (English): https://app.xingyuzhitong.com/guides
+- 中文指南 (Chinese Guides): https://app.xingyuzhitong.com/guides/zh
 - Support: https://app.xingyuzhitong.com/support · [Privacy](https://app.xingyuzhitong.com/privacy) · [Terms](https://app.xingyuzhitong.com/terms)
 
 Operated by Hanwen Hu, an individual developer, under the ZHITONG brand.
