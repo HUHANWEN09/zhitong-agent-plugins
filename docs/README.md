@@ -76,6 +76,8 @@ For **Cursor** (`.cursor/mcp.json`), **Windsurf**, and **Claude Desktop** (`clau
 | 单文件 CLI + REST API | [单文件零依赖 CLI + REST API 多平台社媒定时发布指南（zhitong.mjs + 托管 MCP）](zh-single-file-cli-rest-api-social-scheduling.md) | 独立开发者与 CI/CD 轻量定时分发 |
 | MCP vs Zapier / Make | [Claude Desktop 接 MCP 发社媒 vs Zapier / Make 自动化工作流：出海创作者怎么选？](zh-claude-desktop-mcp-vs-zapier-make-social-publishing.md) | Claude Desktop 托管 MCP 与传统自动化选型对比 |
 | Cursor / Windsurf 接入 | [Cursor / Windsurf 接入托管 MCP：让 AI 编程工具直连 15 个海外社媒平台](zh-cursor-windsurf-mcp-social-media-publishing.md) | IDE 内一键基于 CHANGELOG 安全发版宣传 |
+| Short-Form Video No Watermark (EN) | [How to Cross-Post YouTube Shorts, TikTok Drafts, and Instagram Reels Without Watermarks](schedule-youtube-shorts-tiktok-instagram-reels-without-watermarks.md) | Clean 9:16 master workflow via official APIs |
+| 短视频无水印一稿三发 | [YouTube Shorts、TikTok 草稿箱与 Instagram Reels 无水印同步发布指南（官方 API 防风控实操）](zh-schedule-youtube-shorts-tiktok-instagram-reels-no-watermark.md) | 9:16 竖屏母片无水印合规同步分发 |
 
 ---
 

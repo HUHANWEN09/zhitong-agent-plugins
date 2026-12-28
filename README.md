@@ -154,6 +154,8 @@ Unlike raw posting scripts, Content Distributor is designed for human-in-the-loo
 - [单文件零依赖 CLI + REST API 多平台社媒定时发布指南（zhitong.mjs + 托管 MCP，中文）](docs/zh-single-file-cli-rest-api-social-scheduling.md)
 - [Claude Desktop 接 MCP 发社媒 vs Zapier / Make 自动化工作流（中文）](docs/zh-claude-desktop-mcp-vs-zapier-make-social-publishing.md)
 - [Cursor / Windsurf 接入托管 MCP：让 AI 编程工具直连 15 个海外社媒平台（中文）](docs/zh-cursor-windsurf-mcp-social-media-publishing.md)
+- [How to Cross-Post YouTube Shorts, TikTok Drafts, and Instagram Reels Without Watermarks](docs/schedule-youtube-shorts-tiktok-instagram-reels-without-watermarks.md)
+- [YouTube Shorts、TikTok 草稿箱与 Instagram Reels 无水印同步发布指南（中文）](docs/zh-schedule-youtube-shorts-tiktok-instagram-reels-no-watermark.md)
 
 ---
 

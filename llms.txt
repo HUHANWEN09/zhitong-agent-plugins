@@ -60,3 +60,5 @@ There is a free plan. The REST API needs a paid plan. Operated by Hanwen Hu (ZHI
 - [中文指南：单文件零依赖 CLI（zhitong.mjs）+ REST API 多平台社媒定时发布](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-single-file-cli-rest-api-social-scheduling.md)
 - [中文指南：Claude Desktop 接 MCP 发社媒 vs Zapier / Make 自动化工作流对比](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-claude-desktop-mcp-vs-zapier-make-social-publishing.md)
 - [中文指南：Cursor / Windsurf 接入托管 MCP 直连 15 个海外社媒平台](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-cursor-windsurf-mcp-social-media-publishing.md)
+- [Cross-Post YouTube Shorts, TikTok Drafts & Instagram Reels Without Watermarks (EN)](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/schedule-youtube-shorts-tiktok-instagram-reels-without-watermarks.md)
+- [中文指南：YouTube Shorts、TikTok 草稿箱与 Instagram Reels 无水印官方 API 同步发布](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-schedule-youtube-shorts-tiktok-instagram-reels-no-watermark.md)
