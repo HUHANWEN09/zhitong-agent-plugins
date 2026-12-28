@@ -71,6 +71,8 @@ There is a free plan. The REST API needs a paid plan. Operated by Hanwen Hu (ZHI
 - [中文指南：Telegram / Discord / Telegraph 官方 API + MCP 社群自动广播](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-automate-telegram-discord-telegraph-community-updates-mcp.md)
 - [Publer & Metricool Alternative for AI Workflows via Official APIs & MCP (EN)](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/publer-metricool-alternative-official-api-mcp.md)
 - [中文指南：Publer / Metricool 的 AI Agent 与 15 平台托管 MCP 替代方案对比](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-publer-metricool-alternative-official-api-mcp.md)
+- [Distribute Long & Short Videos Across YouTube, Vimeo, TikTok & Instagram (EN)](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/distribute-long-and-short-videos-youtube-vimeo-tiktok-instagram.md)
+- [中文指南：长短视频分层分发到 YouTube / Vimeo / TikTok / Instagram](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-distribute-long-and-short-videos-youtube-vimeo-tiktok-instagram.md)
 
 - Web Guides (EN): https://app.xingyuzhitong.com/guides
 - Web Guides (ZH): https://app.xingyuzhitong.com/guides/zh

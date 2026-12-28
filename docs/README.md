@@ -88,6 +88,8 @@ For **Cursor** (`.cursor/mcp.json`) — note: for **Claude Desktop**, add the re
 | 社群三平台自动广播 | [开源项目与出海产品怎么自动同步更新到 Telegram、Discord 和 Telegraph？官方 API + MCP 实战](zh-automate-telegram-discord-telegraph-community-updates-mcp.md) | Telegram 频道 / Discord 公告 / Telegraph 长文同步 |
 | Publer & Metricool Alternative (EN) | [Publer & Metricool Alternative for AI Workflows: Official API Publishing via MCP](publer-metricool-alternative-official-api-mcp.md) | Hybrid web workbench + hosted MCP + CLI comparison |
 | Publer / Metricool 替代对比 | [Publer 和 Metricool 的 AI Agent / 官方 API 替代方案：15 个海外平台托管 MCP 实测对比](zh-publer-metricool-alternative-official-api-mcp.md) | Publer / Metricool 与托管 MCP 方案对比选型 |
+| Long & Short Video Distribution (EN) | [Distribute Long-Form and Short-Form Videos Across YouTube, Vimeo, TikTok, and Instagram](distribute-long-and-short-videos-youtube-vimeo-tiktok-instagram.md) | 16:9 & 9:16 limits and workflow |
+| 长短视频分层分发 | [长短视频分层分发到 YouTube、Vimeo、TikTok 与 Instagram 指南](zh-distribute-long-and-short-videos-youtube-vimeo-tiktok-instagram.md) | 横竖屏时长与文件上限实操 |
 
 ---
 

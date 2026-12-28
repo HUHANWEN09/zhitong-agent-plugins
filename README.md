@@ -160,6 +160,8 @@ Unlike raw posting scripts, Content Distributor is designed for human-in-the-loo
 - [开源项目与出海产品自动同步 Telegram、Discord 与 Telegraph 实战（中文）](docs/zh-automate-telegram-discord-telegraph-community-updates-mcp.md)
 - [Publer & Metricool Alternative for AI Workflows (15 Official APIs + Hosted MCP)](docs/publer-metricool-alternative-official-api-mcp.md)
 - [Publer 和 Metricool 的 AI Agent / 官方 API 替代方案对比（中文）](docs/zh-publer-metricool-alternative-official-api-mcp.md)
+- [Distribute Long-Form and Short-Form Videos Across YouTube, Vimeo, TikTok, and Instagram](docs/distribute-long-and-short-videos-youtube-vimeo-tiktok-instagram.md)
+- [长短视频分层分发到 YouTube、Vimeo、TikTok 与 Instagram 指南（中文）](docs/zh-distribute-long-and-short-videos-youtube-vimeo-tiktok-instagram.md)
 
 ---
 
