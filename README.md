@@ -156,6 +156,8 @@ Unlike raw posting scripts, Content Distributor is designed for human-in-the-loo
 - [Cursor / Windsurf 接入托管 MCP：让 AI 编程工具直连 15 个海外社媒平台（中文）](docs/zh-cursor-windsurf-mcp-social-media-publishing.md)
 - [How to Cross-Post YouTube Shorts, TikTok Drafts, and Instagram Reels Without Watermarks](docs/schedule-youtube-shorts-tiktok-instagram-reels-without-watermarks.md)
 - [YouTube Shorts、TikTok 草稿箱与 Instagram Reels 无水印同步发布指南（中文）](docs/zh-schedule-youtube-shorts-tiktok-instagram-reels-no-watermark.md)
+- [How Solo Founders Automate Product Distribution Across LinkedIn, X, Threads, and Bluesky](docs/build-indie-founder-distribution-linkedin-x-threads-bluesky.md)
+- [出海独立开发者怎么同时运营 LinkedIn、X、Threads 和 Bluesky？官方 API + MCP 定时分发实战（中文）](docs/zh-indie-founder-distribution-linkedin-x-threads-bluesky.md)
 
 ---
 

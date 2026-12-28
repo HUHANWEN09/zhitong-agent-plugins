@@ -62,3 +62,5 @@ There is a free plan. The REST API needs a paid plan. Operated by Hanwen Hu (ZHI
 - [中文指南：Cursor / Windsurf 接入托管 MCP 直连 15 个海外社媒平台](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-cursor-windsurf-mcp-social-media-publishing.md)
 - [Cross-Post YouTube Shorts, TikTok Drafts & Instagram Reels Without Watermarks (EN)](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/schedule-youtube-shorts-tiktok-instagram-reels-without-watermarks.md)
 - [中文指南：YouTube Shorts、TikTok 草稿箱与 Instagram Reels 无水印官方 API 同步发布](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-schedule-youtube-shorts-tiktok-instagram-reels-no-watermark.md)
+- [Solo Founder Distribution Across LinkedIn, X, Threads & Bluesky (EN)](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/build-indie-founder-distribution-linkedin-x-threads-bluesky.md)
+- [中文指南：出海独立开发者 LinkedIn / X / Threads / Bluesky 官方 API + MCP 定时分发](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-indie-founder-distribution-linkedin-x-threads-bluesky.md)

@@ -78,6 +78,8 @@ For **Cursor** (`.cursor/mcp.json`), **Windsurf**, and **Claude Desktop** (`clau
 | Cursor / Windsurf 接入 | [Cursor / Windsurf 接入托管 MCP：让 AI 编程工具直连 15 个海外社媒平台](zh-cursor-windsurf-mcp-social-media-publishing.md) | IDE 内一键基于 CHANGELOG 安全发版宣传 |
 | Short-Form Video No Watermark (EN) | [How to Cross-Post YouTube Shorts, TikTok Drafts, and Instagram Reels Without Watermarks](schedule-youtube-shorts-tiktok-instagram-reels-without-watermarks.md) | Clean 9:16 master workflow via official APIs |
 | 短视频无水印一稿三发 | [YouTube Shorts、TikTok 草稿箱与 Instagram Reels 无水印同步发布指南（官方 API 防风控实操）](zh-schedule-youtube-shorts-tiktok-instagram-reels-no-watermark.md) | 9:16 竖屏母片无水印合规同步分发 |
+| Solo Founder Distribution (EN) | [How Solo Founders Automate Product Distribution Across LinkedIn, X, Threads, and Bluesky](build-indie-founder-distribution-linkedin-x-threads-bluesky.md) | Weekly founder changelog & multi-network text adaptation |
+| 独立开发者四渠道分发 | [出海独立开发者怎么同时运营 LinkedIn、X、Threads 和 Bluesky？官方 API + MCP 定时分发实战](zh-indie-founder-distribution-linkedin-x-threads-bluesky.md) | LinkedIn / X / Threads / Bluesky 官方 API 定时分发 |
 
 ---
 
