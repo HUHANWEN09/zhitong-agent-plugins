@@ -162,6 +162,8 @@ Unlike raw posting scripts, Content Distributor is designed for human-in-the-loo
 - [Instagram、Facebook 主页、Threads 与 Pinterest 官方 API + MCP 一站式定时发布指南（中文）](docs/zh-schedule-instagram-facebook-threads-pinterest-official-api.md)
 - [How to Automate Community Announcements to Telegram, Discord, and Telegraph via MCP](docs/automate-telegram-discord-telegraph-community-updates-mcp.md)
 - [开源项目与出海产品自动同步 Telegram、Discord 与 Telegraph 实战（中文）](docs/zh-automate-telegram-discord-telegraph-community-updates-mcp.md)
+- [Publer & Metricool Alternative for AI Workflows (15 Official APIs + Hosted MCP)](docs/publer-metricool-alternative-official-api-mcp.md)
+- [Publer 和 Metricool 的 AI Agent / 官方 API 替代方案对比（中文）](docs/zh-publer-metricool-alternative-official-api-mcp.md)
 
 ---
 

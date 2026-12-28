@@ -84,6 +84,8 @@ For **Cursor** (`.cursor/mcp.json`), **Windsurf**, and **Claude Desktop** (`clau
 | 视觉四平台定时分发 | [Instagram、Facebook 主页、Threads 与 Pinterest 怎么一站式定时发布？官方 API + MCP 指南](zh-schedule-instagram-facebook-threads-pinterest-official-api.md) | Instagram / Facebook / Threads / Pinterest 官方 API 排期 |
 | Community Broadcasts (EN) | [How to Automate Community Announcements to Telegram, Discord, and Telegraph via MCP](automate-telegram-discord-telegraph-community-updates-mcp.md) | Synchronized Telegram / Discord / Telegraph release updates |
 | 社群三平台自动广播 | [开源项目与出海产品怎么自动同步更新到 Telegram、Discord 和 Telegraph？官方 API + MCP 实战](zh-automate-telegram-discord-telegraph-community-updates-mcp.md) | Telegram 频道 / Discord 公告 / Telegraph 长文同步 |
+| Publer & Metricool Alternative (EN) | [Publer & Metricool Alternative for AI Workflows: Official API Publishing via MCP](publer-metricool-alternative-official-api-mcp.md) | Hybrid web workbench + hosted MCP + CLI comparison |
+| Publer / Metricool 替代对比 | [Publer 和 Metricool 的 AI Agent / 官方 API 替代方案：15 个海外平台托管 MCP 实测对比](zh-publer-metricool-alternative-official-api-mcp.md) | Publer / Metricool 与托管 MCP 方案对比选型 |
 
 ---
 
