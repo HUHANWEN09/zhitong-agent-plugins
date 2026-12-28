@@ -20,6 +20,8 @@ There is a free plan. The REST API needs a paid plan. Operated by Hanwen Hu (ZHI
 - [Single-file CLI](https://app.xingyuzhitong.com/agent/zhitong.mjs)
 - [OpenAPI English](https://app.xingyuzhitong.com/api/agent/v1/openapi.json?lang=en)
 - [OpenAPI 中文](https://app.xingyuzhitong.com/api/agent/v1/openapi.json)
+- [Official n8n Community Node (npm)](https://www.npmjs.com/package/@xingyuzhitong/n8n-nodes-content-distributor)
+- [Official n8n Community Node (GitHub)](https://github.com/xingyuzhitong/n8n-nodes-content-distributor)
 
 ## Quick Connect
 
@@ -44,7 +46,7 @@ There is a free plan. The REST API needs a paid plan. Operated by Hanwen Hu (ZHI
 - [Distribute Across LinkedIn, YouTube, Pinterest, Telegram & Discord via Official APIs & MCP](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/schedule-linkedin-youtube-pinterest-discord-mcp-api.md)
 - [Ayrshare vs. Upload-Post vs. ZHITONG Content Distributor (Social Media API & MCP Comparison)](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/ayrshare-upload-post-vs-zhitong-mcp-social-api.md)
 - [Best Social Media MCP Servers Compared (2026): ZHITONG vs. Postiz, Blotato, Buffer & Postproxy](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/best-social-media-mcp-servers-compared-zhitong-postiz-blotato-buffer.md)
-- [How to Publish One Video to YouTube, TikTok, Instagram & 12 Other Platforms via Official APIs](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/publish-one-video-to-youtube-tiktok-instagram-15-platforms.md)
+- [How to Publish One Video Across Up to 14 Video-Capable Platforms via Official APIs](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/publish-one-video-to-youtube-tiktok-instagram-15-platforms.md)
 - [Buffer & Hootsuite Alternative with MCP & Official API](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/buffer-alternative-mcp-api.md)
 - [Claude Desktop MCP vs. Zapier and Make](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/claude-desktop-mcp-vs-zapier-make-social-publishing.md)
 - [中文指南：Claude Code + MCP 出海 15 平台分发](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-claude-code-mcp-overseas-publishing.md)
@@ -56,7 +58,7 @@ There is a free plan. The REST API needs a paid plan. Operated by Hanwen Hu (ZHI
 - [中文指南：LinkedIn / YouTube / Pinterest / Telegram / Discord 官方 API 五渠道分发](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-schedule-linkedin-youtube-pinterest-discord-mcp-api.md)
 - [中文指南：Ayrshare 与海外社媒发布 API / MCP 选型对比](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-ayrshare-social-api-mcp-comparison.md)
 - [中文指南：2026 海外社媒发布 MCP Server 横评（ZHITONG vs Postiz / Blotato / Buffer / Postproxy）](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-best-social-media-mcp-servers-compared.md)
-- [中文指南：一个视频同时分发到 YouTube、TikTok、Instagram 等 15 个海外平台实操指南](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-publish-one-video-to-15-overseas-platforms.md)
+- [中文指南：一个视频同时分发到最多 14 个支持视频的海外平台实操指南](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-publish-one-video-to-15-overseas-platforms.md)
 - [中文指南：AI Agent 自动发社媒如何避免误发（MCP dryRun 预检与人工确认）](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-safe-ai-social-publishing-dryrun-mcp.md)
 - [中文指南：单文件零依赖 CLI（zhitong.mjs）+ REST API 多平台社媒定时发布](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-single-file-cli-rest-api-social-scheduling.md)
 - [中文指南：Claude Desktop 接 MCP 发社媒 vs Zapier / Make 自动化工作流对比](https://github.com/HUHANWEN09/zhitong-agent-plugins/blob/main/docs/zh-claude-desktop-mcp-vs-zapier-make-social-publishing.md)

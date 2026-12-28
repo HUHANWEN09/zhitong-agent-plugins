@@ -9,6 +9,7 @@ Draft, adapt per platform, schedule, and publish posts and videos across your ow
 | [content-distributor](plugins/content-distributor) | Draft, schedule, and publish posts to your connected social accounts via official APIs, read account & post metrics, and manage comments/messages where supported. |
 | Remote MCP (Streamable HTTP) | `https://app.xingyuzhitong.com/api/agent/mcp` (OAuth 2.1, no local server required) |
 | REST API & Single-File CLI | [API Quick Start](https://app.xingyuzhitong.com/developers) · [OpenAPI (EN)](https://app.xingyuzhitong.com/api/agent/v1/openapi.json?lang=en) · [zhitong.mjs CLI](https://app.xingyuzhitong.com/agent/zhitong.mjs) |
+| Official n8n Community Node | [`@xingyuzhitong/n8n-nodes-content-distributor`](https://www.npmjs.com/package/@xingyuzhitong/n8n-nodes-content-distributor) ([GitHub](https://github.com/xingyuzhitong/n8n-nodes-content-distributor)) — upload media, draft, check readiness, schedule & publish in n8n |
 
 ---
 
