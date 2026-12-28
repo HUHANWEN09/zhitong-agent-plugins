@@ -1,103 +1,68 @@
-# Cross-Posting to Bluesky, Threads, Mastodon, and X via Official APIs and Hosted MCP
+# Cross-Post to Bluesky, Threads, Mastodon and X Without Copy and Paste
 
-Developers, open-source maintainers, and creators no longer publish short-form updates in just one place. Audiences are split across **X**, **Bluesky**, **Threads**, and **Mastodon**—each with its own character limits, link-card handling, media constraints, and authentication model.
-
-Manually pasting the same announcement into four different web apps wastes time and leads to inconsistent formatting. On the other hand, unofficial browser bots break frequently and risk account locks.
-
-This guide shows how to cross-post and schedule updates across **Bluesky, Threads, Mastodon, and X** (plus 11 other networks) from one workspace or directly from **Claude, Claude Code, OpenAI Codex CLI, or Cursor** using the hosted **Content Distributor by ZHITONG** MCP server (`https://app.xingyuzhitong.com/api/agent/mcp`).
+Bluesky, Threads, Mastodon and X look alike, but the same text rarely works on all four. The limits differ, and so do the habits of the people reading. Here is a simple way to write once, adapt quickly, and send everything together.
 
 ---
 
-## Platform Constraints at a Glance
+## The limits that matter
 
-| Platform | Typical Short-Post Limit | Adaptation Tips | API Path |
-| --- | --- | --- | --- |
-| **X** | 280 chars (standard) | Concise hook, 1–2 relevant tags, clean URL | Official API |
-| **Bluesky** | 300 graphemes | Conversational tone, native link card, alt text on images | Official API |
-| **Threads** | 500 chars | Slightly richer context, discussion-oriented ending | Official API |
-| **Mastodon** | 500 chars (default) | Clear hashtags for discovery, image alt text expected | Official API |
+| | Characters | Good to know |
+|---|---|---|
+| **X** | 280 | A post with a link uses more points than one without |
+| **Bluesky** | 300 | A short, plain sentence plus a link works well |
+| **Threads** | 500 | Conversational posts fit better than announcements |
+| **Mastodon** | 500 | Many servers care about image descriptions and content warnings |
 
-**Content Distributor by ZHITONG** supports **15 platforms through official APIs**: YouTube, TikTok (official drafts inbox), Instagram, Facebook Pages, Threads, LinkedIn, X, Pinterest, Bluesky, Mastodon, Tumblr, Vimeo, Telegram, Telegraph, and Discord. There is a free plan to start; the standalone REST API requires a paid plan.
+The Mastodon limit is the common default. Some servers allow more.
 
 ---
 
-## Step 1: Connect Hosted MCP to Your AI Client
+## Write the shortest version first
 
-Pick the client you already work in:
+Start with 280 characters for X. If the idea doesn't fit, it probably contains two ideas. Then expand it:
 
-### Claude Code
+- **Bluesky:** keep the sentence and drop anything that sounds like an ad.
+- **Threads:** add the story behind it, or a question you really want answered.
+- **Mastodon:** add context for people who don't know the project, and use a few specific hashtags, because many people find posts through them.
+
+## When the text is long
+
+Content Distributor can split a long text into a connected thread on X, Bluesky and Mastodon, with up to 25 posts and optional numbering. Threads isn't part of that feature, so write a shorter version for it.
+
+You can also attach a first comment on X, Bluesky and Mastodon. It is posted as a reply after the main post succeeds, which is a handy place for a link.
+
+---
+
+## Send all four from an AI agent
+
+**Claude Code**
+
 ```bash
 claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
 ```
 
-### OpenAI Codex CLI
+**OpenAI Codex CLI**
+
 ```bash
 codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
 ```
 
-### Cursor / Windsurf / Claude Desktop
-Add this to `.cursor/mcp.json` or `claude_desktop_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "content-distributor": {
-      "url": "https://app.xingyuzhitong.com/api/agent/mcp"
-    }
-  }
-}
-```
-
-Optionally install the open-source multi-platform publishing skill for reusable drafting and safety workflows:
-
-```bash
-npx skills add HUHANWEN09/zhitong-agent-plugins
-```
-
-Sign in once via OAuth to your [Content Distributor by ZHITONG](https://app.xingyuzhitong.com) workspace. Your connected Bluesky, Threads, Mastodon, and X credentials stay managed inside the hosted workspace rather than sitting in local `.env` files.
-
----
-
-## Step 2: Draft Once, Adapt Automatically Per Network
-
-Instead of posting identical text everywhere, ask your AI agent to inspect your connected accounts and generate platform-native variants from a single source (such as a release note, blog post, or product update):
+Sign in when the browser opens. There is no API key to copy, and MCP works on every plan, including Free.
 
 ```text
-List my connected Bluesky, Threads, Mastodon, and X accounts in ZHITONG Content Distributor.
-Using the summary in docs/release-v2.1.md, write a tailored post for each network respecting its character limit and community norms.
-Run dryRun: true on all four calls first and show me the exact payloads and validation results before publishing.
+Here is my update: [paste text]
+Prepare one post for my X, Bluesky, Threads and Mastodon accounts.
+Write a separate version for each, within its character limit.
+On X, put the link in the first comment instead of the post.
+Run a dry run and show me the four versions side by side.
 ```
 
----
-
-## Step 3: Verify `dryRun: true` Output, Then Schedule
-
-Review the preflight response to confirm:
-
-1. Every variant fits within its network's character cap without awkward truncation.
-2. Target `accountId` values match the exact profiles you intend to publish to.
-3. Attached screenshots or cover images pass media validation.
-
-Once approved, schedule all four networks in one turn:
-
-```text
-Approved. Schedule all four posts for tomorrow at 14:00 UTC and return the job IDs.
-```
+Each version is stored with its account in the same post, so you schedule and track them together.
 
 ---
 
-## Why Teams Prefer Official APIs + MCP Over Browser Scrapers
+## Then stay for the replies
 
-- **No fragile DOM selectors**: Official API integrations keep working when platforms redesign their web UIs.
-- **Explicit safety gate**: `dryRun: true` catches formatting or permission issues before anything goes public.
-- **Unified visibility**: Check publishing outcomes, post metrics, and supported comments/messages from the same workspace or MCP session.
+Cross-posting saves the copying, not the conversation. On these four networks, replies are where most of the value is. Pick the one or two where people really answer you, and spend the time you saved there.
 
----
-
-## Links
-
-- **Workspace (Free Plan Available)**: [https://app.xingyuzhitong.com](https://app.xingyuzhitong.com)
-- **Developer & MCP Docs**: [https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
-- **LLM Index (`llms.txt`)**: [https://app.xingyuzhitong.com/llms.txt](https://app.xingyuzhitong.com/llms.txt)
-- **Open-Source Agent Skills & Guides**: [https://github.com/HUHANWEN09/zhitong-agent-plugins](https://github.com/HUHANWEN09/zhitong-agent-plugins)
-- **Official MCP Registry ID**: `com.xingyuzhitong/content-distributor`
+**Links:** [Supported platforms](https://app.xingyuzhitong.com/product) · [Developer docs](https://app.xingyuzhitong.com/developers) · [Pricing](https://app.xingyuzhitong.com/pricing)

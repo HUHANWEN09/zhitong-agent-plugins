@@ -1,81 +1,93 @@
-# 单文件零依赖 CLI + REST API 多平台社媒定时发布指南（`zhitong.mjs` + 托管 MCP）
+# 用命令行和 REST API 定时发布海外社媒内容
 
-大多数面向开发者的社媒排期工具往往走向两个极端：
-- **重型自托管套件**：需要维护 Docker Compose、数据库、缓存，还要自己去逐个平台申请 YouTube、TikTok、Meta 开发者审核；
-- **臃肿的全局 npm CLI**：装上几十上百个依赖包，只为了在 CI 或终端里发一条定时动态。
-
-**[Content Distributor by ZHITONG](https://app.xingyuzhitong.com)** 提供了一条更轻量的路线：一个 **单文件零依赖 CLI（`zhitong.mjs`）**、一套标准 **OpenAPI REST API**，外加一个 **托管 Streamable HTTP MCP Server**——底层全部基于 **15 个海外平台的官方 API**。
+视频如果是脚本批量做出来的，最后一步发布也应该是一条命令。Content Distributor 有三种自动发布的方式，这一页讲清各自适合什么，并给出能直接用的例子。
 
 ---
 
-## 统一覆盖 15 个官方 API 平台
+## 先选对方式
 
-一套工具即可管理以下全部渠道：
-- **视频平台**：YouTube、TikTok（官方草稿箱）、Vimeo
-- **图文与主流社媒**：Instagram（Feed / Reels / 轮播）、Facebook Pages、Pinterest
-- **文字与开发者社区**：X（Twitter）、Threads、LinkedIn、Bluesky、Mastodon、Tumblr
-- **频道与社群**：Telegram、Telegraph、Discord
+| | 适合 | 套餐 |
+|---|---|---|
+| **命令行**（`zhitong.mjs`） | 在脚本或定时任务里发视频、图片 | 付费版 |
+| **REST API** | 纯文字内容、自己的程序、n8n 这类工具 | 付费版 |
+| **托管 MCP** | 配合 Claude Code、Codex、Cursor 等 AI 使用 | 所有套餐，包括免费版 |
+
+三种方式和网页工作台共用同一批账号、草稿和排期。
 
 ---
 
-## 1. 单文件零依赖 CLI（`zhitong.mjs`）
+## 命令行：只有一个文件，不用装依赖
 
-在 Shell 脚本、Cron 定时任务、GitHub Actions 或本地自动化流水线中，无需安装任何 npm 依赖树，直接下载单文件 Node.js CLI 即可运行：
+需要 Node.js，以及在[开发者接入页](https://app.xingyuzhitong.com/settings/developer)创建的 API 密钥。
 
 ```bash
-curl -fsSL https://app.xingyuzhitong.com/agent/zhitong.mjs -o zhitong.mjs
-node zhitong.mjs --help
+curl -O https://app.xingyuzhitong.com/agent/zhitong.mjs
+export ZHITONG_API_KEY="你的密钥"
+
+node zhitong.mjs doctor      # 检查密钥和连接
+node zhitong.mjs accounts    # 列出已连接的账号
 ```
 
-在 **[app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)** 获取工作区凭证即可调用（网页端与 MCP 提供免费版体验；直接调用 REST API 与 CLI 需付费版，详见 [定价方案](https://app.xingyuzhitong.com/pricing)）。
-
-### 典型自动化场景
-- **开源发版自动同步**：在 GitHub Actions 监听 Tag 推送，自动把 Release Notes 分发或排期到 X、Threads、LinkedIn、Bluesky、Mastodon、Telegram 与 Discord。
-- **短视频渲染后自动入队**：本地剪辑或渲染完一条竖屏视频后，一次上传即可同时分发至 YouTube Shorts、TikTok 官方草稿箱与 Instagram Reels，并按账号覆盖不同标题与标签。
-- **CI 内置 `dryRun` 预检**：在真正入队前先运行 `dryRun`，如果文案超长或漏填平台合规项，直接在流水线里快速失败报错，避免半途发布失败。
-
----
-
-## 2. 标准 OpenAPI REST API
-
-如果你想在 Python、Go、Rust 或 TypeScript 服务里直接集成，无需封装 CLI，直接拉取线上 OpenAPI 规范即可：
-
-- **OpenAPI 规范地址**：`https://app.xingyuzhitong.com/api/agent/v1/openapi.json?lang=en`
-- **开发者快速入门**：[https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
-
-OAuth 令牌刷新、大视频断点续传以及各平台官方接口协议均由 Content Distributor 统一托管，你的业务脚本只需发送一次标准化请求，并按需附带 `accountOverrides`。
-
----
-
-## 3. 与托管 Streamable HTTP MCP 双模协同
-
-在脚本化发版之外，如果你希望在 **Claude Code**、**OpenAI Codex CLI**、**Claude Desktop** 或 **Cursor** 里用自然语言起草、预检和排期，可以同时把同一个工作区接到托管 MCP 入口（`https://app.xingyuzhitong.com/api/agent/mcp`，OAuth 2.1）：
+先预检，再排期：
 
 ```bash
-# Claude Code
-claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
+node zhitong.mjs publish \
+  --file ./launch.mp4 \
+  --text "Version 2 is out. Here is what changed." \
+  --accounts "My YouTube,My TikTok" \
+  --dry-run
 
-# OpenAI Codex CLI
-codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
+node zhitong.mjs publish \
+  --file ./launch.mp4 \
+  --text "Version 2 is out. Here is what changed." \
+  --accounts "My YouTube,My TikTok" \
+  --at "2027-01-15T15:00:00Z"
 ```
 
+- `--accounts` 填账号名或编号，用英文逗号隔开；`--group` 直接用保存好的账号分组。
+- 视频已经在网上，就用 `--url` 代替 `--file`，要求是 HTTPS 直链。
+- `--overrides settings.json` 给每个账号写不同的文案和设置。
+- `--json` 输出方便程序读取的结果。
+- `node zhitong.mjs status 内容编号 --wait` 等到各平台出结果。
+
+命令行每次都要带一个文件或文件链接。只发文字，请用 REST API。
+
 ---
 
-## 方案对比一览
+## REST API：建草稿、预检、发布
 
-| 方案类型 | 需要自建服务器 / Docker？ | 官方平台 API？ | 最适合人群 |
-|---|---|---|---|
-| 自托管开源套件（如 Postiz） | 是（Docker + 数据库 + 自申请各平台 OAuth） | 需自行完成各平台应用审核 | 有运维精力、强自托管需求团队 |
-| **Content Distributor（`zhitong.mjs` + REST + MCP）** | **否**（单文件 + 托管 OAuth） | **是（15 个海外平台）** | 独立开发者、出海创作者、CI 流水线与 AI Agent |
+```bash
+API=https://app.xingyuzhitong.com/api/agent/v1
+
+# 1. 建草稿
+curl -s "$API/drafts" \
+  -H "Authorization: Bearer $ZHITONG_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: release-2-0-announcement" \
+  -d '{"contentText":"Version 2 is out.","platformTargets":["账号编号"]}'
+
+# 2. 用第 1 步返回的 postId 做预检
+curl -s "$API/posts/内容编号/publish" \
+  -H "Authorization: Bearer $ZHITONG_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"dryRun":true}'
+
+# 3. 定时发布
+curl -s "$API/posts/内容编号/publish" \
+  -H "Authorization: Bearer $ZHITONG_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"scheduledAt":"2027-01-15T15:00:00Z"}'
+```
+
+账号编号从 `GET /accounts` 取。全部接口见 [OpenAPI 文件](https://app.xingyuzhitong.com/openapi.json)。
 
 ---
 
-## 相关链接
+## 上自动化之前
 
-- 网页工作台：[https://app.xingyuzhitong.com](https://app.xingyuzhitong.com)
-- 产品与 15 平台能力：[https://app.xingyuzhitong.com/product](https://app.xingyuzhitong.com/product)
-- 定价方案：[https://app.xingyuzhitong.com/pricing](https://app.xingyuzhitong.com/pricing)
-- 开发者文档：[https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
-- 开源 Agent 插件与实战指南：[https://github.com/HUHANWEN09/zhitong-agent-plugins](https://github.com/HUHANWEN09/zhitong-agent-plugins)
+- 密钥放在密钥管理工具或环境变量里，不要写进仓库。
+- 开发时用测试密钥（`cdk_test_` 开头），它调用发布时只做检查。
+- 请求次数按套餐有每日上限，也有每分钟上限。收到 429，按 `Retry-After` 的时间等一等。
+- 排好的内容由我们的服务器发布，创建它的那台电脑可以关机。
 
-*由个人开发者胡翰文（ZHITONG）独立开发与维护。*
+**相关链接：**[支持的平台](https://app.xingyuzhitong.com/product) · [开发者文档](https://app.xingyuzhitong.com/developers) · [套餐价格](https://app.xingyuzhitong.com/pricing)

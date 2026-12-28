@@ -1,70 +1,92 @@
-# Official API Workflow: Uploading TikTok Drafts, YouTube Videos, and Instagram Reels Together via Hosted MCP & REST API
+# Publish One Video to YouTube, TikTok and Instagram Reels Through Official APIs
 
-Publishing the same short-form vertical video across **YouTube Shorts**, **TikTok**, and **Instagram Reels** (plus **Facebook Pages**, **Threads**, **Bluesky**, **Mastodon**, and **X**) is one of the highest-leverage distribution loops for creators and indie developers — and one of the easiest places to break your accounts if you rely on unofficial browser scripts.
-
-Building and maintaining three separate official video pipelines yourself means dealing with:
-- **YouTube Data API v3**: Resumable binary chunk uploads, OAuth 2.0 refresh tokens, `Made for Kids` flags, visibility controls, and strict Google Cloud API audits.
-- **TikTok Content Posting API**: Creator info queries, privacy/comment/Duet/Stitch toggles, commercial/music disclosures, and asynchronous upload status polling — with uploads delivered cleanly into **TikTok drafts** for final in-app review.
-- **Instagram / Meta Graph API**: Two-step media container creation and publishing, strict aspect ratios, and Business/Creator account OAuth scopes.
-
-**[Content Distributor by ZHITONG](https://app.xingyuzhitong.com)** consolidates all of these official APIs into a single **hosted creator publishing workbench**, **OpenAPI REST API**, **single-file CLI (`zhitong.mjs`)**, and **hosted Streamable HTTP MCP server** (`https://app.xingyuzhitong.com/api/agent/mcp`).
+One vertical video usually goes to three places: YouTube Shorts, TikTok and Instagram Reels. Each has its own upload process and its own required settings. This guide shows how to prepare all three in one post, and how to use TikTok's inbox when you want to finish the video in the app.
 
 ---
 
-## Why Official APIs + TikTok Drafts Beat Browser Automation
+## What each platform asks for
 
-Unofficial Playwright/Selenium uploaders and cookie scrapers routinely trigger security checkpoints, shadowbans, or permanent suspensions on TikTok, Instagram, and YouTube.
-
-Using an official API workbench gives you:
-1. **Standard OAuth authorization** per channel — no password sharing and no headless browser fingerprints.
-2. **TikTok draft delivery**: Video uploads land safely in your TikTok drafts with pre-configured captions and disclosures so you can attach trending audio or do a final check before posting live.
-3. **Single upload, per-platform adaptation**: Upload one 9:16 H.264/AAC MP4 file once, then customize titles, tags, covers, and captions per channel (`accountOverrides`).
+| | You need to decide | Worth knowing |
+|---|---|---|
+| **YouTube** | Title, visibility, and whether the video is made for kids | Title up to 100 characters. Tags, category and a custom cover are optional |
+| **TikTok** | Who can view it, whether to allow comments, duets and stitches, and any commercial disclosure | Publish directly, or send to your TikTok inbox |
+| **Instagram Reels** | Caption and cover | Needs a professional account (business or creator) |
 
 ---
 
-## Quick Setup for AI Coding Agents (Claude Code, Codex, Claude Desktop, Cursor)
+## TikTok: publish directly or finish in the app
 
-1. Sign in at **[app.xingyuzhitong.com](https://app.xingyuzhitong.com)** (a free tier is available; REST API access is included on paid plans — see [Pricing](https://app.xingyuzhitong.com/pricing)) and connect your YouTube, TikTok, Instagram, and text-network accounts via official OAuth.
-2. Connect the hosted Streamable HTTP MCP server (`https://app.xingyuzhitong.com/api/agent/mcp`, OAuth 2.1):
+**Direct post.** You set the caption, visibility and disclosure in Content Distributor, and TikTok publishes the video.
+
+**Inbox upload.** The video goes to your TikTok inbox. You open the notification in the TikTok app, add music, text or effects, and post it yourself. This works for videos only. Write the caption and choose the settings in TikTok, because that is where the post is completed.
+
+Choose the inbox when the video needs TikTok's own music or editing tools. Choose direct post when it is already finished.
+
+---
+
+## Prepare all three with an AI agent
+
+**Claude Code**
 
 ```bash
-# Claude Code
 claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
+```
 
-# Codex
+**OpenAI Codex CLI**
+
+```bash
 codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
 ```
 
----
+Sign in when the browser opens. There is no API key to copy, and MCP works on every plan, including Free.
 
-## End-to-End Multi-Platform Video Release Prompt (with `dryRun` Safety Gate)
+Then ask:
 
 ```text
-1. Call list_accounts to check my connected YouTube, TikTok, Instagram, Threads, and Bluesky accounts.
-2. Upload ./clip-vertical-9x16.mp4 once and prepare per-platform overrides:
-   - YouTube: Shorts title (<= 70 chars), description with link, tags, visibility=public, madeForKids=false
-   - TikTok: deliver as draft with comments enabled and accurate commercial disclosure
-   - Instagram: Reels caption + concise hashtags
-   - Threads & Bluesky: short companion post (<= 300 graphemes for Bluesky)
-3. Run dryRun=true first and display the full validation checklist and scheduled time (tomorrow 14:00 UTC).
-4. Wait for my explicit confirmation before scheduling or uploading.
+Use https://example.com/clip.mp4
+Prepare one post for my YouTube, TikTok and Instagram accounts.
+- YouTube: title "Fix a leaking tap in 40 seconds", public, not made for kids
+- TikTok: send it to my inbox
+- Instagram: short caption, 3 hashtags
+Run a dry run and show me the results.
 ```
 
----
-
-## Video Format Checklist for Clean Cross-Posting
-
-To avoid platform rejections across YouTube Shorts, TikTok drafts, and Instagram Reels from a single master file:
-- **Container & Codecs**: MP4 (`H.264` video + `AAC` audio, `faststart` moov atom).
-- **Aspect Ratio**: `9:16` vertical (`1080×1920`).
-- **Frame Rate & Audio**: 30 fps or 60 fps, stereo 48 kHz AAC.
+The video is uploaded once. The per-platform settings travel with the same post.
 
 ---
 
-## Resources
+## With the CLI (paid plans)
 
-- Workbench: [https://app.xingyuzhitong.com](https://app.xingyuzhitong.com)
-- Full 15-Platform Capability Matrix: [https://app.xingyuzhitong.com/product](https://app.xingyuzhitong.com/product)
-- Pricing: [https://app.xingyuzhitong.com/pricing](https://app.xingyuzhitong.com/pricing)
-- Developers, MCP & OpenAPI Docs: [https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
-- Plugin & Guides Repo: [https://github.com/HUHANWEN09/zhitong-agent-plugins](https://github.com/HUHANWEN09/zhitong-agent-plugins)
+```bash
+node zhitong.mjs publish \
+  --file ./clip.mp4 \
+  --text "Fix a leaking tap in 40 seconds" \
+  --accounts "My YouTube,My TikTok,My Instagram" \
+  --overrides overrides.json \
+  --dry-run
+```
+
+`overrides.json` holds the settings for each account, keyed by account ID:
+
+```json
+{
+  "YOUTUBE_ACCOUNT_ID": {
+    "title": "Fix a leaking tap in 40 seconds",
+    "privacyLevel": "public",
+    "madeForKids": false
+  },
+  "TIKTOK_ACCOUNT_ID": {
+    "tiktokDelivery": "inbox"
+  }
+}
+```
+
+Run `node zhitong.mjs accounts` to see the IDs.
+
+---
+
+## After publishing
+
+YouTube may still be processing when a post shows as published, so higher resolutions can appear a little later. TikTok reviews videos before they become visible to everyone. Open the post in the workbench, or ask your agent for its status, to see each platform separately.
+
+**Links:** [Supported platforms](https://app.xingyuzhitong.com/product) · [Developer docs](https://app.xingyuzhitong.com/developers) · [Pricing](https://app.xingyuzhitong.com/pricing)

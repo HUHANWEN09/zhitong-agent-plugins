@@ -1,63 +1,75 @@
-# 出海独立开发者怎么同时运营 LinkedIn、X、Threads 和 Bluesky？官方 API + MCP 定时分发实战
+# 一个人怎么运营 LinkedIn、X、Threads 和 Bluesky：每周一小时
 
-大多数出海独立开发者擅长写代码和打磨产品，却最容易在“持续做产品分发”这件事上掉链子：写一篇更新日志或开发周报本身并不难，难的是每周都要手动改写不同字数和风格，逐一登录 **LinkedIn**、**X**、**Threads** 和 **Bluesky**（外加 **Mastodon**、**Telegram**、**Discord**）上传截图、贴文案、设定时。
-
-解决这个问题的正确方式不是去跑容易封号的浏览器模拟脚本，而是用 **[Content Distributor by ZHITONG](https://app.xingyuzhitong.com)** 搭一套 **纯官方 API** 的可复用分发流水线——既可以在网页工作台操作，也可以用单文件零依赖 CLI（`zhitong.mjs`），或者直接在 **Claude Code**、**OpenAI Codex CLI**、**Cursor**、**Windsurf**、**Claude Desktop** 里通过托管 MCP 一键调度。
+一个人做产品，推广只能用剩下的时间，而剩下的时间常常是零。能坚持几个月的小习惯，比声势浩大的发布周更有用。下面这套做法每周大约花一小时，管四个以文字为主的平台：LinkedIn、X、Threads 和 Bluesky。
 
 ---
 
-## 1. 一份核心更新，如何适配四个海外主流文字阵地？
+## 平时随手记
 
-直接把同一段话原样粘贴到所有平台，通常既容易触发字数截断，也拿不到好互动，因为四个平台的受众语气与限制截然不同：
+准备一个文件，比如 `updates.md`，有事就加一行：
 
-| 平台 | 字数限制与调性 | 推荐改写策略 |
+- 上线了一个功能，修好了一个问题
+- 同一个问题，有客户问了第二遍
+- 一个让你意外的数字
+- 一个后来改了主意的决定
+
+不用写得漂亮，真实就行。
+
+## 周一集中写
+
+挑出最好的三条，每条先写成一句清楚的话，再改成四个版本：
+
+| | 适合的角度 | 长度 |
 |---|---|---|
-| **LinkedIn** | 长文专业叙事 | 先讲解决的具体痛点，用 3 条要点概括改进，结尾抛一个开放问题引导同行讨论 |
-| **X（Twitter）** | 单条 280 字符 | 一句话强钩子 + 关键数据或一张直观产品演示图/短视频 |
-| **Threads** | 500 字符 | 轻松自然的 Build in Public 口吻，分段清晰，适合分享踩坑与幕后故事 |
-| **Bluesky** | 300 字素 | 精炼技术要点 + 清晰配图说明与官网直链卡片 |
+| **LinkedIn** | 你学到了什么，对同行有什么用 | 英文 100–200 词 |
+| **X** | 最有力的那一句 | 280 个字符以内 |
+| **Threads** | 同一件事，像讲给朋友听 | 500 个字符以内 |
+| **Bluesky** | 平实的事实加链接 | 300 个字符以内 |
 
-通过 **分账号差异化覆写（`accountOverrides`）**，你只需上传一次演示视频或截图素材，就能在单次调用里为不同渠道分别填入最合适的文案。
+LinkedIn 的长度是建议，另外三个是平台限制。
 
 ---
 
-## 2. 在 AI 编程工具中直连托管 MCP（免本地部署）
+## 改写交给 AI
 
-如果你平时就在 **Claude Code**、**Codex**、**Cursor** 或 **Claude Desktop** 里维护 `CHANGELOG.md`，直接接入托管 Streamable HTTP MCP 入口（OAuth 2.1，无需本地部署服务）：
+如果你用 Claude Code 或 Codex，笔记就在它手边。接上 [Content Distributor by ZHITONG](https://app.xingyuzhitong.com)：
 
-```text
-https://app.xingyuzhitong.com/api/agent/mcp
+**Claude Code**
+
+```bash
+claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
 ```
 
-### 每周产品更新分发提示词模板（含 `dryRun` 防误发闸门）
+**OpenAI Codex CLI**
 
-```text
-1. 调用 content-distributor 的 list_accounts 检查我已绑定的 LinkedIn、X、Threads 和 Bluesky 账号。
-2. 读取本仓库最新的 CHANGELOG.md，为四个平台分别生成适配文案：
-   - LinkedIn：结构化独立开发者更新，包含 3 个核心改进要点
-   - X：控制在 260 字符以内的精炼钩子
-   - Threads：450 字符以内、偏轻松交流口吻的开发幕后动态
-   - Bluesky：280 字素以内的简洁技术摘要
-3. 附上 ./demo-preview.png，先跑一次 dryRun=true 预检校验所有字数与必填项。
-4. 把完整预览与定时的时间（周二 14:00 UTC）列给我看，在我明确回复「确认」之前不要发布或排期。
+```bash
+codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
 ```
 
+浏览器弹出后登录就行，不用复制密钥。所有套餐都能用 MCP，包括免费版。
+
+```text
+读 updates.md，挑出对其他创业者最有用的三条。
+每条都写 LinkedIn、X、Threads、Bluesky 四个英文版本。
+尽量用我的原话，文件里没有的数字和说法不要加。
+建三条草稿，分别放在周二、周三、周四早上 9 点，纽约时间。
+先做预检，排期之前全部给我看。
+```
+
+「不要加数字」这句很重要。你不拦着，AI 真会编出一个增长率来。
+
+最后自己念一遍。哪句不像你说的话，就改掉。
+
 ---
 
-## 3. 从文字周报无缝扩展到 15 个海外全渠道
+## 要花多少钱
 
-由于同一个工作区基于官方 API 统一支持 **15 个海外平台**——涵盖 **YouTube**、**TikTok（官方草稿箱）**、**Instagram**、**Facebook Pages**、**Pinterest**、**Mastodon**、**Tumblr**、**Vimeo**、**Telegram**、**Telegraph**、**Discord**——当你发布功能演示视频时，也能和图文动态共用同一套排期体系。
-
-- 网页工作台与托管 MCP **提供免费版**可直接上手体验；
-- 如需接入 GitHub Actions 或自动化发版脚本，付费版提供标准 **OpenAPI REST API** 与单文件 CLI（`zhitong.mjs`），详见 [定价方案](https://app.xingyuzhitong.com/pricing)。
+免费版是两个平台各一个账号、每月 10 次投递，够你试试这个习惯合不合适。每周三条、发四个平台，一个月大约 50 次投递，用 Pro 就够，每月 7 美元，包含 600 次。X 另外按点数算，带链接更耗点数，把链接留给真正需要的内容。
 
 ---
 
-## 相关链接
+## 只看一件事
 
-- 网页工作台（含免费版）：[https://app.xingyuzhitong.com](https://app.xingyuzhitong.com)
-- 支持的 15 个官方 API 平台：[https://app.xingyuzhitong.com/product](https://app.xingyuzhitong.com/product)
-- 开发者文档（MCP / CLI / REST API）：[https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
-- 开源 Agent 插件与双语指南仓库：[https://github.com/HUHANWEN09/zhitong-agent-plugins](https://github.com/HUHANWEN09/zhitong-agent-plugins)
+一个月后，看看哪些内容带来了回复、注册或者真正的对话，别只看播放和曝光。这类内容多写一点，毫无反应的平台就停掉。四个平台只是起点，不是任务。
 
-*由个人开发者胡翰文（ZHITONG）独立开发与维护。*
+**相关链接：**[支持的平台](https://app.xingyuzhitong.com/product) · [开发者文档](https://app.xingyuzhitong.com/developers) · [套餐价格](https://app.xingyuzhitong.com/pricing)

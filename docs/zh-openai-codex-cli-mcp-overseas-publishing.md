@@ -1,93 +1,77 @@
-# 中文指南：用 OpenAI Codex CLI 和官方 MCP 一键分发内容到 15 个海外平台（含 dryRun 安全预检）
+# 用 OpenAI Codex CLI 发布海外社媒内容
 
-对于习惯在终端里用 **OpenAI Codex CLI** 写代码、生成版本日志和演示脚本的独立开发者与出海团队来说，每次发版都要打开十几个海外社媒后台逐一上传、改文案、排期，既打断开发节奏，也容易出错；而用非官方爬虫或模拟点击脚本，又面临封号和频繁失效的风险。
-
-本文演示如何在 **OpenAI Codex CLI** 中一条命令接入 **Content Distributor by ZHITONG** 托管远程 MCP 服务（`https://app.xingyuzhitong.com/api/agent/mcp`），通过官方 API 一次性安全分发图文与视频到 **15 个海外平台**，并利用 `dryRun` 安全护栏确保每条公开内容都先审后发。
+OpenAI 的 Codex CLI 支持云端 MCP，所以它不只能写发布文案。接上 [Content Distributor by ZHITONG](https://app.xingyuzhitong.com) 以后，它可以列出你的社媒账号，给每个平台准备合适的版本，做完预检再排期。
 
 ---
 
-## 支持的 15 个海外平台（全部走官方 API）
-
-- **视频与短视频**：YouTube、TikTok（官方草稿箱，支持入箱后再配乐微调）、Vimeo
-- **图文与社交动态**：Instagram、Facebook Pages、Threads、LinkedIn、X、Pinterest、Bluesky、Mastodon、Tumblr
-- **社群与即时分发**：Telegram、Telegraph、Discord
-
-> 说明：具体可用平台与功能取决于套餐档位、已授权账号权限与各平台官方限制；平台提供免费版起步，独立 REST API 需付费版。
-
----
-
-## 第一步：在 OpenAI Codex CLI 中接入远程 MCP 服务
-
-在终端执行一条命令完成注册：
+## 1. 添加服务
 
 ```bash
-codex mcp add zhitong-content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
+codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
 ```
 
-检查是否成功挂载：
+浏览器弹出后登录。没有弹出，就运行：
 
 ```bash
-codex mcp list
+codex mcp login content-distributor
 ```
 
-首次调用工具时，浏览器会引导完成 [Content Distributor by ZHITONG](https://app.xingyuzhitong.com) 的 OAuth 授权登录。各海外社媒账号的官方 OAuth 令牌均安全托管在工作台内，无需在本地 `.env` 或代码仓库里明文存放各平台密钥。
-
-如需为 Codex、Claude Code 或 Cursor 加载多平台发帖最佳实践与安全护栏技能包，可顺手安装开源 Skill：
+也可以添加我们的插件市场，再从里面安装 `content-distributor`，插件带有给 AI 看的使用说明：
 
 ```bash
-npx skills add HUHANWEN09/zhitong-agent-plugins
+codex plugin marketplace add HUHANWEN09/zhitong-agent-plugins
 ```
 
----
+## 2. 至少连一个账号
 
-## 第二步：先查已绑定账号，再生成差异化文案
+账号在[网页工作台](https://app.xingyuzhitong.com)里连接，因为每个平台都要在它自己的页面上由你授权。你让 Codex 发到还没连的平台，它也可以把连接地址给你。
 
-不要在提示词里手写账号 ID，让 Codex 先读取真实工作台状态：
+免费版足够试用：两个平台各一个账号，每月 10 次投递，每天 2 次。
+
+## 3. 先做个小任务
 
 ```text
-查询我在 ZHITONG Content Distributor 里已绑定的海外账号，按视频类、图文类和短文类分组列出。
+列出我在 Content Distributor 里连接的账号。
+每个账号能发什么，有没有需要处理的？
 ```
 
-随后让 Codex 读取本地 `CHANGELOG.md` 或演示视频路径，按各平台规则自动改写：
+## 4. 用项目里的内容来写
 
-- **YouTube / Vimeo**：生成清晰的英文标题、章节说明与标签，首次发布可设为 `unlisted`（不公开列出）方便复查；
-- **TikTok**：通过官方接口上传至 **TikTok 草稿箱**，避免直发风控，同时保留在 App 内挑选热门音乐的灵活性；
-- **LinkedIn / Facebook Pages**：输出偏技术背景与使用场景的中长文；
-- **X / Threads / Bluesky**：提炼简洁要点，严格控制在字符上限内。
-
----
-
-## 第三步：强制启用 `dryRun: true` 做发布前预检
-
-直接对 Codex 下达带安全护栏的指令：
+Codex 本来就能读你的仓库，直接告诉它看哪里：
 
 ```text
-读取 CHANGELOG.md 的 v1.4.0 更新内容，分别为 LinkedIn、Bluesky 和 YouTube（演示视频设为 unlisted）生成适配文案。
-所有发布调用先传 dryRun: true，把校验结果和最终将要发送的完整参数列表展示给我确认，未得到我批准前不要真正发布。
+读 README.md 和最近 10 次提交。
+写一条简短的更新，说说这周用户能感受到的变化。
+- LinkedIn：写成一个小故事，正文里不放话题
+- X：一句话加链接
+- Bluesky：同样的意思，语气随意一点
+建成一条草稿，每个账号用各自的文案。
+先做预检，发布之前全部给我看。
 ```
 
-`dryRun: true` 会在真正发往外部平台前完成参数格式、媒体引用与账号权限校验，从根源上杜绝 AI 误发、发错号或文案超长截断。
+## 5. 你点头再发
+
+回复「发布」，或者「排到明天早上 9 点，柏林时间」。记得说清时区。内容由我们的服务器到点发出，不用一直开着 Codex。
 
 ---
 
-## 第四步：人工确认后定时排期或立即发布
+## 它会用到哪些工具
 
-核对预检结果无误后，再给出明确指令：
-
-```text
-确认无误。把 LinkedIn 和 Bluesky 排期到明天 UTC 09:00 发布，YouTube 现在以 unlisted 上传。完成后返回任务编号和结果状态。
-```
-
-发布后，也可以随时让 Codex 查询各平台发布结果、账号与帖子数据指标，或处理支持接口的评论与消息。
+| 工具 | 作用 |
+|---|---|
+| `list_accounts` | 查看连接的账号和状态 |
+| `import_media_from_url` | 用 HTTPS 直链导入图片或视频 |
+| `create_draft` | 给多个账号存一条草稿 |
+| `publish_post` | 预检（`dryRun`）、发布或排期 |
+| `get_post` | 查看每个平台的状态 |
+| `cancel_post` | 取消排期 |
 
 ---
 
-## 相关资源
+## 遇到问题怎么办
 
-- **产品官网（支持免费版）**：[https://app.xingyuzhitong.com](https://app.xingyuzhitong.com)
-- **开发者与 MCP 文档**：[https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
-- **LLMs 索引文档（`llms.txt`）**：[https://app.xingyuzhitong.com/llms.txt](https://app.xingyuzhitong.com/llms.txt)
-- **开源 Agent 技能与中英文实战指南**：[https://github.com/HUHANWEN09/zhitong-agent-plugins](https://github.com/HUHANWEN09/zhitong-agent-plugins)
-- **官方 MCP Registry 标识**：`com.xingyuzhitong/content-distributor`
+- **看不到工具。**运行 `codex mcp list`，确认里面有 `content-distributor`，再重启 Codex。
+- **账号显示已过期。**到工作台重新连接这个账号，其他账号的排期不受影响。
+- **想不通过 AI 自动跑。**用 [REST API 或命令行](https://app.xingyuzhitong.com/developers)，付费版可用。
 
-*个人开发者胡翰文（ZHITONG）维护。*
+**相关链接：**[支持的平台](https://app.xingyuzhitong.com/product) · [开发者文档](https://app.xingyuzhitong.com/developers) · [套餐价格](https://app.xingyuzhitong.com/pricing)

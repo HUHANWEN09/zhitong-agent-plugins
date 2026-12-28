@@ -1,61 +1,68 @@
-# How to Schedule Instagram, Facebook Pages, Threads, and Pinterest Together via Official APIs and MCP
+# Schedule Instagram, Facebook, Threads and Pinterest Posts Together
 
-Visual creators, e-commerce brands, and indie makers rely heavily on **Instagram** (Reels, Feed, Carousels), **Facebook Pages**, **Threads**, and **Pinterest** for steady discovery traffic. Yet managing these four channels by hand—especially alongside **YouTube** and **TikTok**—turns every product launch or weekly content batch into repetitive dashboard hopping.
-
-Using **[Content Distributor by ZHITONG](https://app.xingyuzhitong.com)**, you can connect all four visual networks (plus 11 additional platforms, **15 official API platforms total**) in one workspace and schedule tailored variations from either the web workbench, the single-file CLI (`zhitong.mjs`), or an AI coding/writing agent (**Claude Code**, **OpenAI Codex CLI**, **Cursor**, **Windsurf**, **Claude Desktop**) over hosted MCP.
+Instagram, Facebook Pages, Threads and Pinterest can share the same photos and videos, but they use them differently. Instagram and Threads are about what is new. A Pin can be found through search long after you post it. That changes the text, the link and sometimes the image shape.
 
 ---
 
-## 1. Tailor One Visual Asset Across Four Distinct Feeds
+## Plan the four versions
 
-Uploading the exact same image or short video once is only half the job—each network rewards different metadata:
-
-| Platform | Official API Support | Best-Practice Customization (`accountOverrides`) |
-|---|---|---|
-| **Instagram** | Feed posts, Reels, and Carousels via official Meta Graph API | Strong visual hook in line 1, concise caption, 3–5 niche hashtags |
-| **Facebook Pages** | Native video & image posts via official Meta Pages API | Slightly fuller context + clear call-to-action or link in post copy |
-| **Threads** | Text + image/video posts (up to 500 chars) via official Threads API | Conversational, behind-the-scenes framing without heavy hashtag blocks |
-| **Pinterest** | Pins with title, description, destination link & target board via official Pinterest API | Search-oriented pin title and keyword-rich description for evergreen visual search traffic |
+| | What to post | Text | Link |
+|---|---|---|---|
+| **Instagram** | Photo, carousel or Reel | A strong first line, a few specific hashtags | Links in captions aren't clickable, so point to your profile |
+| **Facebook Page** | Photo or video | A bit more context | A link in the text works |
+| **Threads** | Photo, video or text | Conversational, up to 500 characters | A link in the text works |
+| **Pinterest** | Vertical image or video | A title and description using words people search for | Has its own destination link field |
 
 ---
 
-## 2. Why Official APIs Protect Visual Brand Accounts
+## Check your accounts first
 
-Meta (Instagram, Facebook Pages, Threads) and Pinterest aggressively flag unofficial browser automation, shared session cookies, and headless scrapers. Content Distributor by ZHITONG connects exclusively through **official OAuth and official platform APIs**, keeping token refreshes and media uploads compliant.
+- **Instagram** needs a professional account (business or creator). Personal accounts can't publish through the official interface.
+- **Facebook** posting is for Pages you manage, not personal profiles.
+- **Pinterest** posts go to a board, so create one before you schedule.
+- Videos for Instagram can be up to 300 MB, and for Pinterest up to 100 MB.
 
 ---
 
-## 3. Schedule a Visual Campaign from Your AI Agent (`dryRun` First)
+## Schedule them together
 
-Connect your MCP client to the hosted **Streamable HTTP MCP server** (`https://app.xingyuzhitong.com/api/agent/mcp`) and run a deterministic two-step workflow:
+1. Connect the four accounts in [Content Distributor](https://app.xingyuzhitong.com). Each platform asks for your permission on its own page, and you never give us those passwords.
+2. Upload the image or video once.
+3. Write the caption, then open each account's version to adjust it. Add the Pinterest title and destination link.
+4. Check the preview, then publish or pick a time.
+
+## Or let an AI agent prepare it
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
+```
+
+**OpenAI Codex CLI**
+
+```bash
+codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
+```
+
+Sign in when the browser opens. There is no API key to copy, and MCP works on every plan, including Free.
 
 ```text
-1. Call list_accounts on content-distributor to confirm my connected Instagram, Facebook Pages, Threads, and Pinterest accounts.
-2. Using ./product-showcase.mp4 (and ./pin-cover.jpg for Pinterest), draft tailored entries:
-   - Instagram: Reels caption with clear opening hook and 4 niche hashtags
-   - Facebook Pages: concise product story + link to https://example.com
-   - Threads: casual 2-sentence launch note under 400 characters
-   - Pinterest: searchable pin title, evergreen description, and destination URL
-3. Run dryRun=true first and display all validation checks, target accounts, and schedule time (Thursday 15:00 UTC).
-4. Do NOT publish or schedule until I reply "Approved".
+Use https://example.com/spring-collection.jpg
+Prepare one post for my Instagram, Facebook Page, Threads and Pinterest accounts.
+- Instagram: opening line about the color, 4 specific hashtags
+- Facebook: 2 sentences and https://example.com/spring
+- Threads: a casual note that ends with a real question
+- Pinterest: a title people would search for, a description, and the link https://example.com/spring
+Run a dry run for Thursday 3:00 PM UTC and show me the results. Don't schedule yet.
 ```
 
 ---
 
-## 4. Expand to All 15 Channels Without Switching Tools
+## Make the image work in all four
 
-When the same campaign also needs **YouTube Shorts**, **TikTok (official Draft Inbox)**, **X**, **LinkedIn**, **Bluesky**, **Mastodon**, **Tumblr**, **Vimeo**, **Telegram**, **Telegraph**, or **Discord**, simply include those connected accounts in the same schedule.
+If you only make one image, use a vertical 4:5 crop. It suits the Instagram and Facebook feeds and still looks fine on Pinterest, where 2:3 is the usual shape. If Pinterest is important to you, make a separate 2:3 version and schedule it as its own post.
 
-- **Free tier available** to test the web workbench and hosted MCP server.
-- **OpenAPI REST API & single-file CLI (`zhitong.mjs`)** available on paid plans for automated asset pipelines (see [Pricing](https://app.xingyuzhitong.com/pricing)).
+Put the important part in the middle, and keep any text on the image large enough to read on a phone.
 
----
-
-## Resources
-
-- **Web Workbench (Free Tier Available)**: [https://app.xingyuzhitong.com](https://app.xingyuzhitong.com)
-- **All 15 Official API Platforms**: [https://app.xingyuzhitong.com/product](https://app.xingyuzhitong.com/product)
-- **Developers (MCP, CLI & Open API)**: [https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
-- **Open-Source Agent Plugins & Guides**: [https://github.com/HUHANWEN09/zhitong-agent-plugins](https://github.com/HUHANWEN09/zhitong-agent-plugins)
-
-*Operated by Hanwen Hu (ZHITONG).*
+**Links:** [Supported platforms](https://app.xingyuzhitong.com/product) · [Developer docs](https://app.xingyuzhitong.com/developers) · [Pricing](https://app.xingyuzhitong.com/pricing)

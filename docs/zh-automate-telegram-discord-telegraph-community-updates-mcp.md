@@ -1,56 +1,91 @@
-# 开源项目与出海产品怎么自动同步更新到 Telegram、Discord 和 Telegraph？官方 API + MCP 实战
+# 产品更新怎么同步到 Telegram、Discord 和 Telegraph
 
-对出海独立产品、开源项目和内容创作者来说，**YouTube**、**X**、**LinkedIn**、**Bluesky** 负责拉新获客，而真正高粘性的核心用户往往沉淀在 **Telegram 频道**、**Discord 公告频道** 以及清爽易读的 **Telegraph 长文页** 里。
+关注你 Telegram 频道、加入 Discord 服务器的人，是主动选择听你说话的。新版本往往是他们最先试，问题也是他们最先发现，可他们常常最晚收到消息，因为发到这里又是一道手工活。
 
-每次发版或更新视频后，再手动把公告逐一复制到社群频道非常琐碎且容易遗漏。通过 **[Content Distributor by ZHITONG](https://app.xingyuzhitong.com)**，你可以基于 **官方 API** 把 **Telegram**、**Discord**、**Telegraph** 与另外 **12 个海外平台（共 15 个平台）** 统一纳入同一工作台、单文件 CLI（`zhitong.mjs`）或托管 **Streamable HTTP MCP** 流水线。
+这篇讲怎么把一次更新同时发到 Telegram、Discord 和 Telegraph，顺便发到 X、YouTube 这些公开平台。
 
 ---
 
-## 1. 一次更新，适配三种社群原生阅读习惯
+## 三个渠道各能收什么
 
-| 渠道 | 官方 API 支持能力 | 推荐差异化适配（`accountOverrides`） |
+| | 适合 | 要知道的限制 |
 |---|---|---|
-| **Telegram** | 通过官方 Bot API 向频道推送图文与视频动态 | 醒目标题 + 3 条核心亮点 + 直达链接 |
-| **Discord** | 通过官方 Discord API 向指定公告频道发送结构化更新 | 带版本号与 Markdown 列表的清晰发版摘要 |
-| **Telegraph** | 通过官方 Telegraph API 发布极简即开长文 | 完整更新日志、教程长文或创作者周报全文 |
-| **公域拉新渠道** | YouTube、TikTok（官方草稿箱）、Instagram、Facebook Pages、Threads、X、LinkedIn、Pinterest、Bluesky、Mastodon、Tumblr、Vimeo | 精简预告钩子，引导读者查看完整内容或演示视频 |
+| **Telegram** | 在手机上看一眼就懂的通知 | 纯文字最多 4,096 个字符；图片、视频下面的文案最多 1,024 个；文件最大 50 MB |
+| **Discord** | 详细列表，以及讨论的地方 | 最多 2,000 个字符；文件最大 10 MiB；支持 Markdown |
+| **Telegraph** | 长文章，页面干净，有独立链接 | 只有文字和链接，最多 64 KB；必须有标题 |
+
+Telegraph 是 Telegram 做的文章页面服务。通过 Content Distributor 发过去的是普通段落和链接，不支持图片、视频和 Markdown 小标题，所以文章要用短段落来写。
 
 ---
 
-## 2. 在 AI 编程工具中通过托管 MCP 安全群发（内置 `dryRun`）
+## 渠道只需要接一次
 
-将 **Claude Code**、**OpenAI Codex CLI**、**Cursor**、**Windsurf** 或 **Claude Desktop** 连接到托管 MCP 入口（OAuth 2.1，免本地部署）：
+1. 登录 [app.xingyuzhitong.com](https://app.xingyuzhitong.com)。
+2. **Telegram：**把机器人加为频道管理员，并允许它发消息。
+3. **Discord：**在频道设置里创建 Webhook，把地址贴过来。一个 Webhook 对应一个频道。
+4. **Telegraph：**连接账号，填好页面上显示的作者名。
+5. 把它们存成一个账号分组，比如叫「社群」。
 
-```text
-https://app.xingyuzhitong.com/api/agent/mcp
+免费版可以选两个平台、各接一个账号；三个渠道都要发，需要付费版。
+
+---
+
+## 先发长文
+
+想在通知里附上完整文章，顺序就很重要：
+
+1. 先把完整更新发到 Telegraph。
+2. 打开这条已发布的内容，复制页面链接。
+3. 把链接放进 Telegram 和 Discord 的短版本里。
+
+Telegram 通常会用自带的阅读页打开 Telegraph 链接，读者不用离开 App。
+
+第 1 步之前请仔细检查文章，因为 Telegraph 页面发出后，不能通过 Content Distributor 删除。
+
+---
+
+## 交给 AI 来做
+
+先接上，只需要一次。Claude Code：
+
+```bash
+claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
 ```
 
-### 可直接复用的社群公告安全提示词
+OpenAI Codex CLI：
+
+```bash
+codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
+```
+
+浏览器弹出后登录，然后让它写长文：
 
 ```text
-1. 调用 content-distributor 的 list_accounts 核对已绑定的 Telegram、Discord、Telegraph、X 和 Bluesky 账号。
-2. 读取 ./RELEASE_NOTES.md，生成同步广播方案：
-   - Telegraph：完整结构化发版长文
-   - Telegram：精炼 4 条核心要点的频道快讯
-   - Discord：适配 #announcements 频道的 Markdown 更新摘要
-   - X 与 Bluesky：260 字符以内的简短预告
-3. 先跑一次 dryRun=true 预检，把每个渠道的最终文案与目标账号完整展示给我。
-4. 在我明确回复「确认」之前，不要正式发布或排期。
+读 RELEASE_NOTES.md，把完整更新写成一篇 Telegraph 文章。
+标题清楚，段落短，用纯文字，不要 Markdown。
+做一次预检，把全文给我看，先不要发布。
+```
+
+文章发布以后，再让它写短版本：
+
+```text
+取刚才发布的 Telegraph 页面链接。
+给我的 Telegram、Discord、X 和 Bluesky 账号准备一条内容：
+- Telegram：三行字加链接
+- Discord：用 Markdown 列出改动，加链接
+- X 和 Bluesky：一句话加链接
+做一次预检，把每个版本给我看。
 ```
 
 ---
 
-## 3. 接入 CI/CD 自动发版（`zhitong.mjs` + OpenAPI REST API）
+## 让人愿意一直关注
 
-如果你希望在 GitHub Release 打标后自动触发社群公告，可以使用零依赖单文件 CLI（`zhitong.mjs`）或标准 OpenAPI REST API（网页端与 MCP 提供免费版体验，REST API 与 CLI 需付费版，详见 [定价方案](https://app.xingyuzhitong.com/pricing)）。
+- **第一句就说读者能得到什么，**版本号放后面。
+- **不用什么都通知。**小修小补攒到一起，一周发一次。
+- **留下来回答问题。**Discord 的 Webhook 只能发、不能回复，频道还是要有人看。
+- **看回复，别只看浏览量。**Discord 的 Webhook 不提供统计。
 
----
+想在 GitHub 发版时自动触发，可以看[发版后自动同步的做法](https://app.xingyuzhitong.com/guides/zh/github-release-overseas-social-api)。
 
-## 相关链接
-
-- 网页工作台（含免费版）：[https://app.xingyuzhitong.com](https://app.xingyuzhitong.com)
-- 支持的 15 个官方 API 平台：[https://app.xingyuzhitong.com/product](https://app.xingyuzhitong.com/product)
-- 开发者文档（MCP / CLI / REST API）：[https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
-- 开源 Agent 插件与双语指南仓库：[https://github.com/HUHANWEN09/zhitong-agent-plugins](https://github.com/HUHANWEN09/zhitong-agent-plugins)
-
-*由个人开发者胡翰文（ZHITONG）独立开发与维护。*
+**相关链接：**[支持的平台](https://app.xingyuzhitong.com/product) · [开发者文档](https://app.xingyuzhitong.com/developers) · [套餐价格](https://app.xingyuzhitong.com/pricing)

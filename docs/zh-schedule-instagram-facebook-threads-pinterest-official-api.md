@@ -1,61 +1,68 @@
-# Instagram、Facebook 主页、Threads 与 Pinterest 怎么一站式定时发布？官方 API + MCP 视觉内容分发指南
+# Instagram、Facebook 主页、Threads 和 Pinterest 怎么一起定时发布
 
-对于出海视觉创作者、独立品牌和电商内容团队来说，**Instagram**（Reels / 图文 / 轮播）、**Facebook Pages**、**Threads** 与 **Pinterest** 是获取持续自然曝光的四大核心视觉阵地。但如果每次上新或每周发素材都要在这四个后台（外加 **YouTube** 和 **TikTok**）之间来回上传、改文案、设定时，效率会大打折扣。
-
-通过 **[Content Distributor by ZHITONG](https://app.xingyuzhitong.com)**，你可以在同一个工作台里通过 **官方 API** 接入这四个视觉平台（及另外 11 个海外渠道，共 **15 个官方 API 平台**），既支持网页端排期，也支持单文件 CLI（`zhitong.mjs`）以及在 **Claude Code**、**OpenAI Codex CLI**、**Cursor**、**Windsurf**、**Claude Desktop** 中直接用托管 MCP 调度。
+Instagram、Facebook 主页、Threads 和 Pinterest 可以共用一套图片和视频，用法却不一样。Instagram 和 Threads 看重新鲜，Pinterest 的内容发出很久以后还能被搜到。文案、链接，有时连图片比例，都要跟着变。
 
 ---
 
-## 1. 一份视觉素材，按四个平台规则差异化适配
+## 四个版本怎么准备
 
-同一张产品图或竖屏演示视频只需上传一次，通过分账号覆写（`accountOverrides`）即可为四个平台生成最对胃口的元数据：
-
-| 平台 | 官方 API 支持能力 | 推荐差异化适配策略 |
-|---|---|---|
-| **Instagram** | 图文、Reels、多图轮播（官方 Meta Graph API） | 首行放强视觉钩子，正文简洁，配 3–5 个精准垂直标签 |
-| **Facebook Pages** | 原生视频与图文动态（官方 Meta Pages API） | 补充完整背景说明与明确行动指引/落地页链接 |
-| **Threads** | 500 字符以内图文/视频动态（官方 Threads API） | 轻松自然的幕后交流语气，避免堆砌大量标签 |
-| **Pinterest** | 含标题、描述、目标链接与看板的 Pin（官方 Pinterest API） | 偏搜索友好的关键词标题与长尾描述，承接长期视觉搜索流量 |
+| | 发什么 | 文字 | 链接 |
+|---|---|---|---|
+| **Instagram** | 图片、轮播或 Reels | 第一句要抓人，配几个具体话题 | 正文里的链接点不了，引导到主页 |
+| **Facebook 主页** | 图片或视频 | 背景讲得更完整一点 | 正文里可以放 |
+| **Threads** | 图片、视频或文字 | 像聊天，500 个字符以内 | 正文里可以放 |
+| **Pinterest** | 竖图或竖屏视频 | 标题和描述用别人会搜的词 | 有单独的目标链接栏 |
 
 ---
 
-## 2. 为什么必须坚持官方 API 接入？
+## 先检查账号
 
-Meta 系（Instagram、Facebook Pages、Threads）与 Pinterest 对非官方浏览器自动化、共享 Cookie 与模拟点击脚本的风控非常严格。Content Distributor by ZHITONG 全程仅走 **官方 OAuth 与官方平台接口**，统一托管令牌刷新与媒体上传，最大程度保障品牌与创作者账号安全。
+- **Instagram** 要用专业账号（商家或创作者），个人账号不能通过官方接口发布。
+- **Facebook** 发到你管理的公共主页，不能发到个人主页。
+- **Pinterest** 要发到图板里，排期前先建好一个。
+- 视频大小：Instagram 最大 300 MB，Pinterest 最大 100 MB。
 
 ---
 
-## 3. 用 AI Agent 跑通视觉内容排期（先 `dryRun` 预检）
+## 一起排期
 
-将 MCP 客户端接入托管 **Streamable HTTP MCP Server**（`https://app.xingyuzhitong.com/api/agent/mcp`），按两步安全提示词执行：
+1. 在 [Content Distributor](https://app.xingyuzhitong.com) 连接四个账号。授权都在各平台自己的页面上完成，不用把密码给我们。
+2. 图片或视频只传一次。
+3. 写好文案，再逐个账号调整，给 Pinterest 补上标题和目标链接。
+4. 看一遍预览，然后发布或选时间。
+
+## 也可以让 AI 准备
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
+```
+
+**OpenAI Codex CLI**
+
+```bash
+codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
+```
+
+浏览器弹出后登录就行，不用复制密钥。所有套餐都能用 MCP，包括免费版。
 
 ```text
-1. 调用 content-distributor 的 list_accounts 核对已绑定的 Instagram、Facebook Pages、Threads 和 Pinterest 账号。
-2. 使用 ./product-showcase.mp4（Pinterest 配图用 ./pin-cover.jpg）准备一稿四发：
-   - Instagram：Reels 开头钩子文案 + 4 个垂直话题标签
-   - Facebook Pages：精炼产品介绍 + 落地页链接 https://example.com
-   - Threads：400 字符以内轻松分享口吻的动态
-   - Pinterest：偏搜索友好的 Pin 标题、长尾描述与目标网址
-3. 先执行 dryRun=true 预检，把校验结果、目标账号与定时时间（周四 15:00 UTC）完整列给我。
-4. 在我明确回复「确认」之前，不要正式发布或排期。
+用这张图：https://example.com/spring-collection.jpg
+给我的 Instagram、Facebook 主页、Threads 和 Pinterest 账号准备一条内容。
+- Instagram：第一句讲颜色，配 4 个具体话题
+- Facebook：两句话，加上 https://example.com/spring
+- Threads：随意一点，结尾问一个真问题
+- Pinterest：标题用别人会搜的词，写好描述，链接 https://example.com/spring
+按周四 15:00（UTC）做一次预检，把结果给我看，先不要排期。
 ```
 
 ---
 
-## 4. 一套工作流无缝覆盖 15 个海外平台
+## 一张图怎么照顾四个平台
 
-如果同一次视觉素材还需要同步分发到 **YouTube Shorts**、**TikTok（官方草稿箱）**、**X**、**LinkedIn**、**Bluesky**、**Mastodon**、**Tumblr**、**Vimeo**、**Telegram**、**Telegraph** 或 **Discord**，只需在同一次排期里勾选对应账号即可。
+只做一张图的话，用 4:5 竖图。它适合 Instagram 和 Facebook 的信息流，放在 Pinterest 上也不难看，那边常用的是 2:3。很看重 Pinterest，就另外做一张 2:3 的，单独排一条。
 
-- 网页工作台与托管 MCP **提供免费版**体验；
-- 付费版提供标准 **OpenAPI REST API** 与零依赖单文件 CLI（`zhitong.mjs`），方便接入自动化素材管线（详见 [定价方案](https://app.xingyuzhitong.com/pricing)）。
+重要的内容放中间，图上的文字要大到手机上能看清。
 
----
-
-## 相关链接
-
-- 网页工作台（含免费版）：[https://app.xingyuzhitong.com](https://app.xingyuzhitong.com)
-- 支持的 15 个官方 API 平台：[https://app.xingyuzhitong.com/product](https://app.xingyuzhitong.com/product)
-- 开发者文档（MCP / CLI / REST API）：[https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
-- 开源 Agent 插件与双语指南仓库：[https://github.com/HUHANWEN09/zhitong-agent-plugins](https://github.com/HUHANWEN09/zhitong-agent-plugins)
-
-*由个人开发者胡翰文（ZHITONG）独立开发与维护。*
+**相关链接：**[支持的平台](https://app.xingyuzhitong.com/product) · [开发者文档](https://app.xingyuzhitong.com/developers) · [套餐价格](https://app.xingyuzhitong.com/pricing)

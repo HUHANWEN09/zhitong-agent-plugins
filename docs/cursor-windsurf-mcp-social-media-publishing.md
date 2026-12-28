@@ -1,27 +1,14 @@
-# How to Connect Cursor, Windsurf, and AI Coding Agents to 15 Social Platforms via Hosted MCP
+# Connect Cursor and Windsurf to 15 Social Platforms with MCP
 
-Developers building products, devlogs, or open-source releases in **Cursor**, **Windsurf**, **Claude Code**, or **Codex** often spend extra time switching tabs to publish launch announcements and demo clips across YouTube, TikTok, Instagram, X, LinkedIn, and Discord.
+You finish a feature in your editor, and then the announcement takes another half hour in five browser tabs. If your editor supports MCP, its AI agent can prepare and schedule those posts from the changelog that is already open.
 
-With **Content Distributor by ZHITONG** (`https://app.xingyuzhitong.com`), you can connect your AI coding IDE directly to a **hosted Streamable HTTP MCP server** that uses **official platform APIs only**—no local MCP process to run, no browser automation, and built-in `dryRun` preflight validation.
-
----
-
-## 1. Hosted MCP Endpoint
-
-```text
-https://app.xingyuzhitong.com/api/agent/mcp
-```
-
-Supported across 15 platforms via official APIs:
-- **Short & Long Video**: YouTube, TikTok (official Draft Inbox delivery), Instagram Reels, Vimeo
-- **Social & Microblogging**: X, LinkedIn, Facebook Pages, Threads, Bluesky, Mastodon, Tumblr, Pinterest
-- **Community & Channels**: Telegram, Telegraph, Discord
+This guide connects Cursor and Windsurf (now called Devin Desktop) to [Content Distributor by ZHITONG](https://app.xingyuzhitong.com), a hosted MCP server for 15 social platforms.
 
 ---
 
-## 2. Configure in Cursor (`.cursor/mcp.json`)
+## Cursor
 
-Create or update `.cursor/mcp.json` in your project root (or global `~/.cursor/mcp.json`):
+Create or edit `~/.cursor/mcp.json`, or `.cursor/mcp.json` inside a single project:
 
 ```json
 {
@@ -33,50 +20,71 @@ Create or update `.cursor/mcp.json` in your project root (or global `~/.cursor/m
 }
 ```
 
-Reload MCP tools in Cursor Settings (`Cursor Settings -> MCP`), then sign in to your Content Distributor by ZHITONG workspace when prompted.
+Open Cursor's MCP settings, find `content-distributor`, and sign in.
 
-> **Using Windsurf, Claude Desktop, Claude Code, or Codex?**
-> - **Windsurf / Claude Desktop**: Add the same `mcpServers` block (`url: "https://app.xingyuzhitong.com/api/agent/mcp"`) to your MCP config JSON.
-> - **Claude Code**:
->   ```bash
->   claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
->   ```
-> - **Codex**:
->   ```bash
->   codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
->   ```
+## Windsurf / Devin Desktop
 
----
+Windsurf has become Devin Desktop, and its documentation now lives on the Devin site. According to the [MCP configuration page](https://docs.devin.ai/cli/extensibility/mcp/configuration.md) (checked on 28 December 2026), you can add a remote server with one command:
 
-## 3. Safe Developer Launch Workflow (`dryRun` + Confirmation)
-
-When announcing a new release from inside Cursor, ask your agent to follow a strict two-step workflow:
-
-```text
-1. Call list_accounts and get_setup_status on content-distributor.
-2. Draft a launch announcement for X, LinkedIn, Bluesky, and YouTube based on CHANGELOG.md, with per-platform text adaptation.
-3. Run dryRun: true first and show me the exact payloads and any missing fields.
-4. Do NOT publish or schedule until I reply "confirm".
+```bash
+devin mcp add content-distributor https://app.xingyuzhitong.com/api/agent/mcp
 ```
 
-Why this matters:
-- **Zero accidental posts**: `dryRun` catches missing disclosures (such as YouTube Made for Kids or TikTok settings) before anything goes live.
-- **Per-account overrides**: Keep one source video/image and tailor captions, hashtags, and links for each platform.
-- **Free tier to start**: Test the workflow on the free plan before upgrading for higher quotas or direct REST API access.
+Or edit `~/.config/devin/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "content-distributor": {
+      "url": "https://app.xingyuzhitong.com/api/agent/mcp",
+      "transport": "http"
+    }
+  }
+}
+```
+
+If you are on an older Windsurf version, check its own MCP settings, because the file location and field names were different.
+
+## Claude Code and Codex
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
+```
+
+**OpenAI Codex CLI**
+
+```bash
+codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
+```
+
+Sign in when the browser opens. There is no API key to copy, and MCP works on every plan, including Free.
 
 ---
 
-## 4. Need Scriptable CI/CD Publishing Too?
+## Turn a changelog into posts
 
-If you prefer calling a CLI from GitHub Actions or release scripts, Content Distributor also provides a zero-dependency single-file CLI (`zhitong.mjs`) and an OpenAPI REST API (available on paid plans). See the developer portal for details.
+```text
+Read the latest entry in CHANGELOG.md.
+Write an announcement for each of my connected accounts:
+- X: under 280 characters, one concrete benefit
+- LinkedIn: 3 short paragraphs, what changed and why
+- Discord: the full list of changes
+Run a dry run and show me the text and result for each account.
+Don't publish yet.
+```
+
+Read what comes back, ask for edits, then say "publish" or give a time.
+
+Two habits help. Ask for the benefit rather than the commit message, because "Exports are now 3x faster" beats "Refactor export pipeline". And check any numbers, since an agent can misread a changelog.
 
 ---
 
-## Links
+## Keep project secrets out
 
-- **Workspace (Free Tier Available)**: [https://app.xingyuzhitong.com](https://app.xingyuzhitong.com)
-- **Developer Docs (MCP, CLI & Open API)**: [https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
-- **Pricing**: [https://app.xingyuzhitong.com/pricing](https://app.xingyuzhitong.com/pricing)
-- **Agent Plugins & Skills Repo**: [https://github.com/HUHANWEN09/zhitong-agent-plugins](https://github.com/HUHANWEN09/zhitong-agent-plugins)
+- MCP signs in through your browser, so there is no key to store in the project.
+- Anyone who opens a shared `.cursor/mcp.json` still has to sign in with their own account.
+- The agent can read the files in your project. Look over the draft for internal names or unreleased features before you approve it.
 
-*Operated by Hanwen Hu (ZHITONG).*
+**Links:** [Supported platforms](https://app.xingyuzhitong.com/product) · [Developer docs](https://app.xingyuzhitong.com/developers) · [Pricing](https://app.xingyuzhitong.com/pricing)

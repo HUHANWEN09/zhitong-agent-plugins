@@ -1,73 +1,74 @@
-# How to Cross-Post YouTube Shorts, TikTok Drafts, and Instagram Reels Without Watermarks or Account Risk
+# Post to YouTube Shorts, TikTok and Instagram Reels Without Watermarks
 
-Short-form vertical video is the highest-leverage format for creators and indie teams, yet manually uploading the same 9:16 clip to **YouTube Shorts**, **TikTok**, and **Instagram Reels** every day wastes hours. Worse, two common shortcuts quietly hurt reach or put accounts at risk:
-
-1. **Downloading and reposting a watermarked video** from one app to another—platforms routinely suppress clips carrying a competitor's watermark.
-2. **Using unofficial browser automation or cookie-based bots**—repeated automated logins trigger security checkpoints, shadow-throttling, or outright suspension.
-
-This guide walks through a clean, **official-API-only** workflow using **[Content Distributor by ZHITONG](https://app.xingyuzhitong.com)** so you upload your original master video once and distribute tailored versions to YouTube Shorts, TikTok Draft Inbox, Instagram Reels, and 12 additional platforms without watermarks or browser hacks.
+If you download your own video from TikTok and upload it to Reels or Shorts, it carries TikTok's watermark, and the quality drops with every re-encode. The fix is simple: keep the original export and send that same file to all three.
 
 ---
 
-## 1. Prepare One Clean 9:16 Master File
+## Work from the original
 
-Before uploading anywhere, keep one clean master export from your editor:
-
-- **Aspect ratio**: `9:16` vertical (`1080×1920`)
-- **Duration**: Under `60 seconds` (or up to `3 minutes` where supported, though 30–55 seconds remains the safest cross-platform sweet spot)
-- **Format**: MP4 (H.264 video + AAC audio), no platform logos or burnt-in competitor watermarks
-- **Safe zones**: Keep captions and key visuals inside the center safe zone so YouTube, TikTok, and Instagram UI overlays do not cover your hook
+1. **Edit outside the apps,** or export before you post. Tools such as CapCut or DaVinci Resolve let you save a clean file. Check the export settings, since some free versions add their own logo.
+2. **Export vertical 9:16,** 1080 × 1920, as MP4 with H.264 video and AAC audio.
+3. **Keep text away from the edges.** All three apps cover the bottom and the right side with buttons and captions.
+4. **Save the master file.** You will want it again for a new caption or another platform.
 
 ---
 
-## 2. Why Official APIs + Per-Platform Overrides Matter
+## Settings that differ
 
-Posting identical raw metadata to every platform underperforms because each network ranks and validates posts differently:
-
-| Platform | Official API Delivery Mode | Key Metadata to Customize |
-|---|---|---|
-| **YouTube Shorts** | Direct publish or scheduled via YouTube Data API | Searchable title (≤100 chars), concise description, `#Shorts` context, explicit `visibility` and `madeForKids` flag |
-| **TikTok** | Delivered to **TikTok Draft Inbox** via official Content Posting API | Draft-first compliance lets you add native trending sound or select a cover frame in-app before tapping Publish |
-| **Instagram Reels** | Direct publish or scheduled via official Meta Graph API | Conversational hook in the first line, 3–5 relevant niche hashtags, optional share-to-feed toggle |
-| **Bonus 12 Channels** | Official APIs (Facebook Pages, Threads, X, LinkedIn, Pinterest, Bluesky, Mastodon, Tumblr, Vimeo, Telegram, Telegraph, Discord) | Automatic caption length adaptation (e.g., 280 chars on X, 300 graphemes on Bluesky) |
+| | YouTube Shorts | TikTok | Instagram Reels |
+|---|---|---|---|
+| **Text** | Title up to 100 characters, plus a description | One caption | One caption |
+| **You must choose** | Visibility, and whether it is made for kids | Who can view it, plus commercial disclosure if it promotes something | Nothing extra |
+| **Cover** | Custom image, if your channel is allowed to use one | A frame from the video | An image or a frame |
+| **Account** | Any channel | Any account you authorize | Professional account |
 
 ---
 
-## 3. Run the Workflow from Web Workbench or Your AI Agent (MCP)
+## About music
 
-With **Content Distributor by ZHITONG**, you can run this workflow either in the web workbench (`https://app.xingyuzhitong.com`, free tier available) or directly from **Claude Code**, **OpenAI Codex CLI**, **Cursor**, **Windsurf**, or **Claude Desktop** via the hosted **Streamable HTTP MCP server**:
+Music you add inside TikTok or Instagram is licensed for use in that app. It isn't part of your exported file, and it doesn't carry over to other platforms. You have two clean options:
 
-```text
-https://app.xingyuzhitong.com/api/agent/mcp
+- Put music you have the rights to in the original file.
+- Leave the TikTok version without music, send it to your TikTok inbox, and add a sound in the app before posting.
+
+---
+
+## Schedule all three together
+
+In [Content Distributor](https://app.xingyuzhitong.com), upload the file once, choose the three accounts, adjust each caption and set the time. Posts go out through the platforms' official interfaces, and we don't add a watermark.
+
+Or ask an AI agent:
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
 ```
 
-### Safe Two-Step Prompt (`dryRun` Before Live Queue)
+**OpenAI Codex CLI**
 
-```text
-1. Call list_accounts on content-distributor to confirm my connected YouTube, TikTok, and Instagram accounts.
-2. Prepare a cross-platform release using ./master-vertical-clip.mp4 with per-account overrides:
-   - YouTube: concise searchable Shorts title, description, visibility=public, madeForKids=false
-   - TikTok: upload to official Draft Inbox with comments enabled
-   - Instagram: Reels caption with a clear opening hook and 4 niche hashtags
-3. Run dryRun=true first and display the complete validation summary and target schedule.
-4. Wait for my explicit confirmation before scheduling or uploading.
+```bash
+codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
 ```
 
-Because `dryRun` runs server-side before touching any live queue, missing compliance flags or caption-length issues are caught immediately.
+Sign in when the browser opens. There is no API key to copy, and MCP works on every plan, including Free.
+
+```text
+Use my clean export: https://example.com/master.mp4
+Schedule it for Friday 6:00 PM London time.
+- YouTube: title "3 knots every beginner needs", public, not made for kids
+- TikTok: send it to my inbox so I can add a sound
+- Instagram: short caption, 3 hashtags
+Run a dry run first and show me the results.
+```
 
 ---
 
-## 4. Scriptable Option for Video Pipelines
+## Before you press schedule
 
-If you render videos locally or in CI, you can also trigger the exact same official-API publishing workflow with the zero-dependency single-file CLI (`zhitong.mjs`) or the OpenAPI REST API (available on paid plans; see [Pricing](https://app.xingyuzhitong.com/pricing) and [Developer Docs](https://app.xingyuzhitong.com/developers)).
+- Is this the original export, not a download from another app?
+- Do you have the rights to the music and footage?
+- If it promotes your product or a sponsor, is the disclosure turned on?
+- Does each caption make sense without "link in bio" where there is no bio link?
 
----
-
-## Resources
-
-- **Web Workbench (Free Tier Available)**: [https://app.xingyuzhitong.com](https://app.xingyuzhitong.com)
-- **All 15 Supported Platforms**: [https://app.xingyuzhitong.com/product](https://app.xingyuzhitong.com/product)
-- **Developers (MCP, CLI & Open API)**: [https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
-- **Open-Source Agent Plugins & Guides**: [https://github.com/HUHANWEN09/zhitong-agent-plugins](https://github.com/HUHANWEN09/zhitong-agent-plugins)
-
-*Operated by Hanwen Hu (ZHITONG).*
+**Links:** [Supported platforms](https://app.xingyuzhitong.com/product) · [Developer docs](https://app.xingyuzhitong.com/developers) · [Pricing](https://app.xingyuzhitong.com/pricing)

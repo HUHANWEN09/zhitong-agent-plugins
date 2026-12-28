@@ -1,104 +1,77 @@
-# How to Publish to 15 Social Platforms from OpenAI Codex CLI Using Official APIs and MCP
+# How to Publish Social Media Posts from OpenAI Codex CLI
 
-If you already ship code, changelogs, and product demos from **OpenAI Codex CLI**, switching to five different browser dashboards just to announce a release breaks your flow. Worse, many ad-hoc automation scripts rely on brittle browser cookies or unofficial wrappers that fail silently or trigger platform locks.
-
-This guide shows how to connect **OpenAI Codex CLI** to the hosted **Content Distributor by ZHITONG** remote MCP server (`https://app.xingyuzhitong.com/api/agent/mcp`), preview every post with `dryRun` before anything goes live, and distribute text, images, or video across **15 social platforms** through official APIs.
+OpenAI's Codex CLI supports remote MCP servers, so it can do more than write your launch post. With [Content Distributor by ZHITONG](https://app.xingyuzhitong.com) connected, it can list your social accounts, prepare a version for each platform, run a check and schedule the result.
 
 ---
 
-## Why Use MCP Instead of Browser Automation in Codex CLI?
-
-| Approach | Official Platform APIs | Built-in `dryRun` Validation | Token & Media Lifecycle | Setup Effort |
-| --- | --- | --- | --- | --- |
-| Headless browser scripts | No | Manual | Fragile cookies | High |
-| Platform-by-platform SDKs | Yes | Manual | 15 separate OAuth apps | Very High |
-| **Content Distributor by ZHITONG (MCP)** | **Yes (15 platforms)** | **Yes** | **Managed in one workspace** | **One command** |
-
-Supported platforms include **YouTube, TikTok (official drafts inbox), Instagram, Facebook Pages, Threads, LinkedIn, X, Pinterest, Bluesky, Mastodon, Tumblr, Vimeo, Telegram, Telegraph, and Discord** (feature availability depends on plan, connected account permissions, and platform limits). There is a free plan to get started; the standalone REST API requires a paid plan.
-
----
-
-## Step 1: Connect the Remote MCP Server to Codex CLI
-
-Register the hosted MCP endpoint once in Codex CLI:
+## 1. Add the server
 
 ```bash
-codex mcp add zhitong-content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
+codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
 ```
 
-Verify that Codex recognizes the server:
+Sign in when the browser opens. If it doesn't open, run:
 
 ```bash
-codex mcp list
+codex mcp login content-distributor
 ```
 
-When you first call a tool, complete OAuth sign-in in your browser using your [Content Distributor by ZHITONG](https://app.xingyuzhitong.com) account. All social account tokens stay inside the hosted workspace—you do not need to paste platform client secrets into your local repository.
-
-*(Optional)* If you also want reusable prompt instructions and safety checklists for multi-platform publishing inside Codex, Claude Code, or Cursor, install the open-source companion skill:
+You can also add our plugin marketplace and install `content-distributor` from it. The plugin includes usage instructions for the agent:
 
 ```bash
-npx skills add HUHANWEN09/zhitong-agent-plugins
+codex plugin marketplace add HUHANWEN09/zhitong-agent-plugins
 ```
 
----
+## 2. Connect at least one account
 
-## Step 2: Inspect Connected Accounts Before Drafting
+Accounts are connected in the [web workbench](https://app.xingyuzhitong.com), because each platform needs your permission on its own page. If you ask Codex to post somewhere that isn't connected yet, it can give you the link.
 
-Never hardcode account IDs in prompts. Start every publishing session by asking Codex to inspect live connected channels:
+The Free plan is enough for a trial: two platforms with one account each, 10 deliveries a month and 2 a day.
+
+## 3. Try a small task
 
 ```text
-List my connected social accounts in ZHITONG Content Distributor and show which ones support video vs. short text posts.
+List my connected accounts in Content Distributor.
+For each one, tell me what it can publish and whether anything needs fixing.
 ```
 
-Codex queries the live workspace and returns exact `accountId` values and platform capabilities so it only targets valid destinations.
+## 4. Write the post from your project
 
----
-
-## Step 3: Draft Once, Adapt Per Platform, and Run a `dryRun` Preflight
-
-Different networks enforce different length limits, aspect ratios, and draft behaviors:
-
-- **LinkedIn & Facebook Pages**: Longer technical context and changelog links work well.
-- **X, Threads, and Bluesky**: Keep copy concise, punchy, and within character caps.
-- **YouTube & Vimeo**: Require a clear title, description, tags, and privacy status (`unlisted` or `public`).
-- **TikTok**: Uploads go safely to the **official TikTok drafts inbox**, letting you add native audio or final adjustments in the TikTok app before publishing.
-
-Ask Codex to run a **preflight check first**:
+Codex can already read your repository, so point it at the source:
 
 ```text
-Read CHANGELOG.md for v1.4.0. Draft tailored launch posts for LinkedIn, Bluesky, and YouTube (unlisted demo video).
-Run every publish call with dryRun: true first, show me the exact payloads and platform validation results, and wait for my approval before publishing.
+Read README.md and the last 10 commits.
+Draft a short update about what changed for users this week.
+- LinkedIn: a short story, no hashtags in the text
+- X: one sentence plus the link
+- Bluesky: the same point in a more casual tone
+Create it as one draft with separate text for each account.
+Run a dry run and show me everything before publishing.
 ```
 
-Because `dryRun: true` validates payload formatting, media references, and target account permissions without posting anything publicly, you catch missing titles, oversized text, or wrong accounts before a single post goes live.
+## 5. Approve it
+
+Reply with "publish it" or "schedule it for tomorrow at 9:00 AM Berlin time". Always name the time zone. The post runs on our servers, so Codex doesn't have to stay open.
 
 ---
 
-## Step 4: Schedule or Publish with Explicit Confirmation
+## Which tools it uses
 
-Once the `dryRun` output looks right, give Codex a clear go-ahead:
-
-```text
-Approved. Schedule the LinkedIn and Bluesky posts for tomorrow at 09:00 UTC, and create the YouTube upload as unlisted now. Return the job IDs and final status links.
-```
-
-You can also ask Codex later to check publishing results or read account and post metrics where supported by the connected platform and credential.
-
----
-
-## Best Practices for Safe Agentic Publishing in Codex CLI
-
-1. **Enforce a two-step gate**: Always run `dryRun: true` and review the rendered platform-specific copy before live execution.
-2. **Use official drafts for short-form video**: Keep TikTok uploads in the official drafts inbox and YouTube launches as `unlisted` until you verify thumbnails and captions.
-3. **Never commit credentials**: OAuth login via `codex mcp add` keeps API keys out of `.env` files and Git history.
-4. **Separate code repos from marketing copy**: Keep a lightweight `release-notes/` folder or read directly from `git tag` / `CHANGELOG.md` so Codex generates accurate technical updates without inventing features.
+| Tool | What it does |
+|---|---|
+| `list_accounts` | Shows connected accounts and their state |
+| `import_media_from_url` | Adds an image or video from a direct HTTPS link |
+| `create_draft` | Saves one post for several accounts |
+| `publish_post` | Checks (`dryRun`), publishes or schedules |
+| `get_post` | Reports the status on each platform |
+| `cancel_post` | Cancels a scheduled post |
 
 ---
 
-## Resources
+## If something doesn't work
 
-- **Product & Workspace**: [https://app.xingyuzhitong.com](https://app.xingyuzhitong.com)
-- **Developer & MCP Documentation**: [https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
-- **LLM Index (`llms.txt`)**: [https://app.xingyuzhitong.com/llms.txt](https://app.xingyuzhitong.com/llms.txt)
-- **Open-Source Agent Skills & Guides**: [https://github.com/HUHANWEN09/zhitong-agent-plugins](https://github.com/HUHANWEN09/zhitong-agent-plugins)
-- **Official MCP Registry ID**: `com.xingyuzhitong/content-distributor`
+- **The tools don't appear.** Run `codex mcp list` and check that `content-distributor` is there, then restart Codex.
+- **An account shows as expired.** Reconnect it in the workbench. Scheduled posts for other accounts are not affected.
+- **You want to run this without an agent.** Use the [REST API or CLI](https://app.xingyuzhitong.com/developers), available on paid plans.
+
+**Links:** [Supported platforms](https://app.xingyuzhitong.com/product) · [Developer docs](https://app.xingyuzhitong.com/developers) · [Pricing](https://app.xingyuzhitong.com/pricing)

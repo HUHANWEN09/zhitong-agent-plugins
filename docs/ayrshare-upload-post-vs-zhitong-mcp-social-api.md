@@ -1,80 +1,72 @@
-# Ayrshare vs. Upload-Post vs. ZHITONG Content Distributor: Comparing Social Media Publishing APIs & MCP Servers for AI Agents
+# Ayrshare vs Upload-Post vs Content Distributor: Which Social Media API Fits?
 
-When developers build automated publishing pipelines or connect AI coding agents (Claude Code, Cursor, Windsurf, OpenAI Codex CLI, Claude Desktop) to social channels, traditional dashboard schedulers like Buffer or Hootsuite are often not enough. Instead, teams evaluate API-first publishing layers—most commonly **Ayrshare**, **Upload-Post**, and **Content Distributor by ZHITONG** (`https://app.xingyuzhitong.com`).
+Ayrshare, Upload-Post and Content Distributor can all publish to several social networks through one integration, and all three have an official MCP server for AI agents. They are aimed at different people, though, and that difference decides more than any feature list.
 
-This guide compares how these developer-focused publishing tools differ in **MCP (Model Context Protocol) support**, **official API platform coverage**, **agent safety guardrails**, and **workflow fit** so you can pick the right layer for your stack.
-
----
-
-## Quick Comparison Matrix (Developer & AI Agent Workflows)
-
-| Dimension | Content Distributor by ZHITONG | API-Only Social Aggregators (e.g., Ayrshare / Upload-Post) |
-|---|---|---|
-| **Primary Entry Points** | Web app (`app.xingyuzhitong.com`), **native MCP server**, REST API (paid tier), and single-file CLI | REST API / SDKs (MCP often requires custom wrappers or third-party bridges) |
-| **Supported Platforms (Official APIs)** | **15 platforms**: YouTube, TikTok (official Drafts inbox), Instagram, Facebook Pages, Threads, LinkedIn, X, Pinterest, Bluesky, Mastodon, Tumblr, Vimeo, Telegram, Telegraph, Discord | Varies by plan; typically focuses on major Western networks, often excluding developer/community channels like Telegraph, Discord, or Vimeo |
-| **Native AI Agent Integration** | First-party `HUHANWEN09/zhitong-agent-plugins` repo + official MCP Registry (`com.xingyuzhitong/content-distributor`) | Usually requires writing custom tool schemas or maintaining your own MCP wrapper |
-| **Safe Agent Execution** | Built-in `dryRun` preview & validation before live publishing | Typically requires building your own pre-flight confirmation layer |
-| **TikTok Compliance Model** | Uses TikTok's official Drafts inbox workflow so creators review audio/captions before going live | Varies by app approval tier and direct-post eligibility |
-| **Pricing Entry** | **Free tier** available to start; **REST API access** included on paid plans (`https://app.xingyuzhitong.com/pricing`) | Usually subscription-based from day one or strict monthly post quotas for API usage |
+We build [Content Distributor by ZHITONG](https://app.xingyuzhitong.com). Facts about the other two come from their own pages, checked on 28 December 2026. Please confirm prices there before you buy.
 
 ---
 
-## Why MCP Matters for AI Agents vs. Raw REST APIs
+## Which one is for you?
 
-If you are automating posts from a backend cron job or CI/CD pipeline, a standard REST API works well. However, when you ask **Claude Code**, **Cursor**, **Windsurf**, or **OpenAI Codex CLI** to draft, adapt, and schedule posts directly from your repository or changelog, an **MCP server** eliminates glue code:
-
-1. **Zero Custom Tool Boilerplate**: Instead of maintaining OpenAPI-to-tool adapters, the agent discovers `list_accounts`, `create_post`, and scheduling tools directly through MCP.
-2. **Pre-Flight `dryRun` Guardrails**: Autonomous agents should never blindly fire live social posts. Content Distributor by ZHITONG exposes a `dryRun` mode so the agent validates platform limits, media attachments, and target account IDs before you approve live publication.
-3. **One Payload, 15 Official Channels**: Publish a release video to YouTube, Vimeo, and TikTok Drafts, a visual carousel to Instagram and Pinterest, a long-form note to Telegraph and LinkedIn, and community updates to Bluesky, Threads, Mastodon, X, Facebook Pages, Tumblr, Telegram, and Discord—all without browser automation or fragile scraping bots.
+- **You run a SaaS product and need to post on behalf of thousands of your own customers:** look at Ayrshare first. Multi-user profiles and white-label linking are its core business. Content Distributor does not offer white-label or multi-tenant accounts, and our terms do not allow reselling the API.
+- **You mainly want an upload API with wide platform coverage and a small free quota:** look at Upload-Post.
+- **You publish your own content, by hand on some days and through an AI agent on others:** that is what Content Distributor is built for. The web workbench, MCP server, REST API and CLI all work on the same accounts, drafts and schedule.
 
 ---
 
-## Connecting Content Distributor by ZHITONG to Your Agent (MCP)
+## Comparison
 
-Install the official plugin/skill bundle from [`HUHANWEN09/zhitong-agent-plugins`](https://github.com/HUHANWEN09/zhitong-agent-plugins) or point your MCP client to the official registry entry `com.xingyuzhitong/content-distributor`.
+| | Content Distributor by ZHITONG | Ayrshare | Upload-Post |
+|---|---|---|---|
+| **Made for** | Creators, small teams and their own agents | SaaS platforms, agencies, enterprise | Developers and businesses |
+| **Platforms listed** | 15 | 14+ | 22 |
+| **Official MCP** | Yes, OAuth sign-in | Yes | Yes |
+| **REST API** | Paid plans | Yes | Yes |
+| **Free option** | Free plan: 10 deliveries a month, web and MCP | 28-day trial of the Launch plan | Free plan: 10 uploads a month, no card required |
+| **Lowest paid price, billed monthly** | $7/month (Pro, up to 10 accounts) | $149/month (Premium, 1 profile) | $24/month (Basic) |
+| **Posting for your customers** | Not offered | Yes, on higher plans | See its site |
 
-### Example MCP Client Configuration
+Sources: [Ayrshare pricing](https://www.ayrshare.com/pricing/), [Upload-Post pricing](https://www.upload-post.com/pricing/), [our pricing](https://app.xingyuzhitong.com/pricing).
+
+---
+
+## Connecting Content Distributor
+
+**MCP, on every plan.** No API key is needed; you sign in when the browser opens.
+
+```bash
+# Claude Code
+claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
+
+# OpenAI Codex CLI
+codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
+```
+
+For Cursor, add this to `~/.cursor/mcp.json`:
 
 ```json
 {
   "mcpServers": {
-    "zhitong-content-distributor": {
-      "command": "npx",
-      "args": ["-y", "@xingyuzhitong/mcp-server"],
-      "env": {
-        "ZHITONG_API_KEY": "your_api_key_here"
-      }
+    "content-distributor": {
+      "url": "https://app.xingyuzhitong.com/api/agent/mcp"
     }
   }
 }
 ```
 
-### Recommended 3-Step Agent Prompt Pattern
+**REST API and CLI, on paid plans.** Create a key in the workbench, then follow the [developer docs](https://app.xingyuzhitong.com/developers). A typical integration has three steps:
 
-```text
-1. Call list_accounts to verify which of my connected channels are active.
-2. Prepare platform-adapted copy for LinkedIn, Bluesky, Threads, and Discord,
-   and run a dryRun validation first.
-3. Show me the exact payload summary and wait for my confirmation before
-   publishing live.
-```
+1. Create a draft and choose the target accounts.
+2. Publish with `dryRun` set to true and read the result for each account.
+3. Publish or schedule, then read the post back to see the status on each platform.
 
 ---
 
-## When Should You Choose Each Option?
+## What to check in any of them
 
-- **Choose Content Distributor by ZHITONG** (`https://app.xingyuzhitong.com`) if you want **native MCP + Agent Skills**, **15 official API platforms** (including developer and community channels like Discord, Telegram, Telegraph, Bluesky, Mastodon, and Vimeo alongside YouTube, TikTok Drafts, Instagram, LinkedIn, and X), a **free tier** to get started, and **REST API** access on paid plans.
-- **Choose a pure enterprise REST aggregator (such as Ayrshare)** if your organization already runs a legacy multi-tenant agency backend built exclusively around their proprietary SDK and does not need native MCP agent tooling or channels like Telegraph/Discord.
-- **Choose a lightweight video-only uploader (such as Upload-Post)** if your workflow is strictly short-form video ingestion without text/community channels (Bluesky, Mastodon, Telegraph, Discord, LinkedIn, Pinterest).
+- **Your exact post type.** "Supports Instagram" can mean feed images, Reels, carousels or only some of these.
+- **TikTok.** Ask whether posts go live directly, land in the TikTok inbox for you to finish in the app, or both. Content Distributor supports both.
+- **X.** X charges for API access, so every tool has to limit it or pass the cost on. We use a monthly points allowance.
+- **What happens after an error.** Look for a per-platform status and a retry that doesn't post twice.
 
----
-
-## Resources & Links
-
-- **Official Website**: [https://app.xingyuzhitong.com](https://app.xingyuzhitong.com)
-- **Product Overview**: [https://app.xingyuzhitong.com/product](https://app.xingyuzhitong.com/product)
-- **Developer Docs (MCP & REST API)**: [https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
-- **Pricing (Free Tier & Paid REST API Plans)**: [https://app.xingyuzhitong.com/pricing](https://app.xingyuzhitong.com/pricing)
-- **Open-Source Agent Plugins & Skills**: [https://github.com/HUHANWEN09/zhitong-agent-plugins](https://github.com/HUHANWEN09/zhitong-agent-plugins)
-
-*Maintained by Hanwen Hu (ZHITONG).*
+**Links:** [Supported platforms](https://app.xingyuzhitong.com/product) · [Developer docs](https://app.xingyuzhitong.com/developers) · [Pricing](https://app.xingyuzhitong.com/pricing)

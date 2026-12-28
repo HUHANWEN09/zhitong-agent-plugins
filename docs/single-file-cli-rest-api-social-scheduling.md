@@ -1,83 +1,93 @@
-# Single-File CLI & REST API for Multi-Platform Social Media Scheduling (Zero-Dependency `zhitong.mjs` + Hosted MCP)
+# Schedule Social Media Posts from the Command Line or a REST API
 
-Most developer-focused social media schedulers force you into one of two extremes:
-- **Heavy self-hosted stacks** (Docker Compose + Postgres + Redis + your own YouTube/TikTok/Meta developer apps), or
-- **Bloated npm global CLIs** with dozens of dependencies just to send a scheduled post from CI or a terminal agent.
-
-**[Content Distributor by ZHITONG](https://app.xingyuzhitong.com)** takes a lighter path: a **single-file, zero-dependency CLI (`zhitong.mjs`)**, a clean **OpenAPI REST API**, and a **hosted Streamable HTTP MCP server** — all backed by **official platform APIs** across 15 social networks.
+If your videos come out of a script, the last step should be a command too. Content Distributor offers three ways to automate publishing. This page explains which one to use and shows a working example of each.
 
 ---
 
-## Supported Platforms (Official APIs)
+## Pick the right one
 
-One unified workflow covers:
-- **Video**: YouTube, TikTok (drafts), Vimeo
-- **Visual & Mainstream**: Instagram (Feed/Reels/Carousels), Facebook Pages, Pinterest
-- **Text & Developer Networks**: X (Twitter), Threads, LinkedIn, Bluesky, Mastodon, Tumblr
-- **Channels & Communities**: Telegram, Telegraph, Discord
+| | Best for | Plan |
+|---|---|---|
+| **CLI** (`zhitong.mjs`) | Publishing a video or image file from a shell script or scheduled job | Paid |
+| **REST API** | Text posts, custom apps, n8n and similar tools | Paid |
+| **Hosted MCP** | Working with Claude Code, Codex, Cursor or another AI agent | All plans, including Free |
+
+All three use the same accounts, drafts and schedule as the web workbench.
 
 ---
 
-## 1. Zero-Dependency Single-File CLI (`zhitong.mjs`)
+## CLI: one file, no packages to install
 
-For shell scripts, cron jobs, GitHub Actions, and local automation pipelines, you do not need to install a heavy package tree. Download the single-file Node.js CLI directly from:
-
-```text
-https://app.xingyuzhitong.com/agent/zhitong.mjs
-```
+You need Node.js and an API key from the [developer settings page](https://app.xingyuzhitong.com/settings/developer).
 
 ```bash
-curl -fsSL https://app.xingyuzhitong.com/agent/zhitong.mjs -o zhitong.mjs
-node zhitong.mjs --help
+curl -O https://app.xingyuzhitong.com/agent/zhitong.mjs
+export ZHITONG_API_KEY="your key"
+
+node zhitong.mjs doctor      # check the key and connection
+node zhitong.mjs accounts    # list connected accounts
 ```
 
-Pair it with your workspace API credentials from **[app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)** (REST API access is available on paid plans; a free tier is available for web & MCP evaluation — see [Pricing](https://app.xingyuzhitong.com/pricing)).
-
-### Typical CI / Release Automation Use Cases
-- **Post-release announcements**: Trigger a GitHub Action on tag push to draft or schedule release notes to X, Threads, LinkedIn, Bluesky, Mastodon, Telegram, and Discord.
-- **Video pipeline handoff**: After rendering a short-form clip locally, upload once and fan out to YouTube Shorts, TikTok drafts, and Instagram Reels with per-account titles and disclosures.
-- **Deterministic pre-flight checks**: Validate payloads with `dryRun` before scheduling so malformed captions or missing platform fields fail fast in CI instead of failing mid-publish.
-
----
-
-## 2. OpenAPI REST API
-
-Need to call the publishing engine from Python, Go, Rust, or TypeScript without a CLI wrapper? Fetch the live OpenAPI specification:
-
-- **OpenAPI Spec (EN)**: `https://app.xingyuzhitong.com/api/agent/v1/openapi.json?lang=en`
-- **Developer Quick Start**: [https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
-
-Because Content Distributor manages OAuth token refresh, resumable video uploads, and official platform API handshakes centrally, your script only sends one normalized request with optional `accountOverrides` per target channel.
-
----
-
-## 3. Dual-Mode with Hosted Streamable HTTP MCP
-
-When you want conversational drafting and scheduling inside **Claude Code**, **Codex**, **Claude Desktop**, or **Cursor**, connect the same workspace via the hosted remote MCP server (`https://app.xingyuzhitong.com/api/agent/mcp`, OAuth 2.1):
+Check first, then schedule:
 
 ```bash
-# Claude Code
-claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
+node zhitong.mjs publish \
+  --file ./launch.mp4 \
+  --text "Version 2 is out. Here is what changed." \
+  --accounts "My YouTube,My TikTok" \
+  --dry-run
 
-# Codex
-codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
+node zhitong.mjs publish \
+  --file ./launch.mp4 \
+  --text "Version 2 is out. Here is what changed." \
+  --accounts "My YouTube,My TikTok" \
+  --at "2027-01-15T15:00:00Z"
 ```
 
+- `--accounts` takes account names or IDs, separated by commas. `--group` targets a saved account group.
+- `--url` replaces `--file` when the video is already online at a direct HTTPS link.
+- `--overrides settings.json` sets different text or options for each account.
+- `--json` prints output that a script can read.
+- `node zhitong.mjs status POST_ID --wait` waits for the result on each platform.
+
+The CLI always needs a file or a link to one. For a text-only post, use the REST API.
+
 ---
 
-## Summary Comparison
+## REST API: create, check, publish
 
-| Approach | Local Server / Docker? | Official Platform APIs? | Best For |
-|---|---|---|---|
-| Self-hosted suites (e.g. Postiz) | Yes (Docker + DB + own OAuth apps) | Requires your own app reviews | Full self-hosting control |
-| **Content Distributor (`zhitong.mjs` + REST + MCP)** | **No** (single file + hosted OAuth) | **Yes (15 platforms)** | Solo creators, indie hackers, CI pipelines & AI coding agents |
+```bash
+API=https://app.xingyuzhitong.com/api/agent/v1
+
+# 1. Create a draft
+curl -s "$API/drafts?lang=en" \
+  -H "Authorization: Bearer $ZHITONG_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: release-2-0-announcement" \
+  -d '{"contentText":"Version 2 is out.","platformTargets":["ACCOUNT_ID"]}'
+
+# 2. Check it, using the postId from step 1
+curl -s "$API/posts/POST_ID/publish?lang=en" \
+  -H "Authorization: Bearer $ZHITONG_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"dryRun":true}'
+
+# 3. Publish at a set time
+curl -s "$API/posts/POST_ID/publish?lang=en" \
+  -H "Authorization: Bearer $ZHITONG_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"scheduledAt":"2027-01-15T15:00:00Z"}'
+```
+
+Get account IDs from `GET /accounts`. The full reference is the [OpenAPI file](https://app.xingyuzhitong.com/openapi.json).
 
 ---
 
-## Links
+## Before you automate
 
-- Workbench: [https://app.xingyuzhitong.com](https://app.xingyuzhitong.com)
-- Product & Platforms: [https://app.xingyuzhitong.com/product](https://app.xingyuzhitong.com/product)
-- Pricing: [https://app.xingyuzhitong.com/pricing](https://app.xingyuzhitong.com/pricing)
-- Developers & API Docs: [https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
-- Agent Plugins & Guides: [https://github.com/HUHANWEN09/zhitong-agent-plugins](https://github.com/HUHANWEN09/zhitong-agent-plugins)
+- Keep the key in a secret store or environment variable, never in the repository.
+- Build with a test key (`cdk_test_`). Its publish calls only run checks.
+- Requests are limited per day by plan and per minute. If you get a 429, wait for the time in `Retry-After`.
+- Scheduled posts run on our servers, so the machine that created them can be off.
+
+**Links:** [Supported platforms](https://app.xingyuzhitong.com/product) · [Developer docs](https://app.xingyuzhitong.com/developers) · [Pricing](https://app.xingyuzhitong.com/pricing)

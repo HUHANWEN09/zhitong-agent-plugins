@@ -1,73 +1,98 @@
-# How to Auto-Announce GitHub Releases to X, LinkedIn, Bluesky, and Discord via Official APIs
+# Announce GitHub Releases on X, LinkedIn, Bluesky and Discord Automatically
 
-Every time an open-source maintainer or indie developer tags a new release, the same tedious chore follows: copying release notes into **X**, **LinkedIn**, **Bluesky**, **Mastodon**, **Telegram**, and **Discord**—or maintaining half a dozen fragile OAuth apps and platform SDKs in GitHub Actions.
+Publishing a GitHub release is a natural moment to tell people about it. With a small workflow, each release can create a social draft from the release notes, check it, and either wait for you or go out on its own.
 
-With **Content Distributor by ZHITONG** (`https://app.xingyuzhitong.com`), you connect your social accounts once via official OAuth in the web workspace, then trigger validated release announcements from **CI/CD scripts** using the zero-dependency single-file CLI (`zhitong.mjs`), the **OpenAPI REST API** (paid plan), or from **Claude Code / Cursor / Codex** over the hosted Streamable HTTP MCP server.
-
----
-
-## Why Use a Unified Official-API Layer Instead of Per-Platform Secrets in CI?
-
-| Challenge | Per-Platform DIY Scripts | Content Distributor by ZHITONG |
-|---|---|---|
-| OAuth & Token Refresh | Manage separate developer apps & refresh tokens per network | Connect once in `app.xingyuzhitong.com` via official OAuth |
-| Platform Coverage | Build & maintain each API wrapper yourself | 15 official APIs in one schema (X, LinkedIn, Bluesky, Mastodon, Discord, Telegram, Telegraph, YouTube, TikTok drafts, Instagram, Facebook Pages, Threads, Pinterest, Tumblr, Vimeo) |
-| Release Safety | One typo in CI posts broken text everywhere | Built-in `dryRun` preflight validation before live publish |
-| Dependencies | Heavy npm/Python SDK trees | Zero-dependency single-file CLI (`zhitong.mjs`) + OpenAPI REST API |
-| Pricing | Free APIs where available, high maintenance cost | Free tier available to start; REST API included on paid plans |
+You need a paid Content Distributor plan, because this uses the REST API.
 
 ---
 
-## Step 1: Fetch the Single-File CLI and Inspect OpenAPI Docs
+## Before you start
 
-Download the official single-file CLI directly from the developer portal or inspect the OpenAPI specification:
+1. Connect your X, LinkedIn, Bluesky or Discord accounts at [app.xingyuzhitong.com](https://app.xingyuzhitong.com).
+2. Create an API key on the [developer settings page](https://app.xingyuzhitong.com/settings/developer). Start with a test key (`cdk_test_`): it creates real drafts, but its publish calls only run checks.
+3. In your GitHub repository, open **Settings → Secrets and variables → Actions** and add:
+   - a secret named `ZHITONG_API_KEY`
+   - a variable named `SOCIAL_ACCOUNT_IDS`, for example `["id-1","id-2"]`
 
-- **Developer Docs**: [https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
-- **Single-File CLI**: [https://app.xingyuzhitong.com/agent/zhitong.mjs](https://app.xingyuzhitong.com/agent/zhitong.mjs)
-- **OpenAPI Spec (English)**: [https://app.xingyuzhitong.com/api/agent/v1/openapi.json?lang=en](https://app.xingyuzhitong.com/api/agent/v1/openapi.json?lang=en)
-
-> **Important tip for custom scripts**: Always set a descriptive `User-Agent` header (for example `release-notifier/1.0`) when calling the REST API from custom HTTP clients.
-
----
-
-## Step 2: Recommended Release Workflow Pattern (`dryRun` First)
-
-Rather than firing live posts blindly on every tag push, structure your release automation in two clear stages:
-
-1. **Preflight Check (`dryRun: true`)** on Pull Request / Release Candidate:
-   - Verify target account IDs and platform field requirements (character limits on X/Bluesky, link previews on LinkedIn, formatting on Discord/Telegram).
-   - Output the validated preview in the workflow log or PR summary.
-2. **Confirmed Publish or Scheduled Slot (`queue: true`)** on Published Release:
-   - Use `accountOverrides` to tailor copy per channel (short punchy copy for X/Bluesky, structured changelog bullet points for LinkedIn/Discord) while uploading release screenshots or demo clips once.
-   - Reuse the same idempotency key on retries so network timeouts never create duplicate posts.
-
----
-
-## Step 3: Prefer Interactive AI Release Drafting Instead of Static CI?
-
-If you prefer reviewing and polishing release notes interactively inside **Claude Code**, **Codex**, or **Cursor**, connect the hosted Streamable HTTP MCP server:
+To find the account IDs:
 
 ```bash
-# Claude Code
-claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
-
-# Codex
-codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
-```
-
-Then prompt your agent:
-
-```text
-Read our latest GitHub Release notes, adapt announcements for X, LinkedIn, Bluesky, and Discord, run dryRun validation first, and wait for my confirmation before publishing.
+curl -s "https://app.xingyuzhitong.com/api/agent/v1/accounts?lang=en" \
+  -H "Authorization: Bearer $ZHITONG_API_KEY"
 ```
 
 ---
 
-## Resources
+## The workflow
 
-- **Product & Free Plan**: [https://app.xingyuzhitong.com](https://app.xingyuzhitong.com)
-- **Pricing**: [https://app.xingyuzhitong.com/pricing](https://app.xingyuzhitong.com/pricing)
-- **Developer Documentation**: [https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
-- **Agent Plugins, Skills & Guides**: [https://github.com/HUHANWEN09/zhitong-agent-plugins](https://github.com/HUHANWEN09/zhitong-agent-plugins)
+Save this as `.github/workflows/announce-release.yml`:
 
-*Operated by Hanwen Hu (ZHITONG).*
+```yaml
+name: Announce release
+on:
+  release:
+    types: [published]
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    env:
+      API: https://app.xingyuzhitong.com/api/agent/v1
+      ZHITONG_API_KEY: ${{ secrets.ZHITONG_API_KEY }}
+      ACCOUNT_IDS: ${{ vars.SOCIAL_ACCOUNT_IDS }}
+      TITLE: ${{ github.event.release.name || github.event.release.tag_name }}
+      LINK: ${{ github.event.release.html_url }}
+      RELEASE_ID: ${{ github.event.release.id }}
+    steps:
+      - name: Create draft
+        run: |
+          jq -n --arg text "$TITLE is out. $LINK" \
+                --argjson ids "$ACCOUNT_IDS" \
+                '{contentText: $text, platformTargets: $ids}' > draft.json
+          curl -sS --fail-with-body "$API/drafts?lang=en" \
+            -H "Authorization: Bearer $ZHITONG_API_KEY" \
+            -H "Content-Type: application/json" \
+            -H "Idempotency-Key: github-release-$RELEASE_ID" \
+            -d @draft.json > result.json
+          echo "POST_ID=$(jq -r .postId result.json)" >> "$GITHUB_ENV"
+
+      - name: Check draft
+        run: |
+          curl -sS --fail-with-body "$API/posts/$POST_ID/publish?lang=en" \
+            -H "Authorization: Bearer $ZHITONG_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{"dryRun": true}' > check.json
+          jq -r '.preflight[] | "\(.platform): \(.status) \(.reason // "")"' check.json
+          jq -e 'all(.preflight[]; .status == "ready")' check.json
+```
+
+Release titles are passed as environment variables instead of being placed inside the script. That matters, because text inserted straight into a `run` block can be executed as code.
+
+The idempotency key contains the release ID, so running the job again returns the same draft instead of making a second one.
+
+---
+
+## Review it, or let it go out
+
+**Review first (recommended).** Stop here. The draft is waiting in your workbench, where you can improve the text and publish it.
+
+**Fully automatic.** Switch to a live key and add one step:
+
+```yaml
+      - name: Publish
+        run: |
+          curl -sS --fail-with-body "$API/posts/$POST_ID/publish?lang=en" \
+            -H "Authorization: Bearer $ZHITONG_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{}'
+```
+
+---
+
+## Practical notes
+
+- A post with a link uses more X points than one without. If you release often, consider leaving X out of the automatic list.
+- X allows 280 characters and Bluesky 300, so keep the automatic text short and put details in the release notes.
+- Patch releases rarely need an announcement. Add `if: ${{ !github.event.release.prerelease }}` to the job to skip pre-releases.
+
+**Links:** [Supported platforms](https://app.xingyuzhitong.com/product) · [Developer docs](https://app.xingyuzhitong.com/developers) · [Pricing](https://app.xingyuzhitong.com/pricing)

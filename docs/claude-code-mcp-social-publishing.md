@@ -1,96 +1,76 @@
-# How to Publish to YouTube, TikTok, Instagram, and X from Claude Code Using a Hosted MCP Server
+# How to Publish to YouTube, TikTok, Instagram and X from Claude Code
 
-If you build content pipelines or automate creator workflows with **Claude Code**, **Codex**, **Claude Desktop**, or **Cursor**, you have probably hit the same wall: AI agents are great at generating scripts, thumbnails, and video edits, but actually **publishing** across social platforms is a mess of OAuth apps, platform-specific media specs, and fragile local scripts.
+Claude Code can publish a video or a post for you if it has a tool that talks to the social platforms. [Content Distributor by ZHITONG](https://app.xingyuzhitong.com) gives it one: a hosted MCP server that posts to 15 platforms through their official interfaces. Nothing runs on your computer besides Claude Code itself.
 
-In this guide, I will walk through a clean, official-API workflow for publishing and scheduling posts across **YouTube, TikTok (drafts), Instagram, Facebook Pages, Threads, X, LinkedIn, Pinterest, Bluesky, Mastodon, Tumblr, Vimeo, Telegram, Telegraph, and Discord** directly from Claude Code using the **Model Context Protocol (MCP)**.
-
----
-
-## Why Use a Hosted Remote MCP Server Instead of Local Posting Scripts?
-
-Most open-source "social media MCP servers" either only *read* public data (like transcripts or trends) or require you to register and maintain separate developer apps for YouTube Data API, Meta Graph API, TikTok Content Posting API, LinkedIn API, and X API.
-
-A hosted Streamable HTTP MCP server like **[Content Distributor by ZHITONG](https://app.xingyuzhitong.com)** solves three practical problems:
-
-1. **No raw developer app maintenance** — You connect your own social accounts via OAuth inside the web workbench ([app.xingyuzhitong.com](https://app.xingyuzhitong.com)), and the hosted service manages official API handshakes and token refresh.
-2. **Single upload, per-platform adaptation** — Upload a video or image once, target multiple connected accounts in a single post, and override platform-specific metadata (YouTube category/visibility, TikTok disclosures, Instagram captions, LinkedIn copy) via `accountOverrides`.
-3. **Human-in-the-loop safety (`dryRun` + explicit confirmation)** — Before anything goes live, the agent runs a pre-flight `dryRun` check to verify required platform fields (such as TikTok commercial/music disclosures and YouTube "Made for Kids") and waits for your explicit confirmation.
+This guide goes from an empty setup to a first scheduled post.
 
 ---
 
-## Step 1: Connect Your Social Accounts
+## 1. Connect your social accounts
 
-1. Sign in at **[app.xingyuzhitong.com](https://app.xingyuzhitong.com)** (there is a free plan to test the workflow; see [Pricing](https://app.xingyuzhitong.com/pricing) and [Product & Availability](https://app.xingyuzhitong.com/product) for current plan limits).
-2. Connect the social channels you want your AI agent to manage (YouTube, TikTok, Instagram, Facebook Pages, Threads, X, LinkedIn, Bluesky, Mastodon, etc.).
+Create an account at [app.xingyuzhitong.com](https://app.xingyuzhitong.com) and connect the channels you want to use. Most platforms open their own sign-in page. A few work differently: Telegram uses a bot you add to your channel, and Discord uses a channel webhook.
 
----
+The Free plan lets you try this with two platforms, one account each, and 10 deliveries a month. One post sent to one account counts as one delivery.
 
-## Step 2: Add the Remote MCP Server to Claude Code
-
-You can connect Content Distributor to **Claude Code** in two ways.
-
-### Option A: Install via Plugin Marketplace (Recommended)
-
-```bash
-/plugin install content-distributor --marketplace HUHANWEN09/zhitong-agent-plugins
-```
-
-### Option B: Add the Streamable HTTP MCP Server Directly
+## 2. Add the server to Claude Code
 
 ```bash
 claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
 ```
 
-The first time Claude Code invokes a tool on the server, it opens a standard OAuth flow where you sign in with your ZHITONG account and choose the exact workspace permissions to grant.
+Start Claude Code, run `/mcp`, choose `content-distributor`, and sign in. You don't need an API key.
 
-### Using Codex, Claude Desktop, or Cursor?
+If you prefer the plugin, which also bundles usage instructions, type this inside Claude Code:
 
-- **Codex**:
-  ```bash
-  codex plugin marketplace add HUHANWEN09/zhitong-agent-plugins
-  ```
-- **Claude (Web / Desktop / Mobile)**: Add **Content Distributor** from the Claude connectors directory, or point to `https://app.xingyuzhitong.com/api/agent/mcp`.
-- **Cursor / Any Streamable HTTP MCP Client**: Connect to `https://app.xingyuzhitong.com/api/agent/mcp` (Streamable HTTP + OAuth).
+```text
+/plugin install content-distributor --marketplace HUHANWEN09/zhitong-agent-plugins
+```
 
-The plugin manifests, skill definitions, and setup instructions are open-source (MIT) at [github.com/HUHANWEN09/zhitong-agent-plugins](https://github.com/HUHANWEN09/zhitong-agent-plugins).
+## 3. Check what is connected
+
+```text
+List my connected accounts in Content Distributor and tell me if any of them need attention.
+```
+
+Claude calls `list_accounts` and shows the accounts it can post to.
+
+## 4. Prepare the post and run a check
+
+```text
+Use this video: https://example.com/demo.mp4
+Prepare one post for YouTube, TikTok, Instagram and X.
+- YouTube: a clear title, a longer description, public, not made for kids
+- TikTok and Instagram: a short caption with 3 hashtags
+- X: under 280 characters
+Run a dry run and show me the result for each account. Don't publish yet.
+```
+
+It is still one post. Each account gets its own caption and settings through `accountOverrides`, so the video is only uploaded once.
+
+The dry run gives every account a status:
+
+| Status | Meaning |
+|---|---|
+| `ready` | It can be published as it is |
+| `needs_settings` | A required setting is missing, such as TikTok visibility |
+| `needs_confirmation` | Something needs your decision first |
+| `blocked` | It can't be published yet, with the reason |
+
+## 5. Publish or schedule
+
+```text
+Looks good. Schedule it for Thursday 9:00 AM New York time.
+```
+
+Scheduled posts run on our servers, so you can close Claude Code and turn off your computer. Later, ask "Did Thursday's post go out everywhere?" to see the status for each platform.
 
 ---
 
-## Step 3: Safe End-to-End Publishing Flow in Claude Code
+## Good to know
 
-Once connected, a reliable agent publishing loop follows four steps:
+- **Telling Claude to publish counts as approval.** If you want to review first, say "don't publish yet", as in step 4.
+- **TikTok has two routes.** A video can be published directly, or sent to your TikTok inbox so you finish it in the app.
+- **Promotional content needs a disclosure.** If the video promotes your own product or a sponsor, say so, and Claude will fill in the TikTok or YouTube setting.
+- **X uses points.** X charges for API access, so plans include a monthly points allowance.
 
-1. **Inspect connected accounts first**
-   > *"Check my setup status and list my connected YouTube, TikTok, and Instagram accounts."*
-   The agent calls `get_setup_status` and `list_accounts` so it never guesses account IDs or workspace time zones.
-
-2. **Upload media once & adapt per platform**
-   > *"Upload `./exports/demo-reel.mp4` once and draft a cross-post for my YouTube channel (as a Short, public, not made for kids), my TikTok account (draft, comments/duet/stitch enabled, no commercial disclosure), and my Instagram Reels. Write platform-native titles and hashtags for each."*
-
-3. **Run `dryRun` pre-flight validation**
-   The agent validates every platform's required and recommended checklist fields before touching the live publish endpoint.
-
-4. **Publish immediately or schedule in your local time zone**
-   > *"Looks good — schedule all three for tomorrow at 10:00 AM in my workspace time zone."*
-   You can also pass `queue: true` to drop the post into the next available queue slot.
-
----
-
-## Prefer REST API or a Single-File CLI for CI/CD?
-
-If you want to trigger publishing from GitHub Actions, cron jobs, or Python/Node scripts without an interactive MCP client, Content Distributor also exposes:
-
-- **Open API Documentation**: [app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
-- **OpenAPI Spec (English)**: `https://app.xingyuzhitong.com/api/agent/v1/openapi.json?lang=en`
-- **Single-File CLI**: `https://app.xingyuzhitong.com/agent/zhitong.mjs`
-- **Machine-Readable Agent Guide**: [app.xingyuzhitong.com/llms.txt](https://app.xingyuzhitong.com/llms.txt)
-
----
-
-## Summary
-
-Combining Claude Code with a hosted Streamable HTTP MCP server turns multi-platform content distribution into a repeatable, auditable step right inside your terminal — no brittle browser hacks, no duplicate uploads, and no accidental unconfirmed posts.
-
-- Workbench: [https://app.xingyuzhitong.com](https://app.xingyuzhitong.com)
-- GitHub Plugin & MCP Repo: [https://github.com/HUHANWEN09/zhitong-agent-plugins](https://github.com/HUHANWEN09/zhitong-agent-plugins)
-- Support & Setup Docs: [https://app.xingyuzhitong.com/support](https://app.xingyuzhitong.com/support)
+**Links:** [Supported platforms](https://app.xingyuzhitong.com/product) · [Developer docs](https://app.xingyuzhitong.com/developers) · [Pricing](https://app.xingyuzhitong.com/pricing)

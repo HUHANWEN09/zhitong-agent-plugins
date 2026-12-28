@@ -1,6 +1,6 @@
 # Publer & Metricool Alternative for AI Workflows: Official API Publishing Across 15 Platforms via Hosted MCP
 
-Creators and marketing teams often start with **Publer** or **Metricool** because both offer clean visual calendars and broad platform coverage. However, as soon as you try to connect **Claude Code**, **OpenAI Codex CLI**, **Cursor**, **Windsurf**, **Claude Desktop**, or an automated CI release pipeline to your social accounts, browser-first schedulers run into friction:
+Creators and marketing teams often start with **Publer** or **Metricool** because both offer clean visual calendars and broad platform coverage. However, as soon as you try to connect **Claude Code**, **OpenAI Codex CLI**, **Cursor**, **Devin Desktop** (formerly Windsurf), **Claude Desktop**, or an automated CI release pipeline to your social accounts, browser-first schedulers run into friction:
 
 - No native **hosted Streamable HTTP MCP server** with server-side `dryRun` preflight validation;
 - Limited scriptability for developer release workflows (single-file CLI / clean OpenAPI REST API);
@@ -16,7 +16,7 @@ Creators and marketing teams often start with **Publer** or **Metricool** becaus
 |---|---|---|
 | Core Design | Hybrid web workbench + AI-native hosted MCP + CLI + OpenAPI | Visual browser calendar & analytics suites |
 | Hosted Streamable HTTP MCP | **Yes** (`https://app.xingyuzhitong.com/api/agent/mcp`, OAuth 2.1, `dryRun` built in) | Publer is browser-first; Metricool focuses on analytics connectors |
-| Official API Coverage | **15 platforms**: YouTube, TikTok (official Draft Inbox), Instagram, Facebook Pages, Threads, LinkedIn, X, Pinterest, Bluesky, Mastodon, Tumblr, Vimeo, Telegram, Telegraph, Discord | Strong mainstream social coverage; community/developer channels vary |
+| Official API Coverage | **15 platforms**: YouTube, TikTok (direct post or official Draft Inbox), Instagram, Facebook Pages, Threads, LinkedIn, X, Pinterest, Bluesky, Mastodon, Tumblr, Vimeo, Telegram, Telegraph, Discord | Strong mainstream social coverage; community/developer channels vary |
 | Server-Side `dryRun` Preflight | **Built-in** before any live publish or schedule | Manual dashboard preview |
 | Zero-Dependency CLI & REST API | Single-file `zhitong.mjs` + OpenAPI REST API (paid plans) | Limited or higher-tier API access |
 | Free Tier | **Free tier available** (web workbench & MCP evaluation) | Free tier with channel/post limits |
@@ -25,7 +25,7 @@ Creators and marketing teams often start with **Publer** or **Metricool** becaus
 
 ## Quick MCP Setup for AI Agents
 
-Connect Claude Code, Codex, Cursor, Windsurf, or Claude Desktop in seconds with no local Docker container:
+Connect Claude Code, Codex, Cursor, Devin Desktop, or Claude Desktop in seconds with no local Docker container:
 
 ```bash
 # Claude Code
@@ -39,7 +39,7 @@ codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/
 
 ```text
 1. Call list_accounts on content-distributor to inspect my connected YouTube, TikTok, Instagram, LinkedIn, and X accounts.
-2. Prepare tailored posts for ./product-demo.mp4 with per-account overrides (including TikTok official Draft Inbox delivery and YouTube visibility/madeForKids flags).
+2. Prepare tailored posts for ./product-demo.mp4 with per-account overrides (including TikTok direct post or official Draft Inbox delivery and YouTube visibility/madeForKids flags).
 3. Run dryRun=true first and display all validation checks and target schedule times.
 4. Wait for my explicit "Approved" reply before publishing or scheduling.
 ```

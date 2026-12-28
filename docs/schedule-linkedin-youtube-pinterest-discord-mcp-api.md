@@ -1,91 +1,68 @@
-# How to Distribute Product Updates Across LinkedIn, YouTube, Pinterest, Telegram, and Discord via Official APIs and MCP
+# Share a Product Update on LinkedIn, YouTube, Pinterest, Telegram and Discord
 
-Most developer tools and creator teams only automate one or two social channels—usually X or LinkedIn—while leaving **YouTube**, **Pinterest**, **Telegram**, and **Discord** to manual copy-pasting. Yet those channels often drive the highest long-tail search traffic and community retention.
-
-This guide shows how to turn a single product demo, tutorial, or release note into platform-adapted posts across **LinkedIn, YouTube, Pinterest, Telegram, and Discord** (plus 10 additional networks) using the hosted **Content Distributor by ZHITONG** MCP server (`https://app.xingyuzhitong.com/api/agent/mcp`) through **official APIs only**.
+A product update has several audiences. Customers may see it on LinkedIn, people researching a problem find the video on YouTube, and your community reads it in Telegram or Discord. One announcement can serve all of them, as long as each version answers what that audience wants to know.
 
 ---
 
-## Why This 5-Channel Mix Works for Creators and SaaS Teams
+## One update, five versions
 
-| Channel | Content Format | Core Value | API Path |
-| --- | --- | --- | --- |
-| **YouTube** | Video / Shorts (`unlisted` or `public`) | Long-tail video search & walkthroughs | Official API |
-| **LinkedIn** | Structured post + media | B2B, founder, and developer reach | Official API |
-| **Pinterest** | Vertical pin + destination URL | Evergreen visual discovery traffic | Official API |
-| **Telegram** | Channel announcement | Instant subscriber broadcast | Official API |
-| **Discord** | Community channel update | Active user feedback loop | Official API |
-
-**Content Distributor by ZHITONG** supports **15 social platforms via official APIs**: YouTube, TikTok (official drafts inbox), Instagram, Facebook Pages, Threads, LinkedIn, X, Pinterest, Bluesky, Mastodon, Tumblr, Vimeo, Telegram, Telegraph, and Discord. Availability depends on plan, connected account permissions, and platform limits. A free plan is available; the standalone REST API requires a paid plan.
+| Channel | What people want | What to prepare |
+|---|---|---|
+| **LinkedIn** | Why it matters for their work | 2–3 short paragraphs and an image or video |
+| **YouTube** | To see it working | A demo with a searchable title and a full description |
+| **Pinterest** | An idea to save for later | A vertical image or video, a descriptive title and a destination link |
+| **Telegram** | The news, quickly | A few lines and a link |
+| **Discord** | Details, and a place to ask | The complete list of changes |
 
 ---
 
-## Step 1: Connect the Hosted MCP Server
+## Know the differences before you schedule
 
-Register the remote Streamable HTTP MCP endpoint in your AI coding or writing assistant:
+- **LinkedIn:** posting to a personal profile works. Company page access is currently at LinkedIn's development tier, with low request limits.
+- **YouTube:** you choose the visibility and whether the video is made for kids.
+- **Pinterest:** the destination link is a separate field. Don't bury it in the description.
+- **Telegram:** add the bot to your channel as an administrator. Files can be up to 50 MB.
+- **Discord:** posting goes through a channel webhook. Text can be up to 2,000 characters and each file up to 10 MiB. For a longer demo, post the YouTube link instead.
+
+---
+
+## Set it up once
+
+Connect the accounts in [Content Distributor](https://app.xingyuzhitong.com), then save them as a group named "Product updates". Next time you choose the group instead of five accounts.
+
+To let an AI agent do the preparation, connect it over MCP:
+
+**Claude Code**
 
 ```bash
-# Claude Code
 claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
+```
 
-# OpenAI Codex CLI
+**OpenAI Codex CLI**
+
+```bash
 codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
 ```
 
-For **Cursor**, **Windsurf**, or **Claude Desktop**, add:
-
-```json
-{
-  "mcpServers": {
-    "content-distributor": {
-      "url": "https://app.xingyuzhitong.com/api/agent/mcp"
-    }
-  }
-}
-```
-
-Optionally install the open-source `social-publishing` agent skill:
-
-```bash
-npx skills add HUHANWEN09/zhitong-agent-plugins
-```
-
-Authenticate once via OAuth at [https://app.xingyuzhitong.com](https://app.xingyuzhitong.com). No platform API keys or OAuth client secrets need to be stored in your local workspace.
-
----
-
-## Step 2: Run a Multi-Channel `dryRun` Preflight Before Publishing
-
-Ask your agent to read your release notes and assets, inspect connected accounts, and validate every payload with `dryRun: true`:
+Sign in when the browser opens. There is no API key to copy, and MCP works on every plan, including Free.
 
 ```text
-Inspect my connected LinkedIn, YouTube, Pinterest, Telegram, and Discord accounts in ZHITONG Content Distributor.
-Using docs/launch-brief.md and ./media/demo.mp4 + ./media/cover-vertical.png:
-1. Draft a YouTube upload (unlisted) with title, description, and tags.
-2. Draft a LinkedIn post explaining the problem solved and key workflow.
-3. Draft a Pinterest pin using cover-vertical.png with a concise keyword-rich description.
-4. Draft short release notes for Telegram and Discord.
-Run dryRun: true for all 5 calls first and present the exact payloads and validation results for my approval.
+Read this changelog: [paste or link]
+Prepare one post for the account group "Product updates".
+- LinkedIn: explain the customer problem this solves
+- YouTube: use https://example.com/demo.mp4, with a searchable title and full description
+- Pinterest: use a title people would search for, and link to https://example.com/new
+- Telegram: 3 lines and the link
+- Discord: every change as a list, plus the YouTube link if the video is over 10 MiB
+Run a dry run first and list anything that is missing.
 ```
 
 ---
 
-## Step 3: Approve, Schedule, and Track Results
+## A schedule that works
 
-Once you verify the `dryRun` output—checking titles, aspect ratios, target account IDs, and privacy settings—approve execution:
+You don't have to publish everywhere in the same minute. One option is to put the video on YouTube first, then share its link with Telegram and Discord once it is live, and post on LinkedIn during your audience's working hours. Create separate posts when channels need different times.
 
-```text
-Approved. Upload the YouTube video as unlisted now, and schedule LinkedIn, Pinterest, Telegram, and Discord for tomorrow at 15:00 UTC. Return all job IDs.
-```
+A few days later, open the analytics page to compare results. Discord has no statistics through its webhook, so judge that channel by the replies.
 
-After publication, you can query publishing results, read supported account and post metrics, or review supported comments and messages directly from your workspace or MCP client.
-
----
-
-## Resources
-
-- **Product & Free Workspace**: [https://app.xingyuzhitong.com](https://app.xingyuzhitong.com)
-- **Developer & MCP Documentation**: [https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
-- **LLM Index (`llms.txt`)**: [https://app.xingyuzhitong.com/llms.txt](https://app.xingyuzhitong.com/llms.txt)
-- **Open-Source Agent Skills & Guides**: [https://github.com/HUHANWEN09/zhitong-agent-plugins](https://github.com/HUHANWEN09/zhitong-agent-plugins)
-- **Official MCP Registry ID**: `com.xingyuzhitong/content-distributor`
+**Links:** [Supported platforms](https://app.xingyuzhitong.com/product) · [Developer docs](https://app.xingyuzhitong.com/developers) · [Pricing](https://app.xingyuzhitong.com/pricing)

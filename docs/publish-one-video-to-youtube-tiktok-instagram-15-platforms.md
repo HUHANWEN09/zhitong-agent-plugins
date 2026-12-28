@@ -1,56 +1,73 @@
-# How to Publish One Video to YouTube, TikTok, Instagram, and 12 Other Platforms Without Losing Reach
+# How to Publish One Video to YouTube, TikTok, Instagram and Other Platforms
 
-Posting the same video across YouTube, TikTok, Instagram Reels, Facebook Pages, LinkedIn, X, Pinterest, Bluesky, and Vimeo by hand eats hours every week. Worse, relying on unofficial browser bots or screen-scraping uploaders puts creator accounts at risk of throttling, verification loops, or suspension.
-
-This practical guide walks through a clean, official-API workflow using **Content Distributor by ZHITONG** (`https://app.xingyuzhitong.com`) so you write one master draft, tailor each platform's title, caption, and format, and publish or schedule across up to **15 platforms** from one workspace.
+Uploading the same video by hand to eight places means eight uploads, eight forms and eight chances to miss a setting. You can upload it once and send it to every connected account. A little preparation still matters, because each platform accepts different files.
 
 ---
 
-## Why Official APIs Matter More Than "Auto-Click" Uploaders
+## Where a video can go
 
-Many low-cost cross-posting tools automate a headless browser behind the scenes. Platforms actively detect automated DOM clicks, unexpected session fingerprints, and stripped upload flows.
+Content Distributor connects 15 platforms. Fourteen of them can receive a video: YouTube, TikTok, Instagram, Facebook Pages, Threads, LinkedIn, X, Pinterest, Bluesky, Mastodon, Tumblr, Vimeo, Telegram and Discord. The fifteenth, Telegraph, publishes text articles only.
 
-With **official platform APIs**:
-- You authorize each channel through the platform's own OAuth consent screen—no raw passwords shared.
-- Video uploads, thumbnails, descriptions, and schedules follow documented platform specifications.
-- **TikTok** uses the official **Drafts inbox** workflow so you can add trending audio, double-check captions, and confirm visibility in the TikTok app before going live.
+You don't need all of them. Three or four where your audience already spends time will do more than fourteen you never look at.
 
 ---
 
-## Step-by-Step: One Master Asset to 15 Platforms
+## Start with the right file
 
-### 1. Upload Your Master Media Once
-Upload your vertical short (9:16) or horizontal video (16:9), image carousel, or text post once inside the **Content Distributor by ZHITONG** web workbench (`https://app.xingyuzhitong.com`).
+An MP4 with H.264 video and AAC audio is the safest choice. Then watch the size, because this is where most cross-posting fails:
 
-### 2. Adapt Copy Per Platform (Avoid Identical Copy-Paste)
-Instead of blasting identical hashtags everywhere, tailor the draft per channel:
-- **YouTube / Vimeo**: Search-friendly title + structured description with chapter timestamps and links.
-- **TikTok (Official Drafts)**: Short punchy hook + 3–5 niche hashtags; lands in your TikTok Drafts inbox for final sound selection.
-- **Instagram Reels & Facebook Pages**: Conversational caption + clean call to action.
-- **LinkedIn & Threads**: Insight-first framing tailored to professionals or discussion threads.
-- **Bluesky, Mastodon, X, Tumblr**: Concise native post with thread/reply hook.
-- **Pinterest, Telegram, Telegraph, Discord**: Visual pin metadata, channel broadcast, long-form companion article, or community release alert.
+| Largest file we send | Platforms |
+|---|---|
+| 1 GB or more | YouTube, TikTok, Vimeo, Facebook Pages, Threads |
+| 300 MB | Instagram |
+| 100 MB | X, LinkedIn, Pinterest, Bluesky, Tumblr |
+| 50 MB | Telegram |
+| 40 MB | Mastodon |
+| 10 MB | Discord |
 
-### 3. Preview, Schedule, or Hand Off to Your AI Assistant
-- Use the **web workbench** to schedule posts across time zones (a **free tier** is available to start).
-- Or connect **Claude, Claude Code, Cursor, or OpenAI Codex CLI** via the hosted remote MCP server (`https://app.xingyuzhitong.com/api/agent/mcp`) with built-in `dryRun` preview checks before anything publishes live.
-- Teams building custom backend pipelines can also use the **REST API** (available on paid plans).
+Your plan also has a limit: 100 MB per file on Free and 4 GB on paid plans. Platforms have rules for length and shape as well, and the dry run reports problems for each account.
+
+If a video is too large for some channels, export a smaller copy and create a second post for those accounts.
 
 ---
 
-## Pre-Publish Checklist for Creators
+## Step by step
 
-1. **Remove source platform watermarks** before uploading to other short-video feeds (e.g., never upload a watermarked export onto Reels or Shorts).
-2. **Match aspect ratios**: 9:16 for Shorts/Reels/TikTok Drafts; 16:9 for standard YouTube and Vimeo uploads.
-3. **Run a pre-flight check** on titles, character limits, and target accounts before scheduling.
+1. **Upload once** in the [workbench](https://app.xingyuzhitong.com), or give your AI agent a direct link to the file.
+2. **Choose the accounts,** or a saved group.
+3. **Write the main caption,** then adjust it where needed: a searchable title for YouTube, a short hook for TikTok and Instagram, under 280 characters for X.
+4. **Complete the required settings.** YouTube asks about visibility and whether the video is made for kids. TikTok asks who can view it and whether it promotes anything.
+5. **Check, then publish or schedule.**
+6. **Read the result for each platform.** If one fails, retry only that one.
 
 ---
 
-## Get Started
+## Do it from an AI agent
 
-- **Start Free**: [https://app.xingyuzhitong.com](https://app.xingyuzhitong.com)
-- **Supported Platforms & Limits**: [https://app.xingyuzhitong.com/product](https://app.xingyuzhitong.com/product)
-- **Plans & REST API Access**: [https://app.xingyuzhitong.com/pricing](https://app.xingyuzhitong.com/pricing)
-- **MCP & Developer Docs**: [https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
+**Claude Code**
 
-*Operated by Hanwen Hu (ZHITONG).*
+```bash
+claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
+```
+
+**OpenAI Codex CLI**
+
+```bash
+codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
+```
+
+Sign in when the browser opens. There is no API key to copy, and MCP works on every plan, including Free.
+
+```text
+Use https://example.com/video.mp4
+Prepare one post for my YouTube, TikTok, Instagram and X accounts, with a caption that suits each.
+Run a dry run and tell me which accounts can't take this file, and why.
+```
+
+---
+
+## Does cross-posting hurt reach?
+
+Nobody outside the platforms can promise either way, so be careful with anyone who does. What you can control is quality: export without another app's watermark, write a caption that fits the place, and don't post the same thing repeatedly to one account.
+
+**Links:** [Supported platforms](https://app.xingyuzhitong.com/product) · [Developer docs](https://app.xingyuzhitong.com/developers) · [Pricing](https://app.xingyuzhitong.com/pricing)

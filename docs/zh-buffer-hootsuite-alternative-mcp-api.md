@@ -1,56 +1,68 @@
-# Buffer 和 Hootsuite 的 AI Agent / MCP / 官方 API 替代方案对比（出海创作者与开发者选型指南）
+# Buffer 和 Hootsuite 的替代方案：MCP、API 和价格对比
 
-对于出海独立开发者、内容创作者和自动化工作流团队而言，Buffer 和 Hootsuite 这类传统网页端排期工具在进入 AI Agent 时代后，逐渐暴露出几个核心痛点：
+Buffer 和 Hootsuite 现在都有官方 MCP，所以「能不能接 AI」已经分不出高下。更值得比的是三件事：支持哪些平台，账号变多以后价格怎么涨，AI 在正式发布前能替你检查什么。
 
-- **面向人工点击后台设计**：缺少专为 **Claude Code、Codex、Cursor** 等编码/创作智能体打造的托管 **Streamable HTTP MCP**、单文件 CLI 与端到端安全预检（`dryRun`）。
-- **多渠道与企业席位成本高**：Hootsuite 按席位计费昂贵，Buffer 按频道叠加计费，管理 10+ 海外平台矩阵时成本迅速攀升。
-- **自托管方案维护成本重**：开源自托管工具（如 Postiz）虽然灵活，但需要自行部署 Docker/数据库/队列，且必须亲自去 YouTube、TikTok、Meta、X、LinkedIn 逐个申请开发者应用与审核。
-
-如果你希望在**零自建运维、100% 官方 API 合规**的前提下，把海外社媒分发直接接入 AI Agent 或 CI/CD 流水线，本文对当前主流替代方案做一个务实对比。
+这一页把它们和我们自己做的 [Content Distributor by ZHITONG](https://app.xingyuzhitong.com) 放在一起比。别家的信息都来自官方页面，查证日期是 2026 年 12 月 28 日；价格随时会变，决定之前请点开链接再确认一遍。
 
 ---
 
-## 主流替代方案横向对比
+## 一张表看区别
 
-| 方案 | 接入方式 | 官方 API 合规 | 托管远程 MCP（免本地服务） | 零依赖单文件 CLI | 免费版 | 适合人群 |
-|---|---|---|---|---|---|---|
-| **Content Distributor by ZHITONG** ([app.xingyuzhitong.com](https://app.xingyuzhitong.com)) | Web 工作台 + Hosted MCP + OpenAPI REST + `zhitong.mjs` | 是（15 个海外平台） | **是**（Streamable HTTP + OAuth 2.1） | **是**（`zhitong.mjs`） | **有**（REST API 需付费版） | 出海创作者、独立开发者、Claude Code / Codex / Cursor 用户 |
-| **Buffer** | Web 后台 + MCP + API | 是 | 是 | 否 | 有（按频道收费） | 传统轻量排期团队 |
-| **Postiz** | 开源自托管 / 云版 + API + CLI + MCP | 需自申请各平台应用审核 | 自托管需配公网域名 | 否（需 npm / Docker） | 自托管免费 | 需要完全私有化部署的团队 |
-| **Ayrshare / Bundle.social** | 开发者 REST API | 是 | 部分支持 | 否 | 以付费 API 为主 | 嵌入自有 SaaS 产品的研发团队 |
+| | Content Distributor by ZHITONG | Buffer | Hootsuite |
+|---|---|---|---|
+| **官方 MCP** | 有，免费版也能用 | [有](https://buffer.com/mcp) | [有](https://www.hootsuite.com/integrations/mcp)，发布、收件箱、数据各是一个服务 |
+| **REST API** | 付费版可用，每月 7 美元起 | 每个套餐都有，请求次数按套餐限制 | 以官方开发者页面为准 |
+| **支持平台** | 15 个 | 11 个 | 以官网为准 |
+| **免费版** | 每月 10 次投递、每天 2 次，可选 2 个平台各 1 个账号 | 3 个频道，每个频道最多排 10 条 | 以官网为准 |
+| **付费怎么算** | 按套餐固定价：Pro 每月 7 美元，最多 10 个账号 | 按频道收费：Essentials 每个频道每月 6 美元起 | 以官网为准 |
+
+「一次投递」指一条内容发到一个账号。同一个视频发三个账号，算三次。
 
 ---
 
-## 为什么选择 Content Distributor by ZHITONG？
+## 这些情况更适合 Buffer
 
-### 1. 一次 OAuth 授权，覆盖 15 个海外主流平台
-无需自己去 Google Cloud、TikTok for Developers、Meta Developers 逐个折腾应用审核和 Token 刷新。通过 [app.xingyuzhitong.com](https://app.xingyuzhitong.com) 官方 OAuth 授权后即可统一调度：
-- **短视频与视频**：YouTube、TikTok（官方接口投递草稿）、Vimeo
-- **视觉与主流社媒**：Instagram、Facebook Pages、Pinterest
-- **短文与开发者网络**：X (Twitter)、Threads、LinkedIn、Bluesky、Mastodon、Tumblr
-- **频道与社群**：Telegram、Telegraph、Discord
+- 只有三个以内的频道，想长期用免费版。Buffer 免费版能排的条数比我们多。
+- 想免费用 REST API。Buffer 每个套餐都带，我们从 Pro 开始才有。
+- 看重老牌产品、完整的帮助文档和成熟的团队功能。
 
-### 2. 原生支持 Claude Code、Codex、Claude Desktop 与 Cursor
-无需本地拉起 Docker 容器或常驻进程，直接连接官方托管 Streamable HTTP MCP 端点（`https://app.xingyuzhitong.com/api/agent/mcp`）：
+## 这些情况更适合 Content Distributor
+
+- 平台多。Pro 一个固定价最多接 10 个账号，不按频道加钱。
+- 除了 YouTube、TikTok、Instagram，还要发 Telegram、Discord、Tumblr、Vimeo、Telegraph。
+- 想让 AI 先预检。`publish_post` 带上 `dryRun: true`，会逐个账号告诉你能发、缺设置还是发不了，这一步不会发布任何内容。
+- 想一次写清各平台的设置，例如 YouTube 可见范围、TikTok 商业声明，或者每个账号用不同文案。
+
+---
+
+## 用自己的 AI 试一下
+
+**Claude Code**
 
 ```bash
-# Claude Code 一行接入
 claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
+```
 
-# Codex 一行接入
+**OpenAI Codex CLI**
+
+```bash
 codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
 ```
 
-### 3. 内置 `dryRun` 安全预检与人工确认护栏
-相比直接调用裸发帖 API，AI Agent 在调用 Content Distributor 时可先运行 `dryRun` 校验目标账号、各平台字数限制（如 Bluesky 300 字符、X 280 字符）、YouTube `Made for Kids` 与 TikTok 合规声明，经你明确确认后再真实排程或发布，彻底杜绝 AI 误发事故。
+浏览器弹出后登录，再对 AI 说：
 
-### 4. 单文件零依赖 CLI + OpenAPI，无缝接入 CI/CD
-在 GitHub Actions 或本地剪辑流水线末端，只需下载单个零依赖文件 `https://app.xingyuzhitong.com/agent/zhitong.mjs` 或对接 [OpenAPI 文档](https://app.xingyuzhitong.com/developers)，即可把版本更新公告或成品短视频自动分发到全矩阵。
+```text
+列出我在 Content Distributor 里连接的账号。
+用下面这段文字，给 YouTube 和 LinkedIn 各准备一条草稿。
+先做预检，把每个账号的结果告诉我，先不要发布。
+```
 
 ---
 
-## 快速开始
+## 换工具之前要知道
 
-1. 访问 **[app.xingyuzhitong.com](https://app.xingyuzhitong.com)** 免费注册并绑定需要分发的海外账号。
-2. 查看各平台支持能力与套餐说明：[Product](https://app.xingyuzhitong.com/product) · [Pricing](https://app.xingyuzhitong.com/pricing)。
-3. 获取 MCP / REST API / CLI 文档：[Developers](https://app.xingyuzhitong.com/developers) · [GitHub 插件仓库](https://github.com/HUHANWEN09/zhitong-agent-plugins)。
+- X 按月给点数，因为 X 的接口本身收费。带链接的帖子比不带链接的更耗点数。
+- 每个平台对账号类型、文件大小和每日条数都有自己的规定，各平台能做什么见[产品页](https://app.xingyuzhitong.com/product)。
+- 建议先用免费版试。免费版包含网页工作台和 MCP，不包含 REST API 和命令行。
+
+**相关链接：**[套餐价格](https://app.xingyuzhitong.com/pricing) · [开发者文档](https://app.xingyuzhitong.com/developers) · [Buffer 价格页](https://buffer.com/pricing) · [Hootsuite MCP](https://www.hootsuite.com/integrations/mcp)

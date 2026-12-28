@@ -61,17 +61,13 @@ npx skills add HUHANWEN09/zhitong-agent-plugins
 
 ### 2. Claude (Web, Desktop & Mobile)
 
-Add **Content Distributor** directly from the Claude connectors directory, or add the remote MCP server in `claude_desktop_config.json`:
+Add **Content Distributor** as a remote connector in Claude (**Settings → Connectors → Add custom connector**), using:
 
-```json
-{
-  "mcpServers": {
-    "content-distributor": {
-      "url": "https://app.xingyuzhitong.com/api/agent/mcp"
-    }
-  }
-}
+```text
+https://app.xingyuzhitong.com/api/agent/mcp
 ```
+
+> Note: `claude_desktop_config.json` is only for local `stdio` servers; remote Streamable HTTP MCP servers must be added through Claude **Connectors**.
 
 ### 3. Codex (CLI & IDE Extension)
 
@@ -127,7 +123,7 @@ Unlike raw posting scripts, Content Distributor is designed for human-in-the-loo
 
 - [How to Publish to YouTube, TikTok, Instagram, and X from Claude Code Using a Hosted MCP Server](docs/claude-code-mcp-social-publishing.md)
 - [How to Publish to 15 Social Platforms from OpenAI Codex CLI Using Official APIs and MCP](docs/openai-codex-cli-mcp-social-publishing.md)
-- [How to Connect Cursor, Windsurf, and AI Coding Agents to 15 Social Platforms via Hosted MCP](docs/cursor-windsurf-mcp-social-media-publishing.md)
+- [How to Connect Cursor, Devin Desktop (formerly Windsurf), and AI Coding Agents to 15 Social Platforms via Hosted MCP](docs/cursor-windsurf-mcp-social-media-publishing.md)
 - [Safe AI Social Media Publishing with `dryRun` Validation and Human Confirmation via MCP](docs/safe-ai-social-publishing-dryrun-mcp.md)
 - [Single-File CLI & REST API for Multi-Platform Social Media Scheduling (`zhitong.mjs` + Hosted MCP)](docs/single-file-cli-rest-api-social-scheduling.md)
 - [How to Auto-Announce GitHub Releases to X, LinkedIn, Bluesky, and Discord via Official APIs](docs/github-actions-release-announcement-social-api.md)
@@ -138,22 +134,22 @@ Unlike raw posting scripts, Content Distributor is designed for human-in-the-loo
 - [Ayrshare vs. Upload-Post vs. ZHITONG Content Distributor: Social Media Publishing APIs & MCP Servers for AI Agents](docs/ayrshare-upload-post-vs-zhitong-mcp-social-api.md)
 - [Best Social Media MCP Servers Compared (2026): Content Distributor by ZHITONG vs. Postiz, Blotato, Buffer & Postproxy](docs/best-social-media-mcp-servers-compared-zhitong-postiz-blotato-buffer.md)
 - [How to Publish One Video to YouTube, TikTok, Instagram, and 12 Other Platforms Without Losing Reach](docs/publish-one-video-to-youtube-tiktok-instagram-15-platforms.md)
-- [Looking for a Buffer or Hootsuite Alternative with Official API and Hosted MCP for AI Agents?](docs/buffer-hootsuite-alternative-mcp-api.md)
+- [Looking for a Buffer or Hootsuite Alternative with Official API and Hosted MCP for AI Agents?](docs/buffer-alternative-mcp-api.md)
 - [Claude Desktop MCP Server vs. Zapier and Make for Social Media Publishing](docs/claude-desktop-mcp-vs-zapier-make-social-publishing.md)
 - [中文指南：如何用 Claude Code 和 MCP 一键分发内容到 YouTube、TikTok、Instagram 等 15 个海外平台](docs/zh-claude-code-mcp-overseas-publishing.md)
 - [中文指南：用 OpenAI Codex CLI 和官方 MCP 一键分发内容到 15 个海外平台（含 dryRun 安全预检）](docs/zh-openai-codex-cli-mcp-overseas-publishing.md)
 - [中文指南：Buffer 和 Hootsuite 的 AI Agent / MCP / 官方 API 替代方案对比](docs/zh-buffer-hootsuite-alternative-mcp-api.md)
-- [中文指南：出海短视频防风控——官方 API 一次分发 TikTok 草稿箱、YouTube Shorts 与 Instagram Reels](docs/zh-tiktok-draft-youtube-shorts-instagram-reels-api.md)
+- [中文指南：出海短视频官方 API 合规——官方 API 一次分发 TikTok 草稿箱、YouTube Shorts 与 Instagram Reels](docs/zh-tiktok-draft-youtube-shorts-instagram-reels-api.md)
 - [中文指南：独立开发者出海发版——用官方 API 与单文件 CLI 自动同步 X、LinkedIn、Bluesky 与 Discord](docs/zh-github-release-overseas-social-api.md)
 - [中文指南：用官方 API 和托管 MCP 一稿四发 Bluesky、Threads、Mastodon 与 X（含 dryRun 安全预检）](docs/zh-cross-post-bluesky-threads-mastodon-x-mcp-api.md)
 - [中文指南：用官方 API 和托管 MCP 一次分发产品更新到 LinkedIn、YouTube、Pinterest、Telegram 与 Discord](docs/zh-schedule-linkedin-youtube-pinterest-discord-mcp-api.md)
 - [中文指南：Ayrshare 与海外社媒发布 API 怎么选？面向 AI Agent 与独立开发者的 15 平台 MCP + REST API 实测对比](docs/zh-ayrshare-social-api-mcp-comparison.md)
 - [中文指南：2026 海外社媒发布 MCP Server 横评：Content Distributor by ZHITONG 对比 Postiz、Blotato、Buffer 与 Postproxy](docs/zh-best-social-media-mcp-servers-compared.md)
-- [中文指南：一个视频怎么同时发到 YouTube、TikTok、Instagram 等 15 个海外平台？创作者合规防风控实操指南](docs/zh-publish-one-video-to-15-overseas-platforms.md)
+- [中文指南：一个视频怎么同时发到 YouTube、TikTok、Instagram 等 15 个海外平台？创作者合规官方 API 合规实操指南](docs/zh-publish-one-video-to-15-overseas-platforms.md)
 - [AI Agent 自动发社媒如何避免误发？基于 MCP 的 dryRun 预检与人工确认实战指南（中文）](docs/zh-safe-ai-social-publishing-dryrun-mcp.md)
 - [单文件零依赖 CLI + REST API 多平台社媒定时发布指南（zhitong.mjs + 托管 MCP，中文）](docs/zh-single-file-cli-rest-api-social-scheduling.md)
 - [Claude Desktop 接 MCP 发社媒 vs Zapier / Make 自动化工作流（中文）](docs/zh-claude-desktop-mcp-vs-zapier-make-social-publishing.md)
-- [Cursor / Windsurf 接入托管 MCP：让 AI 编程工具直连 15 个海外社媒平台（中文）](docs/zh-cursor-windsurf-mcp-social-media-publishing.md)
+- [Cursor / Devin Desktop (原 Windsurf) 接入托管 MCP：让 AI 编程工具直连 15 个海外社媒平台（中文）](docs/zh-cursor-windsurf-mcp-social-media-publishing.md)
 - [How to Cross-Post YouTube Shorts, TikTok Drafts, and Instagram Reels Without Watermarks](docs/schedule-youtube-shorts-tiktok-instagram-reels-without-watermarks.md)
 - [YouTube Shorts、TikTok 草稿箱与 Instagram Reels 无水印同步发布指南（中文）](docs/zh-schedule-youtube-shorts-tiktok-instagram-reels-no-watermark.md)
 - [How Solo Founders Automate Product Distribution Across LinkedIn, X, Threads, and Bluesky](docs/build-indie-founder-distribution-linkedin-x-threads-bluesky.md)

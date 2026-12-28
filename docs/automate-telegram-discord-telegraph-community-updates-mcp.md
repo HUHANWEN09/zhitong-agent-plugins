@@ -1,58 +1,91 @@
-# How to Automate Community Announcements to Telegram, Discord, and Telegraph Alongside X and YouTube via MCP
+# Send Product Updates to Telegram, Discord and Telegraph
 
-Developer tools, open-source maintainers, and creator memberships rarely live on a single feed. While public discovery happens on **YouTube**, **X**, **LinkedIn**, and **Bluesky**, your most loyal users usually follow updates inside **Telegram channels**, **Discord announcement servers**, and clean reading pages on **Telegraph**.
+People who follow your Telegram channel or Discord server have already chosen to hear from you. They are often the first to try a new version and the first to report a bug, yet they tend to get the update last, because posting there is one more manual step.
 
-Manually pasting every changelog or new video link across community channels is tedious and easy to forget. With **[Content Distributor by ZHITONG](https://app.xingyuzhitong.com)**, you can publish to **Telegram**, **Discord**, and **Telegraph** together with **12 other social platforms (15 official API platforms total)** from one workspace, one CLI (`zhitong.mjs`), or your AI coding agent via hosted **Streamable HTTP MCP**.
+This guide shows how to send one update to Telegram, Discord and Telegraph, and to public networks such as X and YouTube at the same time.
 
 ---
 
-## 1. One Update, Three Community-Native Formats
+## What each channel can take
 
-Each community channel serves a slightly different reader habit:
-
-| Channel | Official API Capability | Recommended Adaptation (`accountOverrides`) |
+| | Good for | Limits to know |
 |---|---|---|
-| **Telegram** | Broadcast text, images, or videos to channels via official Bot API | Crisp headline + 3 bullet points + direct link button or URL |
-| **Discord** | Post structured announcements to designated server channels via official Discord API | Markdown-friendly release summary with clear version tag and changelog highlights |
-| **Telegraph** | Publish clean instant-view long-form articles via official Telegraph API | Full changelog, tutorial breakdown, or creator newsletter edition |
-| **Mainstream Feeds** | YouTube, TikTok (Draft Inbox), Instagram, Facebook Pages, Threads, X, LinkedIn, Pinterest, Bluesky, Mastodon, Tumblr, Vimeo | Short teaser pointing back to your full update or demo clip |
+| **Telegram** | A quick notice that people read on their phone | 4,096 characters for text; a caption under a photo or video is limited to 1,024; files up to 50 MB |
+| **Discord** | The detailed list, and a place to discuss it | 2,000 characters; files up to 10 MiB; Markdown works |
+| **Telegraph** | A long article on a clean page with its own link | Text and links only, up to 64 KB; needs a title |
+
+Telegraph is the simple article host made by Telegram. Through Content Distributor it receives plain paragraphs and links. Images, video and Markdown headings are not supported, so write the article with short paragraphs.
 
 ---
 
-## 2. Connect Your AI Agent via Hosted MCP (`dryRun` Safety Built In)
+## Connect the channels once
 
-Point **Claude Code**, **OpenAI Codex CLI**, **Cursor**, **Windsurf**, or **Claude Desktop** to the hosted MCP endpoint (OAuth 2.1, no local server):
+1. Sign in at [app.xingyuzhitong.com](https://app.xingyuzhitong.com).
+2. **Telegram:** add the bot to your channel as an administrator with permission to post.
+3. **Discord:** create a webhook in the channel's settings and paste its address. One webhook posts to one channel.
+4. **Telegraph:** connect an account and set the author name shown on your pages.
+5. Save them as an account group, for example "Community".
 
-```text
-https://app.xingyuzhitong.com/api/agent/mcp
+The free plan lets you choose two platforms with one account each. Posting to all three needs a paid plan.
+
+---
+
+## Publish the long version first
+
+The order matters if you want to link to the full article:
+
+1. Publish the complete update to Telegraph.
+2. Open the published post and copy the page link.
+3. Put that link in the short Telegram and Discord versions.
+
+Telegram usually opens Telegraph links in its built-in reader, so people can read without leaving the app.
+
+Check the article carefully before step 1. A Telegraph page can't be deleted through Content Distributor.
+
+---
+
+## Let your AI agent do it
+
+Connect once. Claude Code:
+
+```bash
+claude mcp add --transport http content-distributor https://app.xingyuzhitong.com/api/agent/mcp
 ```
 
-### Safe Release Broadcast Prompt
+OpenAI Codex CLI:
+
+```bash
+codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/mcp
+```
+
+Sign in when the browser opens. Then ask for the article:
 
 ```text
-1. Call list_accounts on content-distributor to confirm my connected Telegram, Discord, Telegraph, X, and Bluesky accounts.
-2. Read ./RELEASE_NOTES.md and prepare a synchronized announcement:
-   - Telegraph: full structured release article
-   - Telegram: concise 4-bullet broadcast with key takeaways
-   - Discord: Markdown changelog summary for our #announcements channel
-   - X & Bluesky: short teaser under 260 characters
-3. Run dryRun=true first and show me every generated payload and target channel.
-4. Do NOT publish or schedule until I reply "Approved".
+Read RELEASE_NOTES.md and write the full update as a Telegraph article.
+Use a clear title, short paragraphs, plain text and no Markdown.
+Run a dry run and show me the text. Don't publish yet.
+```
+
+When it is live, ask for the short versions:
+
+```text
+Get the link of the Telegraph page we just published.
+Prepare one post for my Telegram, Discord, X and Bluesky accounts:
+- Telegram: three lines and the link
+- Discord: a Markdown list of the changes and the link
+- X and Bluesky: one sentence and the link
+Run a dry run and show me each version.
 ```
 
 ---
 
-## 3. Scriptable CI/CD Option (`zhitong.mjs` + OpenAPI REST API)
+## Keep the channel worth following
 
-Prefer triggering community broadcasts automatically when a GitHub Release is published? Download the zero-dependency single-file CLI (`zhitong.mjs`) or call the OpenAPI REST API directly (REST API access is available on paid plans; a free tier is available for web workbench and MCP evaluation—see [Pricing](https://app.xingyuzhitong.com/pricing)).
+- **Say what changed for the reader** in the first line. The version number can come second.
+- **Don't announce everything.** Collect small fixes into one post a week.
+- **Stay for the answers.** Discord webhooks can post but can't reply, so someone still has to read the channel.
+- **Look at replies, not only views.** Discord webhooks don't provide statistics.
 
----
+Would you rather trigger this from GitHub? See [how to announce a release automatically](https://app.xingyuzhitong.com/guides/github-actions-release-announcement-social-api).
 
-## Resources
-
-- **Web Workbench (Free Tier Available)**: [https://app.xingyuzhitong.com](https://app.xingyuzhitong.com)
-- **All 15 Official API Platforms**: [https://app.xingyuzhitong.com/product](https://app.xingyuzhitong.com/product)
-- **Developers (MCP, CLI & Open API)**: [https://app.xingyuzhitong.com/developers](https://app.xingyuzhitong.com/developers)
-- **Open-Source Agent Plugins & Guides**: [https://github.com/HUHANWEN09/zhitong-agent-plugins](https://github.com/HUHANWEN09/zhitong-agent-plugins)
-
-*Operated by Hanwen Hu (ZHITONG).*
+**Links:** [Supported platforms](https://app.xingyuzhitong.com/product) · [Developer docs](https://app.xingyuzhitong.com/developers) · [Pricing](https://app.xingyuzhitong.com/pricing)
