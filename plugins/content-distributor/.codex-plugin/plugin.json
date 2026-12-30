@@ -7,6 +7,7 @@
     "url": "https://app.xingyuzhitong.com"
   },
   "homepage": "https://app.xingyuzhitong.com",
+  "repository": "https://github.com/HUHANWEN09/zhitong-agent-plugins",
   "license": "MIT",
   "keywords": [
     "social-media",
