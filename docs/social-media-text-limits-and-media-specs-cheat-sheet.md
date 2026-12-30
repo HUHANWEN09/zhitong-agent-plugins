@@ -14,7 +14,7 @@ You wrote one caption and exported one video. Which platforms will take them as 
 | **Facebook Pages** | 63,206 | None |
 | **Threads** | 500 | None |
 | **X** | 280, or up to 25,000 with X Premium | None |
-| **LinkedIn** (profile or page) | 3,000 | None |
+| **LinkedIn** (personal profile) | 3,000 | None |
 | **Pinterest** | 800 (description) | 100 |
 | **Bluesky** | 300 | None |
 | **Mastodon** | 500 | None |

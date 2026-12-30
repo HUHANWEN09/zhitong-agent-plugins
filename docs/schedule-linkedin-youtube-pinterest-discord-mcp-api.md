@@ -18,7 +18,7 @@ A product update has several audiences. Customers may see it on LinkedIn, people
 
 ## Know the differences before you schedule
 
-- **LinkedIn:** posting to a personal profile works. Company page access is currently at LinkedIn's development tier, with low request limits.
+- **LinkedIn:** posting to a personal profile works. Company pages are still waiting for LinkedIn's review and aren't generally available yet.
 - **YouTube:** you choose the visibility and whether the video is made for kids.
 - **Pinterest:** the destination link is a separate field. Don't bury it in the description.
 - **Telegram:** add the bot to your channel as an administrator. Files can be up to 50 MB.

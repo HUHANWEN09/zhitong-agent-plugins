@@ -59,6 +59,26 @@ For **Cursor** (`.cursor/mcp.json`) — note: for **Claude Desktop**, add the re
 | Claude Desktop vs. Zapier/Make | [Claude Desktop MCP Server vs. Zapier and Make for Social Media Publishing](claude-desktop-mcp-vs-zapier-make-social-publishing.md) | Choosing MCP over brittle webhooks |
 
 ---
+| #41 | [How to Schedule Social Posts Across Time Zones Without Getting the Hour Wrong](schedule-social-posts-across-timezones-without-mistakes.md) | Post at 9 a.m. in your audience's city, not yours: how time zones, clock changes and queues work, with examples for the web, AI agents and the API. |
+| #43 | [Social Media Text Limits and File Sizes: A Cheat Sheet for 15 Platforms](social-media-text-limits-and-media-specs-cheat-sheet.md) | Character limits, file sizes and media rules for 15 social platforms when you publish through their official APIs, plus the mistakes that get posts rejected. |
+| #45 | [A Post Failed on One Platform: How to Find the Cause and Fix It](troubleshoot-social-api-publishing-errors-oauth-youtube-tiktok.md) | What the common publishing error codes mean, which ones you can fix yourself, and when to check the platform before you resend. |
+| #47 | [Publish to Social Media from Python, Node.js or n8n](call-social-publishing-rest-api-from-python-nodejs-n8n.md) | Working Python and Node.js code that checks a post, schedules it and reads the result, plus two ways to do the same in n8n. |
+| #49 | [Retry a Failed Social Post Without Posting Twice](retry-failed-social-posts-reschedule-webhooks-api.md) | Retry only the account that failed, reschedule or cancel safely, and verify signed webhooks so you hear about problems without checking. |
+| #51 | [Get Social Analytics and Answer Comments with an AI Agent or API](pull-social-analytics-and-manage-comments-via-mcp-api.md) | Which numbers, comments and messages you can read on each platform, how to get a weekly report from an AI agent, and how to approve replies first. |
+| #53 | [Organize Many Social Accounts: Groups, Connection Links and Saved Settings](manage-brand-workspaces-account-groups-and-connect-links-via-api.md) | Use account groups, one-time connection links and saved settings to keep many social accounts in order and avoid posting to the wrong one. |
+| #55 | [Upload a Large Video Once and Post It to Many Platforms](upload-large-videos-multipart-and-reuse-media-id-across-14-platforms.md) | Upload a video of up to 4 GB in parts that can resume, then use the same file for several accounts. Includes a Python script and platform size limits. |
+| #57 | [Test a Social Publishing Script Without Posting Anything](test-social-publishing-pipelines-with-test-api-keys-and-dryrun.md) | Build and test a publishing script with a key that can't publish, run dry runs before real posts, and handle rate limits and retries correctly. |
+| #59 | [One Post, Different Text for YouTube, TikTok, X and LinkedIn](customize-titles-captions-hashtags-per-platform-account-overrides.md) | Write one main text, then change titles, captions, tags and first comments only where a platform or account needs something different. |
+| #61 | [An n8n Workflow That Asks Before It Posts](n8n-workflow-draft-check-approve-publish-social-posts.md) | Build an n8n workflow that saves a social post as a draft, checks it, waits for a person to approve, and only then publishes it. |
+| #63 | [How to Post One Carousel to Instagram, TikTok, Threads, X and Bluesky](publish-multi-image-carousels-instagram-tiktok-threads-x-bluesky.md) | How many images each platform takes, which size to export, and how to send one carousel to Instagram, TikTok, Threads, X and Bluesky. |
+| #65 | [Schedule LinkedIn Posts to Your Personal Profile](schedule-linkedin-personal-profile-posts.md) | Schedule text, image and video posts to your LinkedIn personal profile: limits, formatting, time zones and an API example. |
+| #67 | [Schedule YouTube Videos and Shorts Without Opening Studio](schedule-youtube-videos-and-shorts.md) | Schedule YouTube videos and Shorts: the two settings you have to choose, what counts as a Short, and what happens at the scheduled time. |
+| #69 | [TikTok: Publish Directly or Send to Your Inbox?](tiktok-direct-post-vs-inbox.md) | Publish a TikTok directly or send it to your inbox? See who writes the caption, where music is added, and when scheduling makes sense. |
+| #71 | [Schedule Instagram Reels, Carousels and Photos](schedule-instagram-reels-carousels-and-photos.md) | Schedule Instagram Reels, carousels and photos: the account type you need, limits for each format, covers, cropping and an API example. |
+| #73 | [One Campaign, Three Posts: Facebook, Threads and Pinterest](one-campaign-facebook-threads-pinterest.md) | One announcement written three ways for a Facebook Page, Threads and Pinterest, with limits, a full example and one API request. |
+| #75 | [Turn a Long Post into a Thread on X, Bluesky and Mastodon](turn-long-posts-into-threads-on-x-bluesky-mastodon.md) | Post a long text as a thread on X, Bluesky and Mastodon. See where it breaks, how to choose the breaks yourself, and what happens if one part fails. |
+| #77 | [Managing Client Social Accounts: Access, Approval and Handover](agency-client-social-accounts-approval-workflow.md) | A setup for posting on behalf of clients: whose workspace to use, access without passwords, preview links for approval, and a clean handover. |
+| #79 | [Turn One Podcast Episode into a Week of Clips](turn-podcast-episodes-into-a-week-of-clips.md) | Turn one podcast episode into a week of posts: where each piece goes, fixed weekly times with a publishing queue, and one prompt to plan it all. |
 
 ## 中文出海实战指南
 
@@ -94,3 +114,24 @@ For **Cursor** (`.cursor/mcp.json`) — note: for **Claude Desktop**, add the re
 ---
 
 *Operated by Hanwen Hu (ZHITONG).*
+| #07 | [Buffer 和 Hootsuite 的替代方案：MCP、API 和价格对比](zh-buffer-hootsuite-alternative-mcp-api.md) | 从 MCP、API、支持平台、免费版和价格对比 Buffer、Hootsuite 与 Content Distributor，也写明了哪些情况更适合用 Buffer。 |
+| #42 | [跨时区定时发海外社媒，怎么不算错时间](zh-schedule-social-posts-across-timezones-without-mistakes.md) | 人在国内，要按海外当地时间发内容：时区怎么写、夏令时怎么避坑、队列怎么用，附网页、AI 和接口三种做法。 |
+| #44 | [15 个海外平台的字数和文件大小限制速查表](zh-social-media-text-limits-and-media-specs-cheat-sheet.md) | 通过官方接口发布时，15 个海外平台的字数、文件大小和素材要求一览，以及最容易被退回的几种情况。 |
+| #46 | [海外社媒发布失败怎么办：看懂报错，找到原因](zh-troubleshoot-social-api-publishing-errors-oauth-youtube-tiktok.md) | 看懂常见的发布错误代号：哪些重新登录就好，哪些要改文件或文案，哪些要先去平台上看一眼再重发。 |
+| #48 | [用 Python、Node.js 或 n8n 把内容发到海外社媒](zh-call-social-publishing-rest-api-from-python-nodejs-n8n.md) | 用 Python 和 Node.js 检查、排期并读取发布结果的完整代码，以及在 n8n 里的两种接法。 |
+| #50 | [多平台发布有一个失败了，怎么只重试那一个](zh-retry-failed-social-posts-reschedule-webhooks-api.md) | 只重试失败的那个账号，安全地改期或取消，并用带签名的回调及时知道哪条内容出了问题。 |
+| #52 | [让 AI 汇总海外社媒数据、帮你回评论](zh-pull-social-analytics-and-manage-comments-via-mcp-api.md) | 各平台能看哪些数据、能不能回评论和私信，怎么让 AI 写周报，以及怎么先看过再让它回复。 |
+| #54 | [海外账号多了怎么管：分组、连接链接和账号记忆](zh-manage-brand-workspaces-account-groups-and-connect-links-via-api.md) | 用账号分组、一次性连接链接和账号记忆管好一批海外账号，避免发错号，也不用互相要密码。 |
+| #56 | [大视频只传一次，发到多个海外平台](zh-upload-large-videos-multipart-and-reuse-media-id-across-14-platforms.md) | 最大 4 GB 的视频分段上传，断网能接着传，传好后多个账号共用。附 Python 脚本和各平台大小上限。 |
+| #58 | [怎么测试社媒发布脚本，又不会真的发出去](zh-test-social-publishing-pipelines-with-test-api-keys-and-dryrun.md) | 用不会真正发布的测试密钥开发脚本，正式发布前先预检，并正确处理调用上限和重试。 |
+| #60 | [一条内容发多个平台，怎么给每个平台写不同的文案](zh-customize-titles-captions-hashtags-per-platform-account-overrides.md) | 主文案只写一次，再按平台或账号单独改标题、文案、标签和首条评论，附接口写法和给 AI 的指令。 |
+| #62 | [用 n8n 自动发社媒，发之前先让人点个头](zh-n8n-workflow-draft-check-approve-publish-social-posts.md) | 用 n8n 搭一条发帖流程：先存草稿、做预检，等人点头之后才发布。附节点设置和可以直接导入的示例。 |
+| #64 | [一组多图，怎么同时发 Instagram、TikTok、Threads、X 和 Bluesky](zh-publish-multi-image-carousels-instagram-tiktok-threads-x-bluesky.md) | 各平台一条能放几张图、导出多大尺寸合适，以及怎样把一组多图同时发到 Instagram、TikTok、Threads、X 和 Bluesky。 |
+| #66 | [LinkedIn 个人主页怎么定时发帖](zh-schedule-linkedin-personal-profile-posts.md) | LinkedIn 个人主页怎么定时发文字、图片和视频：字数和文件限制、排版、时区，以及接口示例。 |
+| #68 | [YouTube 长视频和 Shorts 怎么定时发，不用打开创作者工作室](zh-schedule-youtube-videos-and-shorts.md) | YouTube 长视频和 Shorts 怎么定时发：必须选的两项设置、什么算 Shorts、到点之后会发生什么，以及每天能发几条。 |
+| #70 | [发 TikTok，直接发布和送到收件箱该怎么选](zh-tiktok-direct-post-vs-inbox.md) | 发 TikTok 是直接发布还是送到收件箱？对比谁来写文案、在哪里加音乐、能不能定时，以及接口怎么写。 |
+| #72 | [Instagram 的 Reels、多图和单图怎么提前排好](zh-schedule-instagram-reels-carousels-and-photos.md) | Instagram 的 Reels、多图和单图怎么提前排好：账号要求、每种形式的限制、封面、裁剪和接口示例。 |
+| #74 | [一个活动发 Facebook、Threads 和 Pinterest，三条分别怎么写](zh-one-campaign-facebook-threads-pinterest.md) | 同一个活动，发 Facebook 主页、Threads 和 Pinterest 该怎么分别写。附各平台限制、完整例子和一次发三条的请求。 |
+| #76 | [长文怎么拆成一串，发到 X、Bluesky 和 Mastodon](zh-turn-long-posts-into-threads-on-x-bluesky-mastodon.md) | 长文怎么拆成一串发到 X、Bluesky 和 Mastodon：会在哪里断开、怎么自己决定断点，发到一半失败了怎么办。 |
+| #78 | [帮客户代运营社媒账号，授权、审稿和交接怎么安排](zh-agency-client-social-accounts-approval-workflow.md) | 帮客户代运营社媒账号：工作区归谁、不给密码怎么授权、怎样用预览链接审稿，合作结束怎么交接。 |
+| #80 | [一期播客，怎么变成一周的短视频](zh-turn-podcast-episodes-into-a-week-of-clips.md) | 把一期播客变成一周的短视频：哪段发哪里、用发布队列设好固定时段，再用一段话让 AI 排完整周。 |
