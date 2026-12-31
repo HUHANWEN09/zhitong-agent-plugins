@@ -54,7 +54,7 @@ For Cursor, add this to `~/.cursor/mcp.json`:
 }
 ```
 
-**REST API and CLI, on paid plans.** Create a key in the workbench, then follow the [developer docs](https://app.xingyuzhitong.com/developers). A typical integration has three steps:
+**REST API and CLI.** The CLI works on every plan after you sign in. The REST API needs a paid plan. Create a key in the workbench, then follow the [developer docs](https://app.xingyuzhitong.com/developers). A typical integration has three steps:
 
 1. Create a draft and choose the target accounts.
 2. Publish with `dryRun` set to true and read the result for each account.

@@ -46,7 +46,7 @@ A "delivery" is one post to one account. Sending the same video to three account
 - You want an agent and a REST API at a low fixed price. Pro is $7/month and includes both.
 - You post to community channels such as Discord and Telegram next to YouTube and TikTok.
 - You want your agent to run a preflight check first. `publish_post` with `dryRun: true` reports, per account, whether the post is ready, still needs settings, or is blocked. Nothing is published.
-- You publish from scripts. There is a [command-line tool](https://app.xingyuzhitong.com/developers) in a single file, on paid plans.
+- You publish from scripts. There is a [command-line tool](https://app.xingyuzhitong.com/developers) in a single file. It works on every plan after you sign in.
 
 ---
 

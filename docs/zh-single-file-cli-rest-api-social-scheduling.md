@@ -8,7 +8,7 @@
 
 | | 适合 | 套餐 |
 |---|---|---|
-| **命令行**（`zhitong.mjs`） | 在脚本或定时任务里发视频、图片 | 付费版 |
+| **命令行**（`zhitong.mjs`） | 在脚本或定时任务里发视频、图片 | 登录后所有套餐都能用 |
 | **REST API** | 纯文字内容、自己的程序、n8n 这类工具 | 付费版 |
 | **托管 MCP** | 配合 Claude Code、Codex、Cursor 等 AI 使用 | 所有套餐，包括免费版 |
 
@@ -18,13 +18,13 @@
 
 ## 命令行：只有一个文件，不用装依赖
 
-需要 Node.js，以及在[开发者接入页](https://app.xingyuzhitong.com/settings/developer)创建的 API 密钥。
+需要 Node.js。所有套餐都可以用浏览器登录。放在服务器或定时任务里跑，建议改用[开发者接入页](https://app.xingyuzhitong.com/settings/developer)创建的接口密钥，这要付费版。
 
 ```bash
 curl -O https://app.xingyuzhitong.com/agent/zhitong.mjs
-export ZHITONG_API_KEY="你的密钥"
+node zhitong.mjs login       # 或者：export ZHITONG_API_KEY="你的密钥"
 
-node zhitong.mjs doctor      # 检查密钥和连接
+node zhitong.mjs doctor      # 检查权限和连接
 node zhitong.mjs accounts    # 列出已连接的账号
 ```
 

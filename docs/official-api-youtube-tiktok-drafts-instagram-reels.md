@@ -55,7 +55,7 @@ The video is uploaded once. The per-platform settings travel with the same post.
 
 ---
 
-## With the CLI (paid plans)
+## With the CLI
 
 ```bash
 node zhitong.mjs publish \

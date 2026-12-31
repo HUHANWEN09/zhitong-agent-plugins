@@ -8,7 +8,7 @@ If your videos come out of a script, the last step should be a command too. Cont
 
 | | Best for | Plan |
 |---|---|---|
-| **CLI** (`zhitong.mjs`) | Publishing a video or image file from a shell script or scheduled job | Paid |
+| **CLI** (`zhitong.mjs`) | Publishing a video or image file from a shell script or scheduled job | All plans after sign-in |
 | **REST API** | Text posts, custom apps, n8n and similar tools | Paid |
 | **Hosted MCP** | Working with Claude Code, Codex, Cursor or another AI agent | All plans, including Free |
 
@@ -18,13 +18,13 @@ All three use the same accounts, drafts and schedule as the web workbench.
 
 ## CLI: one file, no packages to install
 
-You need Node.js and an API key from the [developer settings page](https://app.xingyuzhitong.com/settings/developer).
+You need Node.js. Sign in from your browser on any plan. For servers and scheduled jobs, use an API key from the [developer settings page](https://app.xingyuzhitong.com/settings/developer) instead, which needs a paid plan.
 
 ```bash
 curl -O https://app.xingyuzhitong.com/agent/zhitong.mjs
-export ZHITONG_API_KEY="your key"
+node zhitong.mjs login       # or: export ZHITONG_API_KEY="your key"
 
-node zhitong.mjs doctor      # check the key and connection
+node zhitong.mjs doctor      # check access and connection
 node zhitong.mjs accounts    # list connected accounts
 ```
 

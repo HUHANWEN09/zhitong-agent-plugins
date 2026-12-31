@@ -63,6 +63,6 @@ codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/
 
 - X 按月给点数，因为 X 的接口本身收费。带链接的帖子比不带链接的更耗点数。
 - 每个平台对账号类型、文件大小和每日条数都有自己的规定，各平台能做什么见[产品页](https://app.xingyuzhitong.com/product)。
-- 建议先用免费版试。免费版包含网页工作台和 MCP，不包含 REST API 和命令行。
+- 建议先用免费版试。免费版包含网页工作台、MCP 和命令行，接口密钥和 REST API 要付费版。
 
 **相关链接：**[套餐价格](https://app.xingyuzhitong.com/pricing) · [开发者文档](https://app.xingyuzhitong.com/developers) · [Buffer 价格页](https://buffer.com/pricing) · [Hootsuite MCP](https://www.hootsuite.com/integrations/mcp)

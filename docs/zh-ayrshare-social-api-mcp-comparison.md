@@ -54,7 +54,7 @@ Cursor 在 `~/.cursor/mcp.json` 里加上：
 }
 ```
 
-**REST API 和命令行，付费版可用。**先在工作台创建密钥，再按[开发者文档](https://app.xingyuzhitong.com/developers)接入。一般分三步：
+**REST API 和命令行。**命令行登录后所有套餐都能用，REST API 要付费版。先在工作台创建密钥，再按[开发者文档](https://app.xingyuzhitong.com/developers)接入。一般分三步：
 
 1. 创建草稿，选好要发的账号。
 2. 带上 `dryRun` 调用发布接口，看每个账号的预检结果。

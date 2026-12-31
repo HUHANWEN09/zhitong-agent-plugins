@@ -72,6 +72,6 @@ Codex 本来就能读你的仓库，直接告诉它看哪里：
 
 - **看不到工具。**运行 `codex mcp list`，确认里面有 `content-distributor`，再重启 Codex。
 - **账号显示已过期。**到工作台重新连接这个账号，其他账号的排期不受影响。
-- **想不通过 AI 自动跑。**用 [REST API 或命令行](https://app.xingyuzhitong.com/developers)，付费版可用。
+- **想不通过 AI 自动跑。**用[命令行或 REST API](https://app.xingyuzhitong.com/developers)。命令行登录后所有套餐都能用，REST API 要付费版。
 
 **相关链接：**[支持的平台](https://app.xingyuzhitong.com/product) · [开发者文档](https://app.xingyuzhitong.com/developers) · [套餐价格](https://app.xingyuzhitong.com/pricing)

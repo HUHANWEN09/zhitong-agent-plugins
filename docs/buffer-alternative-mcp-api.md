@@ -63,6 +63,6 @@ Run a dry run and show me the result for each account. Don't publish yet.
 
 - X posts use a monthly points allowance, because X charges for API access. A post with a link costs more points than one without.
 - Each platform sets its own rules for accounts, file sizes and daily limits. The [product page](https://app.xingyuzhitong.com/product) lists what works on each one.
-- Test with the free plan first. It includes the web workbench and the MCP server, but not the REST API or CLI.
+- Test with the free plan first. It includes the web workbench, the MCP server and the command-line tool. API keys and the REST API need a paid plan.
 
 **Links:** [Pricing](https://app.xingyuzhitong.com/pricing) · [Developer docs](https://app.xingyuzhitong.com/developers) · [Buffer pricing](https://buffer.com/pricing) · [Hootsuite MCP](https://www.hootsuite.com/integrations/mcp)

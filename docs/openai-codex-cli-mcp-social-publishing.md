@@ -72,6 +72,6 @@ Reply with "publish it" or "schedule it for tomorrow at 9:00 AM Berlin time". Al
 
 - **The tools don't appear.** Run `codex mcp list` and check that `content-distributor` is there, then restart Codex.
 - **An account shows as expired.** Reconnect it in the workbench. Scheduled posts for other accounts are not affected.
-- **You want to run this without an agent.** Use the [REST API or CLI](https://app.xingyuzhitong.com/developers), available on paid plans.
+- **You want to run this without an agent.** Use the [CLI or REST API](https://app.xingyuzhitong.com/developers). The CLI works on every plan after you sign in. The REST API needs a paid plan.
 
 **Links:** [Supported platforms](https://app.xingyuzhitong.com/product) · [Developer docs](https://app.xingyuzhitong.com/developers) · [Pricing](https://app.xingyuzhitong.com/pricing)

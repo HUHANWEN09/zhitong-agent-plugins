@@ -80,7 +80,7 @@ Claude 桌面版要把同一个地址加成自定义连接器。浏览器弹出�
 
 预检不会发布任何内容。它会逐个账号告诉你：能发、缺设置，还是这个文件发不了。
 
-如果视频是用脚本导出的，付费版可以用[命令行工具](https://app.xingyuzhitong.com/guides/zh/single-file-cli-rest-api-social-scheduling)做同样的事。
+如果视频是用脚本导出的，可以用[命令行工具](https://app.xingyuzhitong.com/guides/zh/single-file-cli-rest-api-social-scheduling)做同样的事。
 
 ---
 

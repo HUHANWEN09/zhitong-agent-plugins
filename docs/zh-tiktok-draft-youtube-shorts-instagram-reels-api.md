@@ -55,7 +55,7 @@ codex mcp add content-distributor --url https://app.xingyuzhitong.com/api/agent/
 
 ---
 
-## 用命令行（付费版）
+## 用命令行
 
 ```bash
 node zhitong.mjs publish \

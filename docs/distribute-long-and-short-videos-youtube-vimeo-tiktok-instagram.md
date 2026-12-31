@@ -80,7 +80,7 @@ Don't schedule or publish until I say so.
 
 The dry run doesn't publish anything. It tells you, account by account, whether the post is ready, needs a setting, or can't go out with that file.
 
-If your videos come out of a script, the [command-line tool](https://app.xingyuzhitong.com/guides/single-file-cli-rest-api-social-scheduling) can do the same on paid plans.
+If your videos come out of a script, the [command-line tool](https://app.xingyuzhitong.com/guides/single-file-cli-rest-api-social-scheduling) can do the same.
 
 ---
 

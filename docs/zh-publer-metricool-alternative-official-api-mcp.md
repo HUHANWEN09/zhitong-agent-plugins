@@ -46,7 +46,7 @@ Publer 和 Metricool 都有官方 MCP，所以这一页里的三个工具都能�
 - 想用较低的固定价格同时用上 AI 和 REST API。Pro 每月 7 美元，两样都有。
 - 除了 YouTube、TikTok，还要发 Discord、Telegram 这类社群渠道。
 - 想让 AI 先预检。`publish_post` 带上 `dryRun: true`，会逐个账号告诉你能发、缺设置还是发不了，这一步不会发布任何内容。
-- 用脚本发布。付费版提供单文件的[命令行工具](https://app.xingyuzhitong.com/developers)。
+- 用脚本发布。有单文件的[命令行工具](https://app.xingyuzhitong.com/developers)，登录后所有套餐都能用。
 
 ---
 
