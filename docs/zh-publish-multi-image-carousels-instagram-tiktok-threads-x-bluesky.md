@@ -21,7 +21,7 @@
 | **Mastodon** | 4 | 由所在服务器决定 | 不能 |
 | **Facebook 主页、LinkedIn、Pinterest** | 1 | 以预检为准 | 不能 |
 
-YouTube、Vimeo、Dailymotion 只收视频，Telegraph 在这里只发文字。
+YouTube、Vimeo 只收视频，Telegraph 在这里只发文字。
 
 ---
 

@@ -21,7 +21,7 @@ These are the numbers for a single post in Content Distributor:
 | **Mastodon** | 4 | Set by your server | No |
 | **Facebook Pages, LinkedIn, Pinterest** | 1 | See the check | No |
 
-YouTube, Vimeo and Dailymotion only take video, and Telegraph posts here are text only.
+YouTube and Vimeo only take video, and Telegraph posts here are text only.
 
 ---
 
